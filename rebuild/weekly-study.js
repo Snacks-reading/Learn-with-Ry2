@@ -4,7 +4,8 @@ function weekTabs(parent, selected) {
   const nav = add(parent, 'nav', undefined, 'week-tabs');
   nav.setAttribute('aria-label', 'School weeks');
   const entries = [
-    [NOVEMBER_WEEK.dates, '#week', 'current'],
+    [DECEMBER_WEEK.dates, '#week', 'current'],
+    [NOVEMBER_WEEK.dates, '#week/' + NOVEMBER_WEEK.id, 'november'],
     ['November 9–13', '#week/2026-11-09', 'previous'],
     ['Earlier weeks', '#archive', 'archive']
   ];
@@ -17,7 +18,7 @@ function weekTabs(parent, selected) {
 function renderStudyHome(main) {
   const hero = add(main, 'section', undefined, 'week-hero');
   const copy = add(hero, 'div', undefined, 'hero-copy');
-  add(copy, 'p', NOVEMBER_WEEK.dates, 'eyebrow');
+  add(copy, 'p', DECEMBER_WEEK.dates, 'eyebrow');
   add(copy, 'h1', 'Ready for this week, Ry?');
   link(copy, 'Start this week', '#week', 'button hero-action');
   const links = add(copy, 'div', undefined, 'hero-links');
@@ -25,13 +26,15 @@ function renderStudyHome(main) {
   link(links, 'Table of contents', '#contents');
 }
 
-function renderCurrentWeek(main) {
-  add(main, 'h1', NOVEMBER_WEEK.dates);
-  weekTabs(main, 'current');
+function renderCurrentWeek(main, week = DECEMBER_WEEK) {
+  add(main, 'h1', week.dates);
+  weekTabs(main, week === DECEMBER_WEEK ? 'current' : 'november');
   const list = add(main, 'div', undefined, 'subject-list');
-  for (const [id, subject] of Object.entries(NOVEMBER_WEEK.subjects)) {
+  for (const [id, subject] of Object.entries(week.subjects)) {
     const row = add(list, 'article', undefined, 'subject-row');
-    const access = link(row, '', '#study/' + id, 'subject-link');
+    const firstTopic = week === NOVEMBER_WEEK ? subject.topics[0] : '';
+    const topic = week === NOVEMBER_WEEK && subject.topics.length > 1 ? 'november' : firstTopic;
+    const access = link(row, '', '#study/' + id + (topic ? '/' + topic : ''), 'subject-link');
     const body = add(access, 'div');
     add(body, 'p', SUBJECTS[id].name, 'eyebrow');
     add(body, 'h2', subject.title);
@@ -42,7 +45,7 @@ function renderCurrentWeek(main) {
   const calendar = add(main, 'details', undefined, 'panel');
   add(calendar, 'summary', 'School dates and deadlines');
   const dates = add(calendar, 'dl', undefined, 'school-dates');
-  for (const [date, title, url] of NOVEMBER_WEEK.datesToKnow) {
+  for (const [date, title, url] of week.datesToKnow) {
     add(dates, 'dt', date);
     const event = add(dates, 'dd');
     if (url) link(event, title, url);
@@ -51,13 +54,23 @@ function renderCurrentWeek(main) {
 }
 
 function renderWeekLesson(main, subjectId, topicId) {
-  const subject = NOVEMBER_WEEK.subjects[subjectId];
+  const oldSubject = NOVEMBER_WEEK.subjects[subjectId];
+  const week = topicId === 'november' || oldSubject?.topics.includes(topicId) ? NOVEMBER_WEEK : DECEMBER_WEEK;
+  const subject = week.subjects[subjectId];
   if (!subject) {
     add(main, 'h1', 'Choose a subject');
     link(main, 'This week', '#week');
     return;
   }
-  link(main, '← ' + NOVEMBER_WEEK.dates, '#week', 'back-link');
+  const weekRoute = week === NOVEMBER_WEEK ? '#week/' + week.id : '#week';
+  link(main, '← ' + week.dates, weekRoute, 'back-link');
+  if (week === DECEMBER_WEEK && DECEMBER_INFO[subjectId]) {
+    const [detail, label, href] = DECEMBER_INFO[subjectId];
+    intro(main, SUBJECTS[subjectId].name, subject.title, detail);
+    link(main, label, href, 'button secondary');
+    readingText = subject.title + '. ' + detail;
+    return;
+  }
   const id = topicId ?? (subject.topics.length === 1 ? subject.topics[0] : '');
   if (!subject.topics.includes(id)) {
     intro(main, SUBJECTS[subjectId].name, subject.title, subject.detail);
@@ -118,6 +131,16 @@ function renderWeekLesson(main, subjectId, topicId) {
       speak([title, ...(Array.isArray(text) ? text : [text]), example].join('. '));
     };
   }
+  if (topic.cards) {
+    const cards = add(main, 'section', undefined, 'panel');
+    add(cards, 'h2', 'Flashcards');
+    add(cards, 'p', 'Say what each word means before opening the card.');
+    for (const [term, meaning] of topic.cards) {
+      const card = add(cards, 'details');
+      add(card, 'summary', term);
+      add(card, 'p', meaning);
+    }
+  }
   const practice = add(main, 'section', undefined, 'panel');
   const practiceHeading = add(practice, 'h2', 'Practice');
   practiceHeading.id = 'lesson-practice';
@@ -145,9 +168,9 @@ function renderContents(main) {
   const status = add(main, 'p', '', 'muted');
   status.setAttribute('role', 'status');
   const current = add(main, 'section', undefined, 'panel');
-  add(current, 'h2', NOVEMBER_WEEK.dates);
+  add(current, 'h2', DECEMBER_WEEK.dates);
   const entries = [];
-  for (const [subjectId, subject] of Object.entries(NOVEMBER_WEEK.subjects)) {
+  for (const [subjectId, subject] of Object.entries(DECEMBER_WEEK.subjects)) {
     const group = add(current, 'section', undefined, 'contents-group');
     add(group, 'h3', SUBJECTS[subjectId].name);
     const grouped = [];
@@ -165,6 +188,11 @@ function renderContents(main) {
       }
       const search = (SUBJECTS[subjectId].name + ' ' + topic.title + ' ' + subject.detail).toLowerCase();
       grouped.push({block, search, subRows});
+    }
+    if (!grouped.length) {
+      const block = add(group, 'p');
+      link(block, subject.title, '#study/' + subjectId);
+      grouped.push({block, search: (SUBJECTS[subjectId].name + ' ' + subject.title).toLowerCase(), subRows: []});
     }
     entries.push({group, grouped});
   }
@@ -194,12 +222,13 @@ function renderContents(main) {
 
 function renderCurrentPractice(main) {
   add(main, 'h1', 'Practice');
-  add(main, 'p', NOVEMBER_WEEK.dates, 'muted');
+  add(main, 'p', DECEMBER_WEEK.dates, 'muted');
   const list = add(main, 'div', undefined, 'subject-list');
-  for (const [subjectId, subject] of Object.entries(NOVEMBER_WEEK.subjects)) {
+  for (const [subjectId, subject] of Object.entries(DECEMBER_WEEK.subjects)) {
     const card = add(list, 'section', undefined, 'panel current-practice');
     add(card, 'h2', SUBJECTS[subjectId].name);
-    subject.topics.forEach(id => link(card, ...WEEK_TOPICS[id].practice));
+    if (subject.topics.length) subject.topics.forEach(id => link(card, ...WEEK_TOPICS[id].practice));
+    else link(card, 'Open lesson and earlier practice', '#study/' + subjectId);
   }
   link(main, 'Scores and saved responses', '#progress', 'button secondary');
   link(main, 'Previous weeks’ practice', '#archive', 'button secondary');
@@ -207,6 +236,8 @@ function renderCurrentPractice(main) {
 
 function appendCurrentSourceReview(main) {
   const section = add(main, 'section', undefined, 'panel');
+  add(section, 'h2', 'November 30–December 4 classroom review');
+  link(section, 'Read this week’s source coverage', 'rebuild/DECEMBER-01-SOURCES.md');
   add(section, 'h2', 'November 16–20 classroom review');
   const details = [
     ['ELA', 'Read the ten-page notes, elephant article and both exit tickets. The spiral closes Friday at 8:00 a.m. Central. Schoology currently allows one attempt, while the newsletter says two. The spiral questions require starting the student attempt. The new modeled essay and quiz questions were unavailable.'],

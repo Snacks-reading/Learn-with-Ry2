@@ -95,7 +95,8 @@ if(id==='THEATER'){const card=add(main,'section',undefined,'panel');add(card,'h2
 
 const available=catalog.lessons.filter(l=>l.subject===id&&isLessonReleased(l));if(available.length){const ready=add(main,'section',undefined,'panel');add(ready,'h2','Ready to learn');available.forEach(l=>{add(ready,'p',l.scopeStatus);link(ready,l.title,'#lesson/'+l.id,'button');});}reviewNotice(main);link(main,'Go to all practice','#practice','button');const p=add(main,'details');add(p,'summary','Review prior teaching while sources are checked');const grid=add(p,'div',undefined,'grid');const list=catalog.lessons.filter(l=>l.subject===id&&!l.assessmentEnabled);if(!list.length&&id!=='THEATER')add(grid,'p','Additional classroom material is awaiting source review.');list.forEach(l=>{const card=add(grid,'article',undefined,'card');add(card,'h2',l.title);link(card,'Open teaching preview','#preview/'+l.id);});}
 else if(route==='week') {
-  if(id==='2026-11-09') renderWeeklyLessons(main,subId);
+  if(id===NOVEMBER_WEEK.id) renderCurrentWeek(main, NOVEMBER_WEEK);
+  else if(id==='2026-11-09') renderWeeklyLessons(main,subId);
   else if (id && Object.hasOwn(SUBJECTS,id)) renderWeekLesson(main,id);
   else renderCurrentWeek(main);
 }
@@ -105,13 +106,15 @@ else if(route==='lesson')window.renderVerifiedLesson(main,id);
 else if(route==='preview')preview(main,id);
 else if(route==='sources')sourceView(main);
 else if(route==='practice')renderCurrentPractice(main);
-else if(route==='progress')renderWeekProgress(main);
+else if(route==='progress')renderWeekProgress(main, id===NOVEMBER_WEEK.id ? NOVEMBER_WEEK : DECEMBER_WEEK);
 else if(route==='history')parentProgress(main);
 else if(route==='archive'){
   add(main,'h1','Prior weeks');
   weekTabs(main, 'archive');
   const p=add(main,'section',undefined,'panel');
   add(p,'h2','Earlier work on this device');
+  link(p,'November 16–20 lessons','#week/2026-11-16','button');
+  link(p,'November 16–20 practice records','#progress/2026-11-16','button secondary');
   link(p,'November 9–13 lessons','#week/2026-11-09','button');
   link(p,'November 6 and earlier','archive/2026-11-06/index.html','button secondary');
   link(p,'November 6 lesson records','#history','button secondary');

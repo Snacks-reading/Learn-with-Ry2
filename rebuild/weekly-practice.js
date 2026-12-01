@@ -92,7 +92,8 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     return;
   }
   const topic = WEEK_TOPICS[topicId];
-  const subject = Object.keys(NOVEMBER_WEEK.subjects).find(id => NOVEMBER_WEEK.subjects[id].topics.includes(topicId));
+  const week = topicId.startsWith('week15-') ? DECEMBER_WEEK : NOVEMBER_WEEK;
+  const subject = Object.keys(week.subjects).find(id => week.subjects[id].topics.includes(topicId));
   const studyLink = '#study/' + subject + '/' + topicId;
   const home = '#check/' + topicId;
   const records = readWeekRecords();
@@ -244,7 +245,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
       const correct = value === question.answer;
       const waitingForRepair = !repair && !correct;
       const message = waitingForRepair
-        ? 'Not yet. Try the fresh second question below before opening the explanation.'
+        ? ['Not yet.', week === DECEMBER_WEEK ? decemberHint(question.skill) : '', 'Try the fresh second question below.'].filter(Boolean).join(' ')
         : (correct ? 'Correct. ' : 'The second try is complete. ') + question.rationale;
       add(feedback, 'p', message);
       const read = add(feedback, 'button', waitingForRepair ? 'Read next step' : 'Read feedback', 'secondary');
@@ -310,18 +311,22 @@ function renderWeeklyWriting(main, id, records) {
   };
 }
 
-function renderWeekProgress(main) {
+function renderWeekProgress(main, week = DECEMBER_WEEK) {
   add(main, 'h1', 'Your progress');
-  add(main, 'p', NOVEMBER_WEEK.dates + ' · Records are stored in the browser you used for practice.');
+  add(main, 'p', week.dates + ' · Records are stored in the browser you used for practice.');
   const records = readWeekRecords();
+  const topics = Object.values(week.subjects).flatMap(subject => subject.topics).filter(id => QUIZ_TOPICS.includes(id));
   let ecologyRuns = [];
-  try { ecologyRuns = JSON.parse(localStorage.getItem(CURRENT_ECOLOGY_KEY))?.runs ?? []; } catch {}
-  const activeAttempts = Object.values(records.attempts).some(run => Object.keys(run.answers).length);
+  if (week === NOVEMBER_WEEK) {
+    try { ecologyRuns = JSON.parse(localStorage.getItem(CURRENT_ECOLOGY_KEY))?.runs ?? []; } catch {}
+  }
+  const activeAttempts = Object.entries(records.attempts).some(([key, run]) =>
+    topics.includes(key.split(':')[0]) && Object.keys(run.answers).length);
   if (!activeAttempts && !ecologyRuns.some(run => run.answers.length)) {
     add(main, 'p', 'Unmeasured · no scored responses this week.', 'notice');
   }
   if (!weekStorageOK) add(main, 'p', 'This browser did not allow access to the saved records.', 'notice');
-  for (const id of QUIZ_TOPICS) {
+  for (const id of topics) {
     const panel = add(main, 'section', undefined, 'panel');
     add(panel, 'h2', WEEK_TOPICS[id].title);
     const keys = Object.keys(FORM_NAMES).filter(form => Object.hasOwn(records.attempts, id + ':' + form));
@@ -360,6 +365,7 @@ function renderWeekProgress(main) {
     if (day && recall) add(panel, 'p', 'Next recall · day ' + day + ' · ' + (recall <= Date.now() ? 'Ready' : calendarTime(recall)));
     link(panel, 'Open practice and recall', '#check/' + id);
   }
+  if (week !== NOVEMBER_WEEK) return;
   const science = add(main, 'section', undefined, 'panel');
   add(science, 'h2', 'Ecology test practice');
   add(science, 'p', ecologyRuns.length ? ecologyRuns.filter(run => run.finishedAt).length + ' completed rounds this week' : 'No current attempts.');

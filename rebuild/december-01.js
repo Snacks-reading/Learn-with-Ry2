@@ -1,0 +1,256 @@
+'use strict';
+
+const DECEMBER_WEEK = {
+  id: '2026-11-30',
+  dates: 'November 30–December 4',
+  subjects: {
+    ELA: {title: 'Spiral review', detail: 'Due Friday at 8:00 a.m. Central', topics: []},
+    MATH: {title: 'Expressions and Computation 15', detail: 'Expressions test Friday', topics: ['week15-expressions']},
+    SCI: {title: 'Biomes and adaptations', detail: 'Land, marine and freshwater ecosystems', topics: ['week15-biomes']},
+    SS: {title: 'Ancient Egypt and Ancient India', detail: 'Egypt project due Wednesday · Read the Ancient India lesson', topics: ['week15-india']},
+    THEATER: {title: 'Theatre', detail: 'Music for Mimes rehearsal practice', topics: []}
+  },
+  datesToKnow: [
+    ['Wed, Dec. 2', 'Social Studies · Ancient Egypt major project due'],
+    ['Wed, Dec. 2', 'Math · Matching Equivalent Expressions due'],
+    ['Fri, Dec. 4 · 8:00 a.m. Central', 'ELA · Spiral Review due and submissions close'],
+    ['Fri, Dec. 4', 'Math · Expressions test, review for bonus credit, Computation 15, practice-test reflection and three assigned IXL skills'],
+  ]
+};
+
+const DECEMBER_INFO = {
+  ELA: ['Your Schoology spiral is due Friday at 8:00 a.m. Central.', 'Practice explanatory writing from an earlier week', '#study/ELA/essay'],
+  THEATER: ['Keep rehearsing setting, gesture and timing with the Music for Mimes lesson.', 'Open the earlier Music for Mimes lesson', '#study/THEATER/mime']
+};
+
+Object.assign(WEEK_TOPICS, {
+  'week15-expressions': {
+    title: 'Expressions test review and computation',
+    sourceScope: 'Focused practice on the assigned expressions review, Computation 15 and expression vocabulary. All practice questions use fresh examples.',
+    readings: [
+      ['Expressions test review · pages 1–6', null, 'Work through powers and order of operations, read the sale and grouping problems, then label expressions and compare equivalent forms. On page 4, point to each vocabulary label before giving the word.'],
+      ['Computation 15 · four rows', null, 'The rows cover decimal division, percentages, absolute value in expressions, and decimal operations. Show enough steps to see how you placed the decimal or found the distance from zero.']
+    ],
+    sections: [
+      ['powers', 'Powers and the order of operations', 'The base is the repeated factor and the exponent counts how many times it appears. Evaluate grouping and powers first. Multiply and divide left to right, then add and subtract left to right. Absolute value is distance from zero.', 'In 5² + 2(9 − 6), find 25 + 2 × 3 = 31. In 12 − |4 − 9|, the absolute value is 5, so the result is 7.'],
+      ['language', 'Translate, label and match expressions', 'A variable stands for a number. A term is a piece added or subtracted. A coefficient multiplies a variable, and a constant has no variable. Like terms have the same variables and exponents. A factor is multiplied, and a multiple is a product. Read “less than” carefully because it reverses the spoken order.', 'In 6x² + 3x + 4, there are three terms. The coefficient of x² is 6 and the constant is 4. “Five less than three times n” is 3n − 5.'],
+      ['evaluate', 'Substitute, model and calculate', 'Replace each variable with its given number and then follow the order of operations. Build cost expressions using quantity times price. Use subtraction for a fee, change or the difference between two prices. The area of a triangle is one-half its base times height.', 'For a stand selling 8 notebooks at $2.25 each and 3 pens at $1.40 each, revenue is 8(2.25) + 3(1.40) = $22.20. With a $6 fee, the net is $16.20.'],
+      ['factors', 'Find a GCF or an LCM', 'Use the greatest common factor when splitting supplies into the most identical groups with none left. Use the least common multiple when two repeating schedules must meet again. Factoring an expression reverses distribution.', 'With 18 pens and 24 pencils, the GCF is 6, so six groups get 3 pens and 4 pencils each. Repeating every 9 and 12 minutes gives an LCM of 36. Factor 18x + 24 as 6(3x + 4).'],
+      ['properties', 'Use properties and verify equivalence', 'Commutative changes order in addition or multiplication. Associative changes grouping. The identities are adding 0 and multiplying by 1. Distribution multiplies every term in parentheses. Combine only like terms. Equivalent expressions agree for every allowed input.', '4(2x + 3) − 5x = 8x + 12 − 5x = 3x + 12. Two expressions can have the same value at one input and differ at another, so one match cannot prove equivalence.'],
+      ['computation', 'Compute with decimals and percents', 'For decimal division, multiply both numbers by the same power of ten to make the divisor whole. Align decimal points when adding or subtracting. A percent means per hundred, so divide by 100 before multiplying.', '7.2 ÷ 0.4 = 72 ÷ 4 = 18. For 3.5% of 80, multiply 0.035 × 80 = 2.8. For 6.05 − 1.8, align the ones and tenths to get 4.25.']
+    ],
+    practice: ['Open forms and delayed recall', '#check/week15-expressions']
+  },
+  'week15-biomes': {
+    title: 'Biomes and adaptations',
+    sourceScope: 'Focused practice on the land, marine and freshwater topics in Chapter 4 and the assigned biome vocabulary.',
+    readings: [
+      ['Chapter 4 · The Earth’s Ecosystems', null, 'Read the Land Biomes, Marine Ecosystems and Freshwater Ecosystems sections. Inspect each map legend and compare the rainfall and temperature examples. Follow water from a stream through an estuary to the ocean.']
+    ],
+    sections: [
+      ['climate', 'Read a biome description or climograph', 'A biome is a large region with characteristic climate and living communities. Climate is the long-term pattern. A climograph shows temperature and precipitation for a place, usually month by month. Water, temperature, light and soil are abiotic. Plants, animals and microbes are biotic.', 'A location with rainfall concentrated in one season, warm temperatures and scattered trees fits a savanna better than a rainforest with steady heavy rain.'],
+      ['land', 'Compare forests, grasslands, deserts and tundra', 'Temperate deciduous forest trees drop their leaves seasonally. Coniferous forests or taiga have many cone-bearing trees. Tropical rainforests are warm, wet and highly diverse. Temperate grasslands have few trees, while savannas often have scattered trees and pronounced wet and dry seasons. Deserts have very low precipitation. Polar tundra occurs at high latitudes and commonly has permafrost. Alpine tundra lies above the mountain tree line.', 'A rocky site above the tree line can be alpine tundra even when far from either pole. A low-rainfall basin can be a desert even if it is cold.'],
+      ['water', 'Compare freshwater, marine and mixed water', 'Salinity, sunlight, depth, water movement and temperature help shape aquatic ecosystems. An estuary mixes fresh and salt water. Plankton drift with water, including photosynthetic phytoplankton. Wetlands have saturated ground or shallow water. Marshes often have grasses and few trees, while swamps are usually woody.', 'A river current favors organisms that can cling to rocks or shelter behind them. In sunlit water, phytoplankton can be producers. Near a river mouth, changes in salinity favor organisms that tolerate a range.'],
+      ['populations', 'Connect habitat and population change', 'Disperse means spread out. Immigrate means enter a population or area, and emigrate means leave. A keystone species has an ecosystem effect large relative to its abundance. Start by tracing the connections among organisms and their habitat.', 'If beavers leave a stream and their dams break down, some pond habitat disappears. Organisms that depended on that pond can decline even if beavers never ate them.']
+    ],
+    practice: ['Open biome practice and delayed recall', '#check/week15-biomes']
+  },
+  'week15-india': {
+    title: 'Ancient India · Indus questions and the caste system',
+    readings: [
+      ['Indus Valley People Webquest · pages 1–2', null, 'Trace the river from its mountain source to the Arabian Sea. Record evidence about both Harappa and Mohenjo-Daro and sort details by city planning, daily life, trade and possible reasons for decline. Use the linked readings in the class webquest for the specific historical evidence.'],
+      ['Caste System PowerPoint · slides 1–14', null, 'Compare the four named groups and their roles, then read the slide about people placed outside those groups. Keep the ideas of duty, actions and rebirth separate.']
+    ],
+    sections: [
+      ['cities', 'How can a city reveal how people lived?', 'The webquest asks you to use the Indus River and the sites of Harappa and Mohenjo-Daro as evidence. Ask what a city feature tells you about planning, work, sanitation or trade. When reading about the decline, keep theories separate from the observations meant to support them.', 'An organized street layout suggests coordinated planning. That same detail cannot tell you on its own why trade declined. Record the observation and the inference separately.'],
+      ['roles', 'Read a historical social hierarchy', 'The class slides describe the four traditional divisions as Brahmins, Kshatriyas, Vaishyas and Shudras. The examples connect them with priests and teachers, rulers and warriors, farmers and merchants, and labor and service. Dalit communities faced exclusion and were placed outside those four divisions. Historical rules about work, marriage and social contact were restrictive.', 'Match a warrior or ruler in the slide model with Kshatriyas. If a question asks about people excluded from the four divisions, look for the separate Dalit slide. The hierarchy describes discrimination and social rules, not anyone’s worth.'],
+      ['beliefs', 'Distinguish dharma, karma and reincarnation', 'Dharma can refer to duty or right conduct. Karma connects actions and their consequences. Reincarnation refers to rebirth. The slides present historical beliefs and use a creation story and the Laws of Manu to describe how some people explained or supported the hierarchy.', 'A phrase about a duty points to dharma. A phrase about consequences of actions points to karma. A phrase about being born again points to reincarnation.']
+    ],
+    practice: ['Review the earlier Ancient India practice', '#check/india']
+  }
+});
+
+function decemberSkill(id, label, section, variants) {
+  return {id, label, section, variants: variants.map(([prompt, answer, wrong, why]) => [prompt, [answer, ...wrong].join('|'), why])};
+}
+
+const decemberMath = [
+  decemberSkill('orders', 'Evaluate powers, grouping and absolute value', 'powers', [
+    ['Evaluate 4² + 3(7 − 5).','22',['38','70','32'],'Find 16 and 2 first, then add 16 and 6.'],
+    ['Evaluate 6² − 3 × 5.','21',['165','33','15'],'Evaluate the power and multiply before subtracting.'],
+    ['Evaluate 20 − |6 − 14| + 2.','14',['30','10','12'],'Inside the bars is −8, with distance 8 from zero. Work left to right outside the bars.'],
+    ['Evaluate 2³ + 5(6 − 4).','18',['16','26','64'],'Two cubed is 8 and the grouped product is 10.']
+  ]),
+  decemberSkill('labels', 'Match parts of expressions', 'language', [
+    ['Match the coefficient of t² and the constant in 9t² + 2t + 7.','9 and 7',['2 and 7','9 and 2','2 and 9'],'Nine multiplies t². Seven has no variable.'],
+    ['Which pair consists of like terms?','4x² and 9x²',['4x² and 4x','9x and 9y','4 and 4x'],'The variable and exponent must both match.'],
+    ['How many terms are in 6a² − 4b + 15?','3',['2','4','6'],'The terms are 6a², −4b and 15.'],
+    ['Which role does 5 play in 5m + 12?','Coefficient',['Constant','Variable','Exponent'],'Five is the number multiplied by m.']
+  ]),
+  decemberSkill('translate', 'Translate words to symbols', 'language', [
+    ['Which expression means seven less than four times k?','4k − 7',['7 − 4k','4(k − 7)','7k − 4'],'Subtract seven from the product 4k.'],
+    ['Fill the blank. Nine more than half of z is ___.','z ÷ 2 + 9',['(z + 9) ÷ 2','2z + 9','9 − z ÷ 2'],'Take half of z first, then add nine.'],
+    ['Which expression means three times the sum of r and 8?','3(r + 8)',['3r + 8','r + 24','3r − 8'],'The product applies to the entire sum.'],
+    ['Which expression means two fewer than five times w?','5w − 2',['2 − 5w','5(w − 2)','2w − 5'],'Start with the product and subtract two.']
+  ]),
+  decemberSkill('substitute', 'Evaluate and model a situation', 'evaluate', [
+    ['A triangle has base 7.5 cm and height 4 cm. What is its area?','15 cm²',['30 cm²','11.5 cm²','7.5 cm²'],'Use half the product of the base and height.'],
+    ['A sale earns 9 × $1.50 plus 8 × $2.25. The fee is $7. What remains?','$24.50',['$31.50','$38.50','$22.50'],'Subtract the fee from the combined sales.'],
+    ['Evaluate 5p + 2q for p = 4 and q = 9.','38',['28','46','63'],'The two products are 20 and 18.'],
+    ['A triangle has base 5.5 m and height 6 m. What is its area?','16.5 m²',['33 m²','11.5 m²','8.25 m²'],'Multiply 5.5 × 6 and divide by 2.']
+  ]),
+  decemberSkill('schedule', 'Use LCM for repeating events', 'factors', [
+    ['Two lights blink together now, then every 8 and 14 seconds. When will they next blink together?','56 seconds',['22 seconds','28 seconds','112 seconds'],'Fifty-six is the first positive multiple of both numbers.'],
+    ['Two clubs meet today, then every 6 and 15 days. In how many days will both meet next?','30',['15','21','90'],'Thirty is divisible by both 6 and 15 and is the least such positive number.'],
+    ['Trains leave at 2:15 and repeat every 10 and 16 minutes. When do both next leave together?','3:35',['2:55','3:15','4:55'],'The LCM is 80 minutes, which is one hour and twenty minutes.'],
+    ['Alarms ring together, then repeat every 9 and 15 minutes. How long until both ring together?','45 minutes',['24 minutes','30 minutes','135 minutes'],'Five groups of nine and three groups of fifteen both equal 45.']
+  ]),
+  decemberSkill('factor', 'Use GCF for grouping and factoring', 'factors', [
+    ['Factor 24y + 36 using the greatest common factor.','12(2y + 3)',['6(4y + 6)','12(2y + 36)','24(y + 3)'],'Twelve is the greatest common factor of 24 and 36.'],
+    ['What is the greatest number of identical kits from 42 ribbons, 30 tags and 18 clips with none left?','6',['3','12','18'],'Six is the greatest whole number that divides all three counts.'],
+    ['Factor 35a + 49 using the greatest common factor.','7(5a + 7)',['7(5a + 49)','5(7a + 7)','14(2a + 7)'],'Divide each term by 7 to get the terms inside parentheses.'],
+    ['Which factorization uses the greatest common factor of 27m + 45?','9(3m + 5)',['3(9m + 15)','9(3m + 45)','3(9m + 5)'],'Nine divides both coefficients, and no larger number does.']
+  ]),
+  decemberSkill('equivalence', 'Simplify and check equivalence', 'properties', [
+    ['Simplify 5(x + 2) + 2x − 4.','7x + 6',['7x + 2','5x + 8','7x + 14'],'Expand to 5x + 10, then combine like terms.'],
+    ['Which explains why 3m + 5 and 4m + 3 are not equivalent even though both equal 11 at m = 2?','At m = 0 their values differ.',['The same value once proves equivalence.','They contain different variables.','Expressions with any constants cannot be equivalent.'],'One counterexample is enough, and at zero the values are 5 and 3.'],
+    ['Simplify 3x² + 4x + 6 + 2x² − x + 1.','5x² + 3x + 7',['8x² + 7','5x² + 5x + 7','5x² + 3x + 5'],'Combine x² terms, x terms and constants separately.'],
+    ['Which expression is equivalent to 7(2 + q) − 3q?','14 + 4q',['14 + q','14 + 7q','11 + 4q'],'Distribute to get 14 + 7q, then subtract 3q.']
+  ]),
+  decemberSkill('properties', 'Match an equation to its property', 'properties', [
+    ['Which property is shown by (8 + 5) + 2 = 8 + (5 + 2)?','Associative property',['Commutative property','Distributive property','Additive identity'],'Grouping changes and order stays the same.'],
+    ['Which equation shows the multiplicative identity?','19 × 1 = 19',['19 + 0 = 19','19 × 0 = 0','19 + 1 = 20'],'Multiplying by one keeps the value.'],
+    ['Which property is shown by 12 + 8 = 8 + 12?','Commutative property',['Associative property','Distributive property','Multiplicative identity'],'Only the order changes.'],
+    ['Which equation shows the distributive property?','6(4 + y) = 24 + 6y',['6 + y = y + 6','(4 + y) + 6 = 4 + (y + 6)','y × 1 = y'],'The outside factor multiplies both terms inside parentheses.']
+  ]),
+  decemberSkill('decimal', 'Compute with decimals', 'computation', [
+    ['Find 6.24 ÷ 0.3.','20.8',['2.08','208','18.72'],'Make the divisor 3 by moving both decimal points one place.'],
+    ['Find 51.7 − 3.86.','47.84',['48.84','47.94','51.314'],'Align the decimal points and subtract 3.86 from 51.70.'],
+    ['Find 8.04 × 12.','96.48',['9.648','92.48','88.44'],'Multiply by 10 and by 2, then add.'],
+    ['Find 5.46 ÷ 0.7.','7.8',['0.78','78','3.822'],'Rewrite as 54.6 ÷ 7.']
+  ]),
+  decemberSkill('percent', 'Find a percent of a number', 'computation', [
+    ['What is 2.5% of 80?','2',['20','0.2','32'],'Multiply 80 by 0.025.'],
+    ['What is 36% of 25?','9',['0.9','6','15'],'Multiply by 0.36, or take 25% of 36.'],
+    ['What is 1.6% of 500?','8',['0.8','80','31.25'],'Multiply 500 by 0.016.'],
+    ['What is 4.2% of 50?','2.1',['21','0.21','4.2'],'Multiply 50 by 0.042.']
+  ])
+];
+
+const decemberScienceTerms = [
+  ['Abiotic factor', 'a nonliving part of an ecosystem, such as light or water', 'climate'],
+  ['Alpine tundra', 'a cold, treeless habitat high above a mountain’s tree line', 'land'],
+  ['Aquatic biome', 'a broad ecosystem region found in water', 'water'],
+  ['Biodiversity', 'the variety of living organisms in a place', 'climate'],
+  ['Biome', 'a broad region with characteristic climate and living communities', 'climate'],
+  ['Climate', 'long-term patterns of weather for a place', 'climate'],
+  ['Climograph', 'a chart of temperature and precipitation over the year', 'climate'],
+  ['Coniferous forest', 'a forest dominated by cone-bearing trees, as in the taiga', 'land'],
+  ['Desert', 'a region with very little precipitation', 'land'],
+  ['Disperse', 'to spread out from a starting area', 'populations'],
+  ['Emigrate', 'to move out of a population or area', 'populations'],
+  ['Estuary', 'a place where fresh river water mixes with seawater', 'water'],
+  ['Grassland', 'a land region dominated by grasses', 'land'],
+  ['Immigrate', 'to move into a population or area', 'populations'],
+  ['Keystone species', 'a species with effects large relative to its abundance', 'populations'],
+  ['Marsh', 'a wetland often dominated by grasses or similar plants', 'water'],
+  ['Plankton', 'organisms that drift with currents in water', 'water'],
+  ['Polar tundra', 'a cold treeless habitat at high latitudes, often with permafrost', 'land'],
+  ['Rainforest', 'a forest with high rainfall, typically very diverse in the tropics', 'land'],
+  ['Savanna', 'a grassland with scattered trees and distinct wet and dry seasons', 'land'],
+  ['Swamp', 'a wetland usually dominated by trees or shrubs', 'water'],
+  ['Temperate deciduous forest', 'a forest in a temperate climate with trees that drop leaves seasonally', 'land'],
+  ['Terrestrial biome', 'a broad land region divided by climate and its living communities', 'land']
+];
+
+const decemberMathTerms = [
+  ['Associative property','a change in grouping for addition or multiplication','properties'],
+  ['Base','the number used as the repeated factor in a power','powers'],
+  ['Coefficient','a number multiplying a variable in a term','language'],
+  ['Commutative property','a change in the order of addition or multiplication','properties'],
+  ['Constant','a term with no variable','language'],
+  ['Distributive property','multiplying a number by each term of a sum or difference','properties'],
+  ['Exponent','the number that tells how often the base is used as a factor','powers'],
+  ['Expression','a mathematical phrase without an equals sign','language'],
+  ['Factor','a number multiplied in a product','factors'],
+  ['Identity property','adding zero or multiplying by one without changing the value','properties'],
+  ['Like terms','terms with the same variables raised to the same powers','language'],
+  ['Multiple','the result of multiplying a given whole number by a whole number','factors'],
+  ['Term','one part of a sum in an expression','language'],
+  ['Variable','a symbol that stands for a number','language']
+];
+
+function decemberVocabulary(topicId, entries) {
+  const topic = WEEK_TOPICS[topicId];
+  topic.cards = entries.map(([term, definition]) => [term, definition]);
+  return entries.map(([term, definition, section], i) => {
+    const alternatives = [1, 2, 3].map(offset => entries[(i + offset) % entries.length]);
+    const otherTerms = alternatives.map(([name]) => name);
+    const otherDefinitions = alternatives.map(([, value]) => value);
+    const firstLetter = term[0].toUpperCase();
+    const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(letter => letter !== firstLetter).slice(i, i + 3);
+    const why = term + ' means ' + definition + '.';
+    const formats = [
+      ['Match the clue with a term: ' + definition + '.', term, otherTerms, why],
+      ['Choose the definition that fits “' + term + '.”', definition, otherDefinitions, why],
+      ['Fill the blank. In this unit, ___ is the word for ' + definition + '.', term, otherTerms, why],
+      ['Pick the first letter of the term for ' + definition + '.', firstLetter, letters, why]
+    ];
+    const formIndexes = [0, 1, 2, 3].map(offset => (i + offset) % formats.length);
+    return decemberSkill('vocab-' + i, 'Recall ' + term, section, formIndexes.map(index => formats[index]));
+  });
+}
+
+const decemberScience = [
+  decemberSkill('climate-model', 'Interpret climate evidence', 'climate', [
+    ['A climograph shows warm months year-round and a strong wet season followed by dry months. Which clue would help confirm savanna?','Grasses with scattered trees',['Permanent sea ice','A river with no salt at its source','A canopy of spruce needles'],'Savanna is a warm grassland with scattered trees and seasonal rains.'],
+    ['A graph shows only temperature. What should you add to distinguish between a desert and a tropical rainforest?','Precipitation by month',['Number of city streets','Ocean tides','Hours in a school day'],'Temperature alone cannot distinguish these climates.'],
+    ['A field report lists soil, moss, sunlight and ants. Which pairing is entirely abiotic?','Soil and sunlight',['Soil and ants','Moss and ants','Moss and sunlight'],'Soil and sunlight are nonliving factors in the given list.'],
+    ['A place is cold in winter, warm in summer and wet throughout the year. What does this describe?','Climate',['A population','A food chain','Salinity'],'The description summarizes persistent seasonal weather patterns.']
+  ]),
+  decemberSkill('aquatic-model', 'Reason about different water habitats', 'water', [
+    ['What helps insects stay in a fast-moving stream?','Clinging to rocks',['Needing still water only','Moving away from light by growing taller','A shell made for a dry dune'],'Clinging or sheltering reduces the effect of the current.'],
+    ['Which change often limits photosynthesis as water gets deeper?','Less sunlight reaches producers.',['More sunlight reaches producers.','Water stops containing matter.','All currents stop.'],'Sunlight decreases with depth, so photosynthetic organisms are usually found in brighter water.'],
+    ['A bay receives a river and seawater at high tide. Which factor is most directly affected by both water sources?','Salinity',['The valley’s latitude','The length of the year','The moon’s mass'],'Mixing freshwater with seawater changes salt concentration.'],
+    ['Which comparison is accurate?','Seawater is generally saltier than river water.',['All rivers have ocean-level salinity.','Aquatic plants never use water.','All wetlands are saltwater.'],'Marine and freshwater habitats differ in dissolved salt.']
+  ]),
+  decemberSkill('food-web', 'Trace a change through a food web', 'populations', [
+    ['In a meadow, grass feeds crickets and crickets feed birds. If drought cuts the grass supply, what can happen next?','Crickets may decline and birds may have less prey.',['Birds gain food because grass is scarce.','Crickets no longer need any food.','The arrows begin pointing from bird to grass.'],'The resource change can travel from producers to consumers.'],
+    ['Small fish and snails both eat algae. Which two arrows show those energy transfers?','Algae → small fish and algae → snails',['Small fish → algae and snails → algae','Snails → small fish and algae → snails','Algae → snails and small fish → algae'],'Each arrow points from the food to the organism receiving energy.'],
+    ['The prey line peaks in May and the predator line peaks in July. What does the graph show?','The predator peak followed the prey peak.',['The peaks were simultaneous.','The predator peak came first.','The data prove the predator has only one prey.'],'Compare the dates of the two peaks along the time axis.'],
+    ['A pond chart shows algae increasing before the animal that eats them. Which claim is supported by the chart?','Algae began increasing earlier.',['The animals must have caused the algae increase.','Algae are always the only food available.','Both increased at exactly the same time.'],'The timing can be read directly, while causation requires additional evidence.']
+  ])
+];
+
+function registerDecemberPractice(topicId, skills) {
+  const vocabulary = WEEK_TOPICS[topicId].cards;
+  const transfer = vocabulary.map(([term, definition], index) => {
+    const options = [term, ...[1, 2, 3].map(offset => vocabulary[(index + offset) % vocabulary.length][0])];
+    const skill = 'vocab-' + index;
+    return [skill, 'Read the clue, then pick the term it describes: ' + definition + '.', options.join('|'), term + ' means ' + definition + '.'];
+  });
+  QUIZ_TOPICS.push(topicId);
+  WEEK_SKILLS[topicId] = skills;
+  WEEK_GUIDED[topicId] = [skills[0].id, ...skills[0].variants[3]];
+  WEEK_RECALL[topicId] = [1, 3, 5, 7, 9].map(index => transfer[index]);
+}
+
+registerDecemberPractice('week15-expressions', [...decemberMath, ...decemberVocabulary('week15-expressions', decemberMathTerms)]);
+registerDecemberPractice('week15-biomes', [...decemberScience, ...decemberVocabulary('week15-biomes', decemberScienceTerms)]);
+WEEK_WRITING['week15-expressions'] = {prompt: 'Show two ways to verify that 6(2x + 3) + x and 13x + 18 are equivalent. First simplify. Then choose a value of x for both expressions and explain what that check can show.', review: 'Look for complete distribution, combining like terms, and a reminder that one matching substitution does not prove equivalence.'};
+
+function decemberHint(skill) {
+  const hints = {
+    powers:'Start inside the grouping symbols, then compare the power and the operations.',
+    language:'Separate the terms, then look at which numbers multiply variables.',
+    evaluate:'Replace the variables before doing arithmetic. Check what the context asks you to find.',
+    factors:'Decide whether the situation calls for common groups or repeating events.',
+    properties:'Look for a change in order, grouping or multiplication across parentheses.',
+    computation:'Check the place values and whether you need to rewrite the percent or divisor.',
+    climate:'Use the pattern over time and identify which features are nonliving.',
+    land:'Compare precipitation, temperature and the plants described.',
+    water:'Think about salt, light, water movement and the kinds of plants in the habitat.',
+    populations:'Trace the direction of movement or energy before comparing the choices.'
+  };
+  return hints[skill.section];
+}
