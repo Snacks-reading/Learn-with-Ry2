@@ -79,10 +79,18 @@ function practiceRecord(attempt, items) {
   };
 }
 
+function weeklyGuidedRepairTopic(item) {
+  return item.id.endsWith('-guided') ? item.id.slice(0, -'-guided'.length) : '';
+}
+
+function weeklyRepairId(item) {
+  return item.id + (DECEMBER_GUIDED_REPAIR[weeklyGuidedRepairTopic(item)] ? '-repair-2' : '-repair');
+}
+
 function needsWeeklyRetry(attempt, item) {
   return Object.hasOwn(attempt.answers, item.id)
     && attempt.answers[item.id] !== item.answer
-    && !Object.hasOwn(attempt.repairs ?? {}, item.id + '-repair');
+    && !Object.hasOwn(attempt.repairs ?? {}, weeklyRepairId(item));
 }
 
 function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
@@ -260,7 +268,8 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
   if (selected !== undefined) {
     let secondTryComplete = true;
     if (selected !== item.answer) {
-      const repair = toWeeklyItem(item.skill, item.id + '-repair', item.skill.variants[3]);
+      const guidedVariant = DECEMBER_GUIDED_REPAIR[weeklyGuidedRepairTopic(item)];
+      const repair = toWeeklyItem(item.skill, weeklyRepairId(item), guidedVariant ?? item.skill.variants[3]);
       const repairOrder = attempt.orders[repair.id] ??= RyChoiceLayout.orders([repair])[repair.id];
       const repairValue = attempt.repairs?.[repair.id];
       secondTryComplete = repairValue !== undefined;

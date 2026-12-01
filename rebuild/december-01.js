@@ -254,3 +254,8 @@ function decemberHint(skill) {
   };
   return hints[skill.section];
 }
+
+const DECEMBER_GUIDED_REPAIR = {
+  'week15-expressions': ['Evaluate 3² + 4(8 − 5).', '21|39|27|36', 'Find the power and the difference, then add nine and twelve.'],
+  'week15-biomes': ['Two places are hot, but one gets very little rain. Which observation helps explain why it supports different plants?', 'The places have different precipitation patterns.|They are the same temperature right now.|Both are on Earth.|Every forest has similar soil.', 'Precipitation is an abiotic factor that affects which plants can survive.']
+};
