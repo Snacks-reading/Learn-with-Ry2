@@ -6,15 +6,18 @@ const DECEMBER_WEEK = {
   subjects: {
     ELA: {title: 'Spiral review', detail: 'Due Friday at 8:00 a.m. Central', topics: []},
     MATH: {title: 'Expressions and Computation 15', detail: 'Expressions test Friday', topics: ['week15-expressions']},
-    SCI: {title: 'Biomes and adaptations', detail: 'Land, marine and freshwater ecosystems', topics: ['week15-biomes']},
+    SCI: {title: 'Week 15 · Biomes and adaptations', detail: 'Land, marine and freshwater ecosystems', topics: ['week15-biomes']},
     SS: {title: 'Ancient Egypt and Ancient India', detail: 'Egypt project due Wednesday · Read the Ancient India lesson', topics: ['week15-egypt-project', 'week15-india']},
     THEATER: {title: 'Theatre', detail: 'Music for Mimes rehearsal practice', topics: []}
   },
   datesToKnow: [
-    ['Wed, Dec. 2', 'Social Studies · Ancient Egypt major project due', '#study/SS/week15-egypt-project'],
-    ['Wed, Dec. 2', 'Math · Matching Equivalent Expressions due'],
-    ['Fri, Dec. 4 · 8:00 a.m. Central', 'ELA · Spiral Review due and submissions close'],
-    ['Fri, Dec. 4', 'Math · Expressions test, review for bonus credit, Computation 15, practice-test reflection and three assigned IXL skills'],
+    ['Monday, November 30', 'Math · Computation 15, distributive multiplication on IXL, expressions review, matching handout and practice-test reflection on the weekly plan', '#study/MATH'],
+    ['Tuesday, December 1', 'Math · Finish the LCM/GCF practice if needed and work on IXL factoring variable expressions', '#practice'],
+    ['Wednesday, December 2', 'Social Studies · Ancient Egypt major project due', '#study/SS/week15-egypt-project'],
+    ['Wednesday, December 2', 'Math · Matching Equivalent Expressions due. IXL Expressions with Variables checkpoint assigned.', '#check/week15-class-review'],
+    ['Thursday, December 3', 'Math · Study for the Expressions test', '#check/week15-class-review'],
+    ['Friday, December 4 · 8:00 a.m. Central', 'ELA · Spiral Review due and submissions close'],
+    ['Friday, December 4', 'Math · Expressions test, review for bonus credit, Computation 15, practice-test reflection and three assigned IXL skills due', '#study/MATH'],
   ]
 };
 
@@ -271,7 +274,11 @@ function decemberHint(skill) {
     climate:'Use the pattern over time and identify which features are nonliving.',
     land:'Compare precipitation, temperature and the plants described.',
     water:'Think about salt, light, water movement and the kinds of plants in the habitat.',
-    populations:'Trace the direction of movement or energy before comparing the choices.'
+    populations:'Trace the direction of movement or energy before comparing the choices.',
+    'ocean-zones':'Use the position in the ocean and the main feature described in the question.',
+    'ocean-habitats':'Connect the habitat’s conditions with what the organism needs.',
+    'lake-zones':'Check the distance from shore and how far sunlight reaches.',
+    'pond-change':'Follow what settles to the bottom and which resources change over time.'
   };
   return hints[skill.section];
 }
@@ -479,3 +486,63 @@ WEEK_WRITING['week15-class-review'] = {
   prompt: 'Invent a shopping situation for 4(3x + 2). Write two equivalent forms and use distribution or combining like terms to show why all three agree. Then explain why one matching input is insufficient to prove equivalence.',
   review: 'A complete response defines x, accounts for the repeated item and fixed cost, gives two valid equivalent expressions, and shows algebra that works for every input.'
 };
+
+DECEMBER_WEEK.subjects.SCI.topics.push('week15-aquatic-zones');
+WEEK_TOPICS['week15-aquatic-zones'] = {
+  title: 'Week 15 Science · ocean and freshwater zones',
+  sourceScope: 'Chapter 4 Marine Ecosystems and Freshwater Ecosystems reading, including the chapter examples and review skills.',
+  readings: [
+    ['Marine ecosystems · Chapter 4', null, 'Trace the zones from shore to open ocean and then locate the ocean floor. Read the examples on reefs, estuaries, the Sargasso Sea and polar waters.'],
+    ['Freshwater ecosystems · Chapter 4', null, 'Compare flowing water with standing water. Identify the three lake zones, then follow what happens as sediment builds up.']
+  ],
+  sections: [
+    ['ocean-zones', 'Cross the ocean from shoreline to floor', 'The intertidal zone alternates between air exposure and water as the tides change. The neritic zone lies over the shallow continental shelf. The oceanic zone is beyond the shelf. The benthic zone is the floor, including shallow and deep areas. The thermocline is a layer where temperature drops quickly with depth.', 'A snail exposed at low tide is intertidal. A crab crawling along the ocean floor is benthic, even if it is in shallow water.'],
+    ['ocean-habitats', 'Compare reefs, estuaries and open-ocean habitats', 'Coral animals build hard skeletons. Layers of skeletons provide habitat in many warm, shallow reefs. Estuaries mix river water and seawater, so salinity varies. Floating Sargassum provides shelter in the Sargasso Sea. Plankton help feed animals in polar waters.', 'A small animal that blends into floating brown algae can be harder for a predator to see. An animal in an estuary needs to tolerate changing salinity.'],
+    ['lake-zones', 'Read the zones of a lake', 'The littoral zone is near shore and light reaches the bottom. The open-water zone extends away from shore where sunlight still reaches. The deep-water zone below it receives little or no sunlight. Organisms in deep water may feed on material that sinks from above.', 'Cattails rooted in lit soil point to the littoral zone. Floating producers far from shore need the sunlit open water.'],
+    ['pond-change', 'Follow sediment, oxygen and wetland change', 'Wetlands store excess water and can lessen floods. Over time sediment and organic material may build up in a lake or pond. Decomposition can use dissolved oxygen. As edges become shallow, plants can spread, and a pond can become a wetland. Over time a wetland can develop into a forest.', 'Sediment can settle along shallow edges, where plants take root. Less dissolved oxygen can make conditions difficult for some fish before the pond fills in.']
+  ],
+  practice: ['Practice zones, habitats and changes', '#check/week15-aquatic-zones']
+};
+
+const aquaticZoneSkills = [
+  decemberSkill('zones','Describe ocean zones','ocean-zones',[
+    ['A tide pool is covered at high tide and exposed at low tide. Which zone is it in?','Intertidal',['Deep-water lake zone','Oceanic','Open-water lake zone'],'The changing tides cover and expose the shore.'],
+    ['The continental shelf is still under shallow seawater beyond the shoreline. Which zone is above it?','Neritic',['Oceanic','Littoral lake zone','Deep freshwater zone'],'The neritic zone is over the continental shelf.'],
+    ['Which name applies to the seafloor, even on a shallow shelf?','Benthic',['Oceanic only','Thermocline','Open water'],'Benthic refers to the bottom at any depth.'],
+    ['Which zone is beyond the continental shelf?','Oceanic',['Intertidal','Littoral','Neritic'],'The oceanic zone begins beyond the shelf.']
+  ]),
+  decemberSkill('temperature','Interpret water temperature and light','ocean-zones',[
+    ['A water profile stays warm at first, then temperature drops sharply. What is the steep-change layer called?','Thermocline',['Estuary','Littoral zone','Tide pool'],'A thermocline is a zone of rapid temperature change with depth.'],
+    ['Which change makes photosynthesis harder as a diver goes deeper?','Less light reaches the diver.',['Gravity disappears.','The water always becomes fresh.','The diver receives more direct sunlight.'],'The amount of available light falls with depth.'],
+    ['A graph drops from 19°C to 8°C between 100 and 250 meters. Which factor changed?','Temperature',['Salinity only','Precipitation','Wind direction'],'Degrees Celsius measure temperature.'],
+    ['Which depth range best fits a thermocline?','The range where temperature changes most sharply',['Every place with identical temperature','The driest region on land','Anywhere with a freshwater stream'],'Identify the part of the profile where cooling is rapid.']
+  ]),
+  decemberSkill('habitats','Connect habitat features and adaptations','ocean-habitats',[
+    ['Why can an animal that resembles floating Sargassum be harder to catch?','It blends into the algae.',['It stops tides.','It lowers the ocean salinity.','It no longer needs food.'],'Matching the background can reduce detection.'],
+    ['What builds up over time to form many tropical coral reefs?','Skeletons left by coral animals',['Pine needles','Snowbanks','Layers of freshwater ice'],'New corals build on older skeletons.'],
+    ['Which trait would help a fish in an estuary?','Tolerance for changing salt concentration',['A need for exactly one salt level','Dependence on dry soil','Inability to handle river water'],'Fresh and salt water mix and change the concentration.'],
+    ['Which organisms support many polar ocean food webs?','Plankton',['Cactuses','Rainforest trees','Desert lizards'],'Plankton are food for many organisms in polar waters.']
+  ]),
+  decemberSkill('lakes','Distinguish three freshwater zones','lake-zones',[
+    ['Light reaches the muddy lake floor close to shore. Which zone fits?','Littoral',['Benthic ocean floor','Oceanic','Deep-water zone'],'The littoral zone is shallow enough for light to reach the bottom.'],
+    ['Plankton photosynthesize offshore in a lake. Which zone fits?','Sunlit open-water zone',['Deep-water zone','Intertidal ocean shore','Thermocline only'],'Open water receives sunlight away from the shore.'],
+    ['Animals feed on dead material that sinks into a nearly dark lake layer. Which zone fits?','Deep-water zone',['Littoral zone','Shallow sunlit shelf','Intertidal zone'],'The deep zone lacks enough light for most photosynthesis.'],
+    ['Where are rooted aquatic plants most likely to grow if they need light on the lake bottom?','Shallow shoreline water',['The darkest water beneath the open-water zone','Well above the lake with dry roots','In the deepest trench'],'Light can reach the bottom near the shore.']
+  ]),
+  decemberSkill('changes','Use evidence about pond change','pond-change',[
+    ['Sediment collects in shallow pond edges year after year. What change does the chapter model predict?','Plants may grow farther toward the middle.',['The pond must grow deeper.','Every plant disappears at once.','Saltwater immediately moves in.'],'Shallow areas fill first, and plants take root in new soil.'],
+    ['Decomposers break down extra leaves at the pond bottom. Which variable could fall?','Dissolved oxygen',['The number of minutes in a day','Gravity','Regional latitude'],'Decomposition can use oxygen dissolved in the water.'],
+    ['After heavy rain, what can a nearby wetland do?','Hold some extra water and reduce flooding.',['Stop all rainfall.','Prevent every river from flowing.','Turn freshwater into seawater.'],'Wetlands can store water temporarily.'],
+    ['Which sequence follows the chapter’s model?','Sediment settles, shallow soil forms, plants spread',['A forest always forms before sediment settles','The pond gets deeper as sediment builds','Wetlands can form only after seawater floods the pond'],'New soil from settled sediment can support plants.']
+  ])
+];
+QUIZ_TOPICS.push('week15-aquatic-zones');
+WEEK_SKILLS['week15-aquatic-zones'] = aquaticZoneSkills;
+WEEK_GUIDED['week15-aquatic-zones'] = ['zones', ...mathWordChoices('Organisms on rocks are covered by the tide in the morning and in the air by noon. Which zone fits?', 'Intertidal',['Oceanic','Open-water lake zone','Deep-water lake zone'],'The changing tide exposes these organisms to air.')];
+WEEK_RECALL['week15-aquatic-zones'] = [
+  ['zones', ...mathWordChoices('A rocky shore is underwater only at higher tide. Identify the zone.', 'Intertidal',['Oceanic','Lake open water','Thermocline'],'The shore is regularly covered and exposed.')],
+  ['temperature', ...mathWordChoices('Which layer shows the steepest temperature drop?', 'Thermocline',['Intertidal','Estuary','Littoral'],'Look for rapid change over a relatively small increase in depth.')],
+  ['habitats', ...mathWordChoices('What kind of structure can generations of coral build?', 'A reef',['A desert dune','A freshwater glacier','A temperate grassland'],'The hard skeletons build up into a reef.')],
+  ['lakes', ...mathWordChoices('What lake habitat has enough light on the bottom for rooted plants?', 'Littoral zone',['Deep-water zone','Oceanic zone','Thermocline'],'It is the shallow water near the shoreline.')],
+  ['changes', ...mathWordChoices('A pond loses oxygen as organisms break down a thick layer of old leaves. Which process does this illustrate?', 'Decomposition',['Evaporation only','Glaciation','Tides'],'Decomposers can use dissolved oxygen.')]
+];

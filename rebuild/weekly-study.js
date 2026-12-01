@@ -29,6 +29,12 @@ function renderStudyHome(main) {
 function renderCurrentWeek(main, week = DECEMBER_WEEK) {
   add(main, 'h1', week.dates);
   weekTabs(main, week === DECEMBER_WEEK ? 'current' : 'november');
+  if (week === DECEMBER_WEEK) {
+    const math = add(main, 'nav', undefined, 'lesson-actions');
+    math.setAttribute('aria-label', 'This week’s Math practice');
+    link(math, 'All Math vocabulary questions', '#check/week15-math-vocab', 'button');
+    link(math, 'Math class-review practice', '#check/week15-class-review', 'button secondary');
+  }
   const list = add(main, 'div', undefined, 'subject-list');
   for (const [id, subject] of Object.entries(week.subjects)) {
     const row = add(list, 'article', undefined, 'subject-row');
@@ -44,6 +50,7 @@ function renderCurrentWeek(main, week = DECEMBER_WEEK) {
   }
   const calendar = add(main, 'details', undefined, 'panel');
   add(calendar, 'summary', 'School dates and deadlines');
+  calendar.open = week === DECEMBER_WEEK;
   const dates = add(calendar, 'dl', undefined, 'school-dates');
   for (const [date, title, url] of week.datesToKnow) {
     add(dates, 'dt', date);

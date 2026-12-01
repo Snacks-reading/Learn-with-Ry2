@@ -39,6 +39,8 @@ function weeklyAnswerText(question) {
   return question.options[question.answer] + '. ' + question.rationale;
 }
 
+const weeklyDecimalPattern = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/;
+
 function normalizeMathWord(text) {
   return text.toLowerCase().normalize('NFKC').trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
 }
@@ -48,9 +50,8 @@ function weeklyFormatResponse(question, raw) {
   if (question.format.type === 'blank') {
     const given = normalizeMathWord(raw);
     const target = normalizeMathWord(question.options[0]);
-    const decimal = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/;
     correct = [target, ...question.format.aliases.map(normalizeMathWord)].includes(given)
-      || (decimal.test(target) && decimal.test(given) && Number(target) === Number(given));
+      || (weeklyDecimalPattern.test(target) && weeklyDecimalPattern.test(given) && Number(target) === Number(given));
   } else if (question.format.type === 'select-all') {
     correct = raw.length === question.format.count && new Set(raw).size === raw.length
       && raw.every(choice => Number.isInteger(choice) && choice >= 0 && choice < question.format.count);
@@ -261,9 +262,11 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     let missing = 'Choose an answer first.';
     if (kind === 'blank') {
       add(group, 'legend', 'Fill in the blank');
-      const label = add(group, 'label', 'Your math term');
+      const numeric = weeklyDecimalPattern.test(question.options[0]);
+      const label = add(group, 'label', numeric ? 'Your number' : 'Your math term');
       const field = add(label, 'input');
       field.type = 'text';
+      if (numeric) field.inputMode = 'decimal';
       field.maxLength = 100;
       field.autocomplete = 'off';
       field.spellcheck = false;
