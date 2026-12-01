@@ -81,7 +81,7 @@ function renderWeekLesson(main, subjectId, topicId) {
   intro(main, SUBJECTS[subjectId].name, topic.title);
   if (subject.topics.length > 1) {
     const nav = add(main, 'nav', undefined, 'lesson-nav');
-    nav.setAttribute('aria-label', 'Science topics');
+    nav.setAttribute('aria-label', 'Subject topics');
     for (const key of subject.topics) {
       const a = link(nav, WEEK_TOPICS[key].title, '#study/' + subjectId + '/' + key);
       if (id === key) a.setAttribute('aria-current', 'page');

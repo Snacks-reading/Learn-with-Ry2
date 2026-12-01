@@ -7,11 +7,11 @@ const DECEMBER_WEEK = {
     ELA: {title: 'Spiral review', detail: 'Due Friday at 8:00 a.m. Central', topics: []},
     MATH: {title: 'Expressions and Computation 15', detail: 'Expressions test Friday', topics: ['week15-expressions']},
     SCI: {title: 'Biomes and adaptations', detail: 'Land, marine and freshwater ecosystems', topics: ['week15-biomes']},
-    SS: {title: 'Ancient Egypt and Ancient India', detail: 'Egypt project due Wednesday · Read the Ancient India lesson', topics: ['week15-india']},
+    SS: {title: 'Ancient Egypt and Ancient India', detail: 'Egypt project due Wednesday · Read the Ancient India lesson', topics: ['week15-egypt-project', 'week15-india']},
     THEATER: {title: 'Theatre', detail: 'Music for Mimes rehearsal practice', topics: []}
   },
   datesToKnow: [
-    ['Wed, Dec. 2', 'Social Studies · Ancient Egypt major project due'],
+    ['Wed, Dec. 2', 'Social Studies · Ancient Egypt major project due', '#study/SS/week15-egypt-project'],
     ['Wed, Dec. 2', 'Math · Matching Equivalent Expressions due'],
     ['Fri, Dec. 4 · 8:00 a.m. Central', 'ELA · Spiral Review due and submissions close'],
     ['Fri, Dec. 4', 'Math · Expressions test, review for bonus credit, Computation 15, practice-test reflection and three assigned IXL skills'],
@@ -29,6 +29,7 @@ Object.assign(WEEK_TOPICS, {
     sourceScope: 'Focused practice on the assigned expressions review, Computation 15 and expression vocabulary. All practice questions use fresh examples.',
     readings: [
       ['Expressions test review · pages 1–6', null, 'Work through powers and order of operations, read the sale and grouping problems, then label expressions and compare equivalent forms. On page 4, point to each vocabulary label before giving the word.'],
+      ['Matching Equivalent Expressions · pages 29–30', null, 'Simplify both columns, mark every matching form, then justify an unmatched expression with two new equivalent forms. Use repeated purchases to write a model and make a new situation for a different expression.'],
       ['Computation 15 · four rows', null, 'The rows cover decimal division, percentages, absolute value in expressions, and decimal operations. Show enough steps to see how you placed the decimal or found the distance from zero.']
     ],
     sections: [
@@ -54,6 +55,20 @@ Object.assign(WEEK_TOPICS, {
       ['populations', 'Connect habitat and population change', 'Disperse means spread out. Immigrate means enter a population or area, and emigrate means leave. A keystone species has an ecosystem effect large relative to its abundance. Start by tracing the connections among organisms and their habitat.', 'If beavers leave a stream and their dams break down, some pond habitat disappears. Organisms that depended on that pond can decline even if beavers never ate them.']
     ],
     practice: ['Open biome practice and delayed recall', '#check/week15-biomes']
+  },
+  'week15-egypt-project': {
+    title: 'Ancient Egypt museum project',
+    readings: [
+      ['Student project slides · 1–3', null, 'Review the common directions and score sheet. Bring the rubric and desk-sized visual on December 2. Prepare specific facts for the plaque, which is normally written in class.'],
+      ['Student project slides · 4–12', null, 'Find the slide for the one option you chose. Use its requirements as your checklist.']
+    ],
+    sections: [
+      ['rubric', 'Check the museum rubric', 'The visual product is worth 50 points and the in-class description is worth 50 points. A strong visual shows knowledge through specific, accurate details. A strong plaque answers every part of the chosen prompt in a focused, developed paragraph. The score sheet gives five to seven sentences as the full-length example.', 'Before class, say your main idea aloud. Then explain three specific details from your research and point to the corresponding parts of your object, model or illustration.'],
+      ['map-art', 'Map, art gallery or brochure', ['Geography · Build a map or 3D model that shows at least four cities, three major waterways, and the main landforms. Include a title, legend, accurate scale and compass rose. Explain the Nile’s importance.', 'Inventions · Make five labeled, original, colorful artworks, each on its own paper. Explain how each invention or technology changed life.', 'Trading · Use the brochure to highlight life, trade, developments and present historical importance for Memphis, Thebes and Nubia. Nubia is a region.'], 'For the geography option, explain how the Nile provided water, a travel route and fertile soil, then connect each detail to your model.'],
+      ['museum', 'Model, diorama or newspaper', ['Sphinx · Make a sturdy 3D model or diorama of the Great Sphinx at Giza. Research when it was built, who built it, how it was made and why it mattered.', 'Pyramids · Make a sturdy model or diorama. Explain how and why pyramids were built, their historical importance and what they are like today.', 'Jobs · Make a decorated newspaper with at least five detailed help-wanted notices. Identify responsibilities, social classes and contributions.', 'Burial objects · Make a 3D sarcophagus, piece of jewelry or funerary mask in an appropriate historical style. Explain how the object fits the burial ritual and religious beliefs.'], 'For a jobs entry, name the occupation, give a plausible duty and explain how the work helped the community.'],
+      ['display', 'Mummy display or hieroglyphics book', ['Mummy · Make a model or mummified object and a display poster. Explain the purpose, religious meaning, who was mummified and what happened afterward. Include a step-by-step embalming description. The option slide calls for two paragraphs, so follow that option’s directions.', 'Hieroglyphics · Make a 5–10 page children’s book about ancient Egypt. Show the classroom alphabet key at the start and place an English translation below the symbols throughout. Explain why hieroglyphs mattered and how they were used.'], 'Read your labels aloud while looking at the finished product. Correct anything a visitor could misunderstand.']
+    ],
+    practice: ['Review the earlier Ancient Egypt practice', '#unit/SS']
   },
   'week15-india': {
     title: 'Ancient India · Indus questions and the caste system',
@@ -128,6 +143,12 @@ const decemberMath = [
     ['Find 51.7 − 3.86.','47.84',['48.84','47.94','51.314'],'Align the decimal points and subtract 3.86 from 51.70.'],
     ['Find 8.04 × 12.','96.48',['9.648','92.48','88.44'],'Multiply by 10 and by 2, then add.'],
     ['Find 5.46 ÷ 0.7.','7.8',['0.78','78','3.822'],'Rewrite as 54.6 ÷ 7.']
+  ]),
+  decemberSkill('matches', 'Match equivalent forms and model repeated purchases', 'properties', [
+    ['Which pair both match 4(z + 5)?','20 + 4z and z + z + z + z + 20',['4z + 5 and 20 + z','20z + 4 and 4z + 5','5(4z) and 20 + z'],'Distribute four to both terms and compare after combining each set of like terms.'],
+    ['You visit a shop three times. Each trip you buy two items at x dollars each and spend $4 on a drink. Which model matches?','3(2x + 4)',['2(3x + 4)','3x + 2 + 4','6x + 4'],'The entire per-trip cost is multiplied by three.'],
+    ['Which expression has no match among 2(5p + 3), 4p + 4p and 12p + 1?','6p + 6',['10p + 6','8p','1 + 12p'],'Compare the coefficient and constant after simplifying each expression.'],
+    ['Which pair can both represent two visits with three items at n dollars each and a $5 fixed charge per visit?','2(3n + 5) and 6n + 10',['6n + 5 and 2(3n + 5)','2(3n) + 5 and 5(2n + 3)','2(n + 5) and 3n + 10'],'Both item cost and fixed charge repeat twice.']
   ]),
   decemberSkill('percent', 'Find a percent of a number', 'computation', [
     ['What is 2.5% of 80?','2',['20','0.2','32'],'Multiply 80 by 0.025.'],
