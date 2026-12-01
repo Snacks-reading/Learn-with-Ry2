@@ -29,8 +29,23 @@ function persistWeekRecords(records) {
   }
 }
 
-function toWeeklyItem(skill, id, [prompt, choices, rationale]) {
-  return {id, skill, prompt, options: choices.split('|').map(choice => choice.trim()), answer: 0, rationale};
+function toWeeklyItem(skill, id, [prompt, choices, rationale, format]) {
+  return {id, skill, prompt, options: choices.split('|').map(choice => choice.trim()), answer: 0, rationale, format};
+}
+
+function weeklyAnswerText(question) {
+  return question.format?.type === 'matching' ? question.rationale : question.options[question.answer] + '. ' + question.rationale;
+}
+
+function normalizeMathWord(text) {
+  return text.toLowerCase().normalize('NFKC').trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+}
+
+function weeklyFormatResponse(question, raw) {
+  const correct = question.format.type === 'blank'
+    ? [question.options[0], ...question.format.aliases].some(term => normalizeMathWord(term) === normalizeMathWord(raw))
+    : raw.length === question.format.prompts.length && raw.every((choice, i) => choice === i);
+  return correct ? question.answer : -1;
 }
 
 function itemsFor(topicId, form) {
@@ -46,7 +61,7 @@ function itemsFor(topicId, form) {
     return [toWeeklyItem(skill, topicId + '-' + form, variant)];
   }
   const index = ['A', 'B', 'C'].indexOf(form);
-  return WEEK_SKILLS[topicId].map(skill => toWeeklyItem(skill, topicId + '-' + form + '-' + skill.id, skill.variants[index]));
+  return WEEK_SKILLS[topicId].filter(skill => skill.variants[index]).map(skill => toWeeklyItem(skill, topicId + '-' + form + '-' + skill.id, skill.variants[index]));
 }
 
 function shuffled(items) {
@@ -208,12 +223,13 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
   const item = items[index];
   add(wrap, 'h3', 'Question ' + (index + 1) + ' of ' + items.length);
   const selected = attempt.answers[item.id];
-  function lockResponse(response, chosen, repair = false) {
+  function lockResponse(response, chosen, repair = false, raw) {
     const latest = readWeekRecords();
     const run = latest.attempts[key];
     const stored = repair ? (run.repairs ??= {}) : run.answers;
     if (Object.hasOwn(stored, response.id)) return;
     stored[response.id] = chosen;
+    if (raw !== undefined) (run.responses ??= {})[response.id] = raw;
     if (!run.finishedAt && items.every(item =>
       Object.hasOwn(run.answers, item.id) && !needsWeeklyRetry(run, item))) {
       run.finishedAt = new Date().toISOString();
@@ -227,33 +243,72 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
   function showQuestion(question, order, value, repair = false) {
     add(wrap, 'p', question.prompt, 'prompt');
     const group = add(wrap, 'fieldset');
-    add(group, 'legend', 'Choose one answer');
-    for (const [letter, number] of order.entries()) {
-      const label = add(group, 'label');
-      const radio = add(label, 'input');
-      radio.type = 'radio';
-      radio.name = repair ? 'repair-answer' : 'first-answer';
-      radio.value = number;
-      radio.checked = value === number;
-      radio.disabled = value !== undefined;
-      add(label, 'span', String.fromCharCode(65 + letter) + '. ' + question.options[number]);
+    const kind = question.format?.type;
+    const prior = attempt.responses?.[question.id];
+    let response;
+    let missing = 'Choose an answer first.';
+    if (kind === 'blank') {
+      add(group, 'legend', 'Fill in the blank');
+      const label = add(group, 'label', 'Your math term');
+      const field = add(label, 'input');
+      field.type = 'text';
+      field.maxLength = 100;
+      field.autocomplete = 'off';
+      field.spellcheck = false;
+      field.value = prior ?? '';
+      field.disabled = value !== undefined;
+      response = () => field.value.trim() || undefined;
+      missing = 'Type a term first.';
+    } else if (kind === 'matching') {
+      add(group, 'legend', 'Match every clue');
+      const menus = question.format.prompts.map((clue, i) => {
+        const label = add(add(group, 'p'), 'label', clue + ' ');
+        const menu = add(label, 'select');
+        add(menu, 'option', 'Choose a term').value = '';
+        for (const number of order) add(menu, 'option', question.options[number]).value = number;
+        menu.value = prior?.[i] ?? '';
+        menu.disabled = value !== undefined;
+        return menu;
+      });
+      response = () => menus.every(menu => menu.value !== '') ? menus.map(menu => Number(menu.value)) : undefined;
+      missing = 'Choose a term for each clue.';
+    } else {
+      add(group, 'legend', 'Choose one answer');
+      for (const [letter, number] of order.entries()) {
+        const label = add(group, 'label');
+        const radio = add(label, 'input');
+        radio.type = 'radio';
+        radio.name = repair ? 'repair-answer' : 'first-answer';
+        radio.value = number;
+        radio.checked = value === number;
+        radio.disabled = value !== undefined;
+        add(label, 'span', String.fromCharCode(65 + letter) + '. ' + question.options[number]);
+      }
+      response = () => {
+        const choice = group.querySelector('input:checked');
+        return choice ? Number(choice.value) : undefined;
+      };
     }
     if (value === undefined) {
       const submit = add(wrap, 'button', repair ? 'Check repair question' : 'Submit answer');
       submit.onclick = () => {
-        const choice = group.querySelector('input:checked');
-        if (!choice) {
-          updateStatus('Choose an answer first.');
+        const raw = response();
+        if (raw === undefined) {
+          updateStatus(missing);
           return;
         }
-        lockResponse(question, Number(choice.value), repair);
+        if (kind) lockResponse(question, weeklyFormatResponse(question, raw), repair, raw);
+        else lockResponse(question, raw, repair);
       };
+      if (kind === 'blank') group.addEventListener('keydown', event => {
+        if (event.key === 'Enter') submit.click();
+      });
     } else {
       const feedback = add(wrap, 'section', undefined, 'feedback');
       const correct = value === question.answer;
       const waitingForRepair = !repair && !correct;
       const message = waitingForRepair
-        ? ['Not yet.', week === DECEMBER_WEEK ? decemberHint(question.skill) : '', 'Try the fresh second question below.'].filter(Boolean).join(' ')
+        ? ['Not yet.', topicId === 'week15-math-vocab' ? 'Think about where the symbol appears or what job the term describes.' : week === DECEMBER_WEEK ? decemberHint(question.skill) : '', 'Try the fresh second question below.'].filter(Boolean).join(' ')
         : (correct ? 'Correct. ' : 'The second try is complete. ') + question.rationale;
       add(feedback, 'p', message);
       const read = add(feedback, 'button', waitingForRepair ? 'Read next step' : 'Read feedback', 'secondary');
@@ -261,7 +316,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     }
   }
 
-  const order = attempt.orders[item.id];
+  const order = attempt.orders[item.id] ?? [];
   showQuestion(item, order, selected);
   let toRead = item;
   let toReadOrder = order;
@@ -269,8 +324,9 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     let secondTryComplete = true;
     if (selected !== item.answer) {
       const guidedVariant = DECEMBER_GUIDED_REPAIR[weeklyGuidedRepairTopic(item)];
-      const repair = toWeeklyItem(item.skill, weeklyRepairId(item), guidedVariant ?? item.skill.variants[3]);
-      const repairOrder = attempt.orders[repair.id] ??= RyChoiceLayout.orders([repair])[repair.id];
+      const variant = item.format?.type === 'matching' ? item.skill.matchRepair : guidedVariant ?? item.skill.variants[3];
+      const repair = toWeeklyItem(item.skill, weeklyRepairId(item), variant);
+      const repairOrder = attempt.orders[repair.id] ??= RyChoiceLayout.orders([repair])[repair.id] ?? [];
       const repairValue = attempt.repairs?.[repair.id];
       secondTryComplete = repairValue !== undefined;
       persistWeekRecords(records);
@@ -279,7 +335,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
       toRead = repair;
       toReadOrder = repairOrder;
       if (secondTryComplete) {
-        add(wrap, 'p', 'Original answer · ' + item.options[item.answer] + '. ' + item.rationale);
+        add(wrap, 'p', 'Original answer · ' + weeklyAnswerText(item));
         link(add(wrap, 'p'), 'Review the worked example', studyLink + '/' + item.skill.section);
       }
     }
@@ -289,7 +345,8 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
   }
   link(wrap, 'Save and leave practice', home, 'button secondary');
   document.getElementById('read').textContent = 'Read question and choices';
-  readingText = toRead.prompt + '. ' + toReadOrder.map((i, j) => 'Choice ' + String.fromCharCode(65 + j) + '. ' + toRead.options[i]).join('. ');
+  const clues = toRead.format?.prompts ?? [];
+  readingText = [toRead.prompt, ...clues, ...toReadOrder.map((i, j) => 'Choice ' + String.fromCharCode(65 + j) + '. ' + toRead.options[i])].join('. ');
 }
 
 function renderWeeklyWriting(main, id, records) {
@@ -356,7 +413,7 @@ function renderWeekProgress(main, week = DECEMBER_WEEK) {
             const position = run.ids.indexOf(item.id);
             link(add(review, 'p'), 'Complete your second try', '#check/' + id + '/' + form + '/' + position);
           } else {
-            add(review, 'p', 'Answer · ' + item.options[item.answer] + '. ' + item.rationale);
+            add(review, 'p', 'Answer · ' + weeklyAnswerText(item));
           }
         }
       }

@@ -147,6 +147,7 @@ function renderWeekLesson(main, subjectId, topicId) {
   practiceHeading.tabIndex = -1;
   if (QUIZ_TOPICS.includes(id)) link(practice, 'Try guided practice', '#check/' + id + '/G', 'button secondary');
   link(practice, topic.practice[0], topic.practice[1], 'button');
+  if (id === 'week15-expressions') link(practice, 'Practice Math vocabulary', '#check/week15-math-vocab', 'button secondary');
   if (id === 'ecology') link(practice, 'Open all Ecology lessons and guided checks', CURRENT_ECOLOGY + '#learn', 'button secondary');
   document.getElementById('read').textContent = 'Read this lesson';
   readingText = weekLessonScript(id);

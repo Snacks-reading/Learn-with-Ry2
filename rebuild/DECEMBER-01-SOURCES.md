@@ -11,3 +11,5 @@ This release adds focused practice for expressions and biomes and focused Ancien
 | Theatre | Course index and previously verified Music for Mimes lesson | Access to earlier rehearsal practice | Any additional weekly requirements and media verification |
 
 Practice presents first-attempt feedback, a clue and fresh second question after a miss, and delayed retrieval. New scored items have their own topic IDs. Prior-week work remains available through Prior Weeks.
+
+The Math vocabulary practice uses terms from the assigned expressions flashcards. It includes typed recall, four four-clue matching sets, and multiple-choice notation checks. Radicand and root index extend the classroom powers vocabulary as extra notation practice.

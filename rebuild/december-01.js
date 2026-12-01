@@ -280,3 +280,101 @@ const DECEMBER_GUIDED_REPAIR = {
   'week15-expressions': ['Evaluate 3² + 4(8 − 5).', '21|39|27|36', 'Find the power and the difference, then add nine and twelve.'],
   'week15-biomes': ['Two places are hot, but one gets very little rain. Which observation helps explain why it supports different plants?', 'The places have different precipitation patterns.|They are the same temperature right now.|Both are on Earth.|Every forest has similar soil.', 'Precipitation is an abiotic factor that affects which plants can survive.']
 };
+
+DECEMBER_WEEK.subjects.MATH.topics.push('week15-math-vocab');
+WEEK_TOPICS['week15-math-vocab'] = {
+  title: 'Math vocabulary · match, name and explain',
+  sourceScope: 'Expression vocabulary from class, with an extra notation check on powers and roots.',
+  readings: [
+    ['Expressions vocabulary', null, 'Say each definition in your own words, then point to a part of an expression that fits it.'],
+    ['Powers and roots', null, 'Read the placement of each number before naming its job.']
+  ],
+  sections: [
+    ['parts', 'Name the parts of an expression', 'A variable stands for a number. A coefficient multiplies a variable. A constant has no variable. A term is a part added or subtracted. Like terms have the same variables and exponents.', 'In 7x² + 2x + 9, there are three terms. The coefficient of x² is 7, and the constant is 9. The first two terms are unlike because their exponents differ.'],
+    ['properties', 'Match an example to its property', 'The commutative property changes order. The associative property changes grouping. Distribution multiplies each term inside the parentheses. Adding 0 or multiplying by 1 shows an identity property.', 'In 8 + 2 = 2 + 8, the order changes. In (8 + 2) + 3 = 8 + (2 + 3), the grouping changes.'],
+    ['roots', 'Read a base, exponent, radicand and root index', 'In 6³, 6 is the base and 3 is the exponent. In √3, 3 is the radicand because it is under the root sign. In ∛6, 3 is the root index because it tells you to take a cube root. In 6^(√3), the entire √3 is the exponent, and the 3 inside it is the radicand.', 'Read 6³ as six cubed. Read ∛6 as the cube root of six. The same digit can have a different job depending on where it appears.']
+  ],
+  cards: [...decemberMathTerms.map(([term, definition]) => [term, definition]),
+    ['Radicand', 'the number or expression under a root sign'],
+    ['Root index', 'the number that tells which root to take']],
+  practice: ['Open Math vocabulary practice', '#check/week15-math-vocab']
+};
+
+const vocabularyGroups = [
+  ['Base', 'Exponent', 'Factor', 'Multiple'],
+  ['Coefficient', 'Constant', 'Variable', 'Term'],
+  ['Commutative property', 'Associative property', 'Distributive property', 'Identity property'],
+  ['Expression', 'Like terms', 'Radicand', 'Root index']
+];
+const vocabularyDefinitions = new Map(WEEK_TOPICS['week15-math-vocab'].cards);
+
+function mathWordChoices(prompt, answer, wrong, rationale) {
+  return [prompt, [answer, ...wrong].join('|'), rationale];
+}
+
+function mathWordBlank(prompt, answer, rationale, aliases = []) {
+  return [prompt, answer, rationale, {type: 'blank', aliases}];
+}
+
+function mathWordMatch(terms, prompts) {
+  return ['Match each clue to its mathematical term.', terms.join('|'),
+    prompts.map((clue, i) => clue + ' → ' + terms[i]).join('. ') + '.',
+    {type: 'matching', prompts}];
+}
+
+const mathWordExamples = [
+  'the 5 in 5⁴', 'the 4 in 5⁴', 'the 8 in the product 8 × 7', '56 in the list 7, 14, 21, …, 56',
+  'the 8 multiplying y in 8y + 3', 'the 3 in 8y + 3', 'the y in 8y + 3', '−4x in 6 − 4x + 9y',
+  '7 + x = x + 7', '(2 + x) + 7 = 2 + (x + 7)', '5(x − 2) = 5x − 10', 'm + 0 = m',
+  '5 + 2x, without an equals sign', '3y² and 8y², taken together', 'the 11 under the root sign in √11', 'the little 4 next to the root sign in ∜16'
+];
+
+const mathWordSkills = vocabularyGroups.flatMap((terms, group) => terms.map((term, i) => {
+  const definition = vocabularyDefinitions.get(term);
+  const example = mathWordExamples[group * 4 + i];
+  const wrong = terms.filter(value => value !== term);
+  const aliases = term.endsWith(' property') ? [term.replace(' property', '')]
+    : {Term:['terms'], 'Factor':['factors'], 'Multiple':['multiples'], 'Like terms':['like term'], 'Root index':['index', 'index of the root']}[term] ?? [];
+  const section = group === 2 ? 'properties' : group === 0 || group === 3 && i > 1 ? 'roots' : 'parts';
+  return {
+    id: 'words-' + group + '-' + i,
+    label: i === 0 ? terms.join(', ') : term,
+    section,
+    matchRepair: i === 0 ? mathWordMatch(terms, mathWordExamples.slice(group * 4, group * 4 + 4)) : null,
+    variants: [
+      mathWordBlank('Type the math term for ' + definition + '.', term, term + ' means ' + definition + '.', aliases),
+      i === 0 ? mathWordMatch(terms, terms.map(t => vocabularyDefinitions.get(t))) : null,
+      mathWordChoices('Which term describes ' + example + '?', term, wrong, term + ' means ' + definition + '.'),
+      mathWordChoices('Which clue describes “' + term + '”?', definition, wrong.map(t => vocabularyDefinitions.get(t)), 'Look for ' + definition + '.')
+    ]
+  };
+}));
+
+const mathNotationSkills = [
+  decemberSkill('base-notation', 'Identify the base', 'roots', [
+    ['In 6³, what does the 6 represent?', 'The base', ['The exponent', 'The root index', 'The radicand'], 'Six is the factor repeated three times.'],
+    ['In 9², which number is the base?', '9', ['2', '18', '81'], 'Nine is the factor that is used twice.'],
+    ['In 2⁵, select the repeated factor.', '2', ['5', '10', '32'], 'The exponent is five and the repeated factor is two.'],
+    ['Which number is the base in 7⁴?', '7', ['4', '11', '28'], 'Seven is the repeated factor.']
+  ]),
+  decemberSkill('placed-three', 'Name the role of the 3', 'roots', [
+    ['In 6³, what does the 3 represent?', 'An exponent', ['A base', 'A root index', 'A radicand'], 'An exponent above and to the right tells how many times six is used as a factor.'],
+    ['In ∛6, what does the little 3 next to the root sign represent?', 'The root index', ['The radicand', 'The base of a power', 'A coefficient multiplying six'], 'The index tells you this is a cube root. Six is the radicand.'],
+    ['In 6^(√3), six raised to the square root of three, what does the 3 itself represent?', 'The radicand', ['The entire exponent', 'The root index', 'The base'], 'Three is under the radical, so it is the radicand. The whole square root of three is the exponent, and six is the base.'],
+    ['In √3, what is the name of the 3 under the root sign?', 'Radicand', ['Exponent', 'Root index', 'Coefficient'], 'The radicand is the number under the radical sign.']
+  ])
+];
+
+QUIZ_TOPICS.push('week15-math-vocab');
+WEEK_SKILLS['week15-math-vocab'] = [...mathWordSkills, ...mathNotationSkills];
+WEEK_GUIDED['week15-math-vocab'] = [
+  'words-1-0',
+  ...mathWordBlank('Type the term for the 4 multiplying a in 4a + 1.', 'Coefficient', 'Four is the coefficient because it multiplies a.')
+];
+WEEK_RECALL['week15-math-vocab'] = [
+  ['words-0-1', ...mathWordBlank('The 6 in 2⁶ tells how many times to use the base. Name its role.', 'Exponent', 'Six is the exponent.')],
+  ['words-1-1', ...mathWordBlank('Name the role of 11 in 9n + 11.', 'Constant', 'Eleven is the constant because it has no variable.')],
+  ['words-2-2', ...mathWordBlank('Name the property used to rewrite 2(x + 9) as 2x + 18.', 'Distributive property', 'Two multiplies both terms.', ['distributive'])],
+  ['words-3-3', ...mathWordBlank('Name the role of the little 5 on the left of the radical in ⁵√32.', 'Root index', 'Five is the root index.', ['index', 'index of the root'])],
+  ['words-3-2', ...mathWordBlank('Name the role of 25 in √25.', 'Radicand', 'Twenty-five is the radicand because it is under the root sign.')]
+];
