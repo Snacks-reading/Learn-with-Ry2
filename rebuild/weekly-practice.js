@@ -149,8 +149,8 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     link(wrap, 'Read the lesson and examples', studyLink, 'button secondary');
     const forms = add(wrap, 'ul', undefined, 'practice-list');
     for (const key of ['G', 'A', 'B', 'C']) {
-      const total = itemsFor(topicId, key).length;
       const run = records.attempts[topicId + ':' + key];
+      const total = run?.ids.length ?? itemsFor(topicId, key).length;
       const label = run?.finishedAt ? 'Review ' : run ? 'Resume ' : 'Start ';
       const name = key === 'G' ? 'guided check' : FORM_NAMES[key].toLowerCase();
       link(add(forms, 'li'), label + name + ' · ' + total + (total === 1 ? ' question' : ' questions'), home + '/' + key);
