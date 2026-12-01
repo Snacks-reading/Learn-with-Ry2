@@ -378,3 +378,104 @@ WEEK_RECALL['week15-math-vocab'] = [
   ['words-3-3', ...mathWordBlank('Name the role of the little 5 on the left of the radical in ⁵√32.', 'Root index', 'Five is the root index.', ['index', 'index of the root'])],
   ['words-3-2', ...mathWordBlank('Name the role of 25 in √25.', 'Radicand', 'Twenty-five is the radicand because it is under the root sign.')]
 ];
+
+DECEMBER_WEEK.subjects.MATH.topics.push('week15-class-review');
+WEEK_TOPICS['week15-class-review'] = {
+  title: 'Math class review · expressions test and Computation 15',
+  sourceScope: 'Practice for the six-page class review, Computation 15, the equivalent-expressions handout, and the three assigned IXL skill topics.',
+  readings: [
+    ['Expressions review · pages 1–2', null, 'Identify each repeated factor, look for every equivalent representation, write cost models, and read the labels in the expression table.'],
+    ['Expressions review · pages 3–6', null, 'Substitute exact values, decide when to use GCF or LCM, expand and factor, test equivalence, and name properties.'],
+    ['Matching handout and Computation 15', null, 'Simplify both sides before matching expressions. Cover decimal division, percentages, absolute value, and decimal addition, subtraction and multiplication.']
+  ],
+  sections: [
+    ['fraction-power', 'Use fractional and whole-number bases', 'Write the repeated factor as the base and the number of repeats as the exponent. Parentheses around a fraction show that the whole fraction is the base. In a select-all question, check every choice independently.', '(3/5)(3/5)(3/5) = (3/5)³ = 27/125. Both the repeated product and the evaluated fraction name the same number.'],
+    ['fraction-values', 'Substitute fractions and read order of operations', 'Replace variables with the supplied values. Evaluate within grouping symbols first. When dividing by a fraction, multiply by its reciprocal. Check addition and subtraction from left to right.', 'If y = 3/4 and z = 8, then z ÷ y = 8 × 4/3 = 32/3. In (1/3)² + (4 × 2 − 3), the square is 1/9 and the grouped value is 5.'],
+    ['cost-table', 'Build a model from a table or word problem', 'Multiply the quantity of each item by its unit price. Add revenue and subtract any cost to find net earnings. For multiple identical visits or packs, multiply the entire per-visit or per-pack cost.', 'A stand earns 12($1.50) + 8($2.25) = $36. After a $7.50 table fee, it has $28.50.'],
+    ['gcf-lcm', 'Find groups or find the next shared time', 'Use GCF for the greatest number of identical groups. Use LCM to find the first shared repeat. Read what the problem asks you to report after finding the factor or multiple.', 'With 18 clips, 30 cards and 42 labels, the GCF is 6. If each kit sells for $4, the final answer is $24. Two timers repeating every 9 and 12 minutes next ring together after 36 minutes.'],
+    ['distribute', 'Expand, factor and check equivalence', 'Distribute to every term, then combine only like terms. To factor, divide each term by the common factor and write it outside parentheses. To disprove equivalence, find one input where the values differ. To prove it, use valid steps that work for every input.', '8(30 − 2) = 240 − 16 = 224. Also, 18x + 30 = 6(3x + 5). For 2p + 7 and 3p + 5, both give 11 at p = 2, but at p = 0 they give 7 and 5.'],
+    ['compute', 'Handle decimals, percents and absolute value', 'Scale both numbers equally in decimal division, and align decimal points in addition and subtraction. Convert a percent to a decimal before multiplying. Absolute value is distance from zero.', '5.46 ÷ 0.07 = 546 ÷ 7 = 78. Also, 4.5% of 60 is 2.7, and 14 − |2 − 9| = 7.']
+  ],
+  practice: ['Start the three class-review forms', '#check/week15-class-review']
+};
+
+function reviewSelect(prompt, correctOptions, distractors, why) {
+  return [prompt, [...correctOptions, ...distractors].join('|'), why, {type:'select-all', count:correctOptions.length}];
+}
+
+const classReviewSkills = [
+  decemberSkill('write-power','Write a product as a power','fraction-power',[
+    ['Which power is (2/9)(2/9)(2/9)?','(2/9)³',['(2/9)²','(3 × 2)/9','2/9³'],'The whole fraction repeats three times.'],
+    ['Which power represents four factors of 3/8?','(3/8)⁴',['(4/8)³','(3/8)³','(3 × 4)/8'],'The exponent counts four equal factors.'],
+    ['Which power uses 5/7 as the base and 2 as the exponent?','(5/7)²',['5²/7','(2/7)⁵','(7/5)²'],'Parentheses put the entire fraction in the base.'],
+    ['How do you write three factors of 4/11 as a power?','(4/11)³',['(4/11)²','4 × 3/11','(11/4)³'],'Keep the base 4/11 and put the three in the exponent.']
+  ]),
+  {id:'multiple-powers',label:'Select every equivalent representation',section:'fraction-power',variants:[
+    reviewSelect('Select every expression equivalent to 4³.',['4 × 4 × 4','64'],['4 × 3','3 × 3 × 3 × 3'],'Four cubed is three factors of four, which gives 64.'),
+    reviewSelect('Select every expression equivalent to (2/5)².',['(2/5)(2/5)','4/25'],['4/5','2/25'],'Multiply the numerators and denominators separately.'),
+    reviewSelect('Select every expression equivalent to 3⁴.',['3 × 3 × 3 × 3','81'],['3 × 4','4³'],'Four factors of three give 81.'),
+    reviewSelect('Select every expression equivalent to (3/7)².',['(3/7)(3/7)','9/49'],['6/14','3/49'],'Square both parts of the fraction.')]},
+  {id:'fraction-sub',label:'Evaluate with fractions and mixed numbers',section:'fraction-values',variants:[
+    mathWordBlank('Find 9 ÷ x when x = 3/4. Type the number.', '12', 'Nine times four-thirds is twelve.'),
+    mathWordBlank('Find (1/2)² + (4 × 3 − 2). Type the number.', '10.25', 'One-fourth plus ten is 10.25.', ['10 1/4','41/4']),
+    mathWordBlank('Find 10m + 3 when m = 1 1/2. Type the number.', '18', 'Ten times one and a half is fifteen. Add three.'),
+    mathWordBlank('Find 6 ÷ n when n = 2/3. Type the number.', '9', 'Six times three-halves is nine.')]},
+  decemberSkill('cost','Use a cost table and include the fee','cost-table',[
+    ['Use this price table: badges $1.25, magnets $2.50. A booth sells 16 badges and 6 magnets and pays a $9 fee. What is the net?','$26',['$35','$44','$15'],'Sixteen badges bring $20 and six magnets bring $15. Subtract $9.'],
+    ['Price table: cards $2.50, pens $1.25. Which expression shows the net from 7 cards and 4 pens after a $6 fee?','7(2.50) + 4(1.25) − 6',['7(1.25) + 4(2.50) − 6','7(2.50) + 4(1.25) + 6','(7 + 4)(2.50 + 1.25) − 6'],'Match each quantity to its price, then subtract the fee.'],
+    ['An art booth sells 8 prints at $3.25 and 12 stickers at $0.75. How much remains after a $10 fee?','$25',['$35','$45','$16'],'The two sales totals are $26 and $9. Subtract $10 from $35.'],
+    ['A stand sells 20 cups at $1.40 and 8 snacks at $2.25. It pays a fee of $11. Find the net.','$35',['$46','$57','$17'],'Add $28 and $18, then subtract $11.']
+  ]),
+  decemberSkill('groups','Use GCF and LCM to answer the full question','gcf-lcm',[
+    ['A shop makes as many identical kits as possible from 35 beads, 21 charms and 14 strings. Each kit sells for $6. What is the total revenue?','$42',['$7','$126','$210'],'The GCF is seven kits, and seven times six is $42.'],
+    ['Two trains leave at 2:20, then every 9 and 15 minutes. When do both next leave together?','3:05',['2:44','2:50','3:35'],'The least common multiple is 45 minutes.'],
+    ['A booth makes the greatest number of identical bundles from 28 clips, 42 cards and 56 labels. All items are used. What does each bundle contain?','2 clips, 3 cards and 4 labels',['4 clips, 6 cards and 8 labels','14 of each','3 clips, 2 cards and 4 labels'],'There are 14 bundles. Divide each quantity by 14.'],
+    ['Three friends repeat a task every 6, 8 and 12 minutes. How many minutes until all three repeat together?','24',['12','26','48'],'Twenty-four is the first positive multiple of all three intervals.']
+  ]),
+  decemberSkill('expand','Multiply using distribution and check both terms','distribute',[
+    ['Use distribution to calculate 7 × 48.','7(50 − 2) = 336',['7(50 − 2) = 348','7 × 50 − 2 = 336','7 × 40 + 8 = 336'],'Subtract 7 × 2 from 7 × 50.'],
+    ['Which rewrites 9(8 + s) correctly?','72 + 9s',['72 + s','17 + 9s','72s + 9'],'The nine multiplies the constant and the variable term.'],
+    ['Six packs cost $2.95 each. Use distribution to find change from $20.','$2.30',['$17.70','$2.05','$2.95'],'6(3 − 0.05) is $17.70. Subtract that from $20.'],
+    ['Which is equal to 6 × 39?','6(40 − 1) = 234',['6 × 40 − 1 = 234','6 × 40 − 6 = 239','6(40 + 1) = 234'],'Multiply both 40 and 1 by six and take the difference.']
+  ]),
+  decemberSkill('factor-variable','Factor a variable expression fully','distribute',[
+    ['Factor 42x + 56 using the GCF.','14(3x + 4)',['7(6x + 8)','14(3x + 56)','14(4x + 3)'],'The largest shared factor is fourteen. Divide each term by fourteen.'],
+    ['Factor 32a − 24 using the GCF.','8(4a − 3)',['4(8a − 6)','8(4a + 3)','8(4a − 24)'],'Divide both terms by eight and keep the subtraction.'],
+    ['Factor 27b + 45 using the GCF.','9(3b + 5)',['3(9b + 15)','9(3b + 45)','9(5b + 3)'],'The greatest factor is nine. Check by distributing.'],
+    ['Factor 18n + 12 using the GCF.','6(3n + 2)',['3(6n + 4)','6(3n + 12)','6(2n + 3)'],'Both terms contain a factor of six.']
+  ]),
+  {id:'equivalent-sets',label:'Match all equivalent expressions and reject near matches',section:'distribute',variants:[
+    reviewSelect('Select every expression equivalent to 5(z + 2).',['10 + 5z','z + z + z + z + z + 10'],['5z + 2','10z + 5'],'Expand to five z plus ten and compare.'),
+    reviewSelect('Select every expression equivalent to 2x² + 7x − 3.',['7x − 3 + 2x²','x² + 3x + 4x − 3 + x²'],['9x² − 3','2x² + 7x + 3'],'Compare each coefficient, exponent, and sign.'),
+    reviewSelect('Select every expression equivalent to 3(4 + 2m).',['12 + 6m','6(m + 2)'],['12m + 6','3m + 6'],'Each equivalent expression expands to twelve plus six m.'),
+    reviewSelect('Select every expression equivalent to 4k − 8.',['4(k − 2)','−8 + 2k + 2k'],['4(k − 8)','8 − 4k'],'Distributing or combining like terms gives four k minus eight.')]},
+  decemberSkill('counterexample','Check whether two expressions always agree','distribute',[
+    ['Which input disproves equivalence of 3n + 8 and 5n + 4?','n = 0',['n = 2','Every input gives the same value','No input can compare them'],'At zero the values are eight and four. At two they agree.'],
+    ['Which statement about 4x − 7 and 7 − 4x is true?','They differ at x = 0.',['They are equivalent by the commutative property.','They agree for every x.','Switching order never changes subtraction.'],'At zero, the first is negative seven and the second is seven.'],
+    ['Which pair is equivalent for all x?','3(x + 5) and 3x + 15',['3x + 5 and 5x + 3','3x − 5 and 5 − 3x','3(x + 5) and 3x + 5'],'Distribute to both terms. The equality holds for any x.'],
+    ['Two expressions agree at one input. What can you conclude?','They have the same value at that input.',['They are equivalent for every input.','A counterexample is impossible.','Their coefficients must all match.'],'One matching input cannot prove a statement about all inputs.']
+  ]),
+  ...[
+    ['decimal-division','Decimal division',['6.72 ÷ 0.4','0.72 ÷ 0.06','17.55 ÷ 0.3','9.36 ÷ 0.08'],['16.8','12','58.5','117'],'Scale the dividend and divisor by the same power of ten.'],
+    ['decimal-add','Decimal addition',['5.7 + 0.086','0.36 + 14.028','3.046 + 11.49','9.025 + 5.17'],['5.786','14.388','14.536','14.195'],'Line up decimal points and add by place value.'],
+    ['decimal-sub','Decimal subtraction',['32.4 − 5.86','28.005 − 3.74','19.06 − 0.785','7.7 − 3.89'],['26.54','24.265','18.275','3.81'],'Align the decimals and use zeros as placeholders.'],
+    ['decimal-multiply','Decimal multiplication',['6.4 × 13','8.06 × 17','5.04 × 16','0.85 × 24'],['83.2','137.02','80.64','20.4'],'Multiply by the whole number and check the decimal place.'],
+    ['percent','Percent of a number',['3.6% of 50','44% of 75','0.8% of 500','2.2% of 250'],['1.8','33','4','5.5'],'Divide the percent by 100 and multiply.'],
+    ['absolute-value','Absolute value in a computation',['26 − |5 − 12|','3 × 8 − |13 − 2|','4 + |8 − 14|','30 − |4 − 15|'],['19','13','10','19'],'Evaluate the inside first and use its distance from zero.']
+  ].map(([id,label,prompts,answers,why])=>({id,label,section:'compute',variants:prompts.map((prompt,i)=>mathWordBlank('Evaluate ' + prompt + '. Type the number.',answers[i],why))}))
+];
+
+QUIZ_TOPICS.push('week15-class-review');
+WEEK_SKILLS['week15-class-review'] = classReviewSkills;
+WEEK_GUIDED['week15-class-review'] = ['expand', ...mathWordChoices('What does 8 × 29 become if you use 30 − 1?', '8 × 30 − 8 × 1',['8 × 30 − 1','8 × 30 + 8','8 × 30 + 1'],'The eight multiplies both the 30 and the 1.')];
+WEEK_RECALL['week15-class-review'] = [
+  ['fraction-sub', ...mathWordBlank('Find 12 ÷ p when p = 2/3.', '18', 'Twelve times three-halves is eighteen.')],
+  ['expand', ...mathWordBlank('Use 50 − 1 to calculate 9 × 49.', '441', 'Find 450 minus 9.')],
+  ['groups', ...mathWordBlank('Find the largest number of identical groups from 24 blue and 36 red tiles.', '12', 'The greatest common factor is twelve.')],
+  ['decimal-division', ...mathWordBlank('Find 12.6 ÷ 0.07.', '180', 'Scale both values by 100 to get 1260 ÷ 7.')],
+  ['equivalent-sets', ...reviewSelect('Select every expression equivalent to 6r + 24.',['6(r + 4)','3(2r + 8)'],['6(r + 24)','24r + 6'],'Both correct forms expand to six r plus twenty-four.')]
+];
+WEEK_WRITING['week15-class-review'] = {
+  prompt: 'Invent a shopping situation for 4(3x + 2). Write two equivalent forms and use distribution or combining like terms to show why all three agree. Then explain why one matching input is insufficient to prove equivalence.',
+  review: 'A complete response defines x, accounts for the repeated item and fixed cost, gives two valid equivalent expressions, and shows algebra that works for every input.'
+};

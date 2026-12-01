@@ -34,7 +34,9 @@ function toWeeklyItem(skill, id, [prompt, choices, rationale, format]) {
 }
 
 function weeklyAnswerText(question) {
-  return question.format?.type === 'matching' ? question.rationale : question.options[question.answer] + '. ' + question.rationale;
+  if (question.format?.type === 'matching') return question.rationale;
+  if (question.format?.type === 'select-all') return question.options.slice(0, question.format.count).join(' and ') + '. ' + question.rationale;
+  return question.options[question.answer] + '. ' + question.rationale;
 }
 
 function normalizeMathWord(text) {
@@ -42,9 +44,19 @@ function normalizeMathWord(text) {
 }
 
 function weeklyFormatResponse(question, raw) {
-  const correct = question.format.type === 'blank'
-    ? [question.options[0], ...question.format.aliases].some(term => normalizeMathWord(term) === normalizeMathWord(raw))
-    : raw.length === question.format.prompts.length && raw.every((choice, i) => choice === i);
+  let correct;
+  if (question.format.type === 'blank') {
+    const given = normalizeMathWord(raw);
+    const target = normalizeMathWord(question.options[0]);
+    const decimal = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/;
+    correct = [target, ...question.format.aliases.map(normalizeMathWord)].includes(given)
+      || (decimal.test(target) && decimal.test(given) && Number(target) === Number(given));
+  } else if (question.format.type === 'select-all') {
+    correct = raw.length === question.format.count && new Set(raw).size === raw.length
+      && raw.every(choice => Number.isInteger(choice) && choice >= 0 && choice < question.format.count);
+  } else {
+    correct = raw.length === question.format.prompts.length && raw.every((choice, i) => choice === i);
+  }
   return correct ? question.answer : -1;
 }
 
@@ -273,21 +285,23 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
       response = () => menus.every(menu => menu.value !== '') ? menus.map(menu => Number(menu.value)) : undefined;
       missing = 'Choose a term for each clue.';
     } else {
-      add(group, 'legend', 'Choose one answer');
+      const multiple = kind === 'select-all';
+      add(group, 'legend', multiple ? 'Select all that apply' : 'Choose one answer');
       for (const [letter, number] of order.entries()) {
         const label = add(group, 'label');
-        const radio = add(label, 'input');
-        radio.type = 'radio';
-        radio.name = repair ? 'repair-answer' : 'first-answer';
-        radio.value = number;
-        radio.checked = value === number;
-        radio.disabled = value !== undefined;
+        const choice = add(label, 'input');
+        choice.type = multiple ? 'checkbox' : 'radio';
+        choice.name = repair ? 'repair-answer' : 'first-answer';
+        choice.value = number;
+        choice.checked = multiple ? Boolean(prior?.includes(number)) : value === number;
+        choice.disabled = value !== undefined;
         add(label, 'span', String.fromCharCode(65 + letter) + '. ' + question.options[number]);
       }
       response = () => {
-        const choice = group.querySelector('input:checked');
-        return choice ? Number(choice.value) : undefined;
+        const marked = Array.from(group.querySelectorAll('input:checked'), choice => Number(choice.value));
+        if (marked.length) return multiple ? marked : marked[0];
       };
+      if (multiple) missing = 'Select at least one answer first.';
     }
     if (value === undefined) {
       const submit = add(wrap, 'button', repair ? 'Check repair question' : 'Submit answer');
@@ -308,7 +322,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
       const correct = value === question.answer;
       const waitingForRepair = !repair && !correct;
       const message = waitingForRepair
-        ? ['Not yet.', topicId === 'week15-math-vocab' ? 'Think about where the symbol appears or what job the term describes.' : week === DECEMBER_WEEK ? decemberHint(question.skill) : '', 'Try the fresh second question below.'].filter(Boolean).join(' ')
+        ? ['Not yet.', topicId === 'week15-class-review' ? 'Check the operation, then compare your work with the question.' : topicId === 'week15-math-vocab' ? 'Think about where the symbol appears or what job the term describes.' : week === DECEMBER_WEEK ? decemberHint(question.skill) : '', 'Try the fresh second question below.'].filter(Boolean).join(' ')
         : (correct ? 'Correct. ' : 'The second try is complete. ') + question.rationale;
       add(feedback, 'p', message);
       const read = add(feedback, 'button', waitingForRepair ? 'Read next step' : 'Read feedback', 'secondary');

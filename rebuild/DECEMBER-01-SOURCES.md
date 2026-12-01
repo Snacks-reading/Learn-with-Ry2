@@ -4,7 +4,7 @@ This release adds focused practice for expressions and biomes and focused Ancien
 
 | Course | Source inspected | What the release covers | Remaining checks |
 | --- | --- | --- | --- |
-| Math | Week 15 teacher post, six-page expressions review, Computation 15 worksheet, separate two-page matching handout, and the Expressions StudyMate activities | Powers, order of operations, expression parts and translation, substitution, cost models, GCF, LCM, properties, distribution, equivalence, decimal operations, percentages and vocabulary | Exact IXL prompts, the complete Schoology practice-test and LCM/GCF banks |
+| Math | Week 15 teacher post, six-page expressions review, Computation 15 worksheet, separate two-page matching handout, and the Expressions StudyMate activities | Powers, order of operations, expression parts and translation, substitution, cost models, GCF, LCM, properties, distribution, equivalence, decimal operations, percentages and vocabulary | Private IXL item banks, the complete Schoology practice-test and LCM/GCF banks |
 | Science | Week 15 folder and notices, Chapter 4 reading text, and the biome StudyMate glossary and activity formats | Climate and abiotic/biotic factors, land biomes, aquatic conditions, wetlands, population movement, and vocabulary | Full visual check of Chapter 4, underlying STEMscopedia chapter and the associated linked document and activities |
 | Social Studies | Week materials, Egypt project calendar event, 12-slide Egypt project directions and rubric, Indus webquest directions, and 14-page caste-system handout | Project date, option-by-option checklist and rubric, reading directions, city evidence and inference, historical social divisions and related vocabulary | Underlying Indus links, magazine pages, OER and complete India assessment scope |
 | ELA | Spiral assessment landing page and due/close time | Current deadline and access to prior explanatory-writing practice | Current spiral questions are inside the learner’s unfinished attempt |
@@ -13,3 +13,5 @@ This release adds focused practice for expressions and biomes and focused Ancien
 Practice presents first-attempt feedback, a clue and fresh second question after a miss, and delayed retrieval. New scored items have their own topic IDs. Prior-week work remains available through Prior Weeks.
 
 The Math vocabulary practice uses terms from the assigned expressions flashcards. It includes typed recall, four four-clue matching sets, and multiple-choice notation checks. Radicand and root index extend the classroom powers vocabulary as extra notation practice.
+
+Reviewed the rendered first page of the expressions PDF. Added new practice for the fraction-base, select-all, computation and applied-expression skills, with original examples. The three assigned IXL skill titles are covered by distributive multiplication, variable-expression factoring and a mixed expressions checkpoint. The practice does not reproduce vendor item banks.
