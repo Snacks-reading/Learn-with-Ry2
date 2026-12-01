@@ -546,3 +546,50 @@ WEEK_RECALL['week15-aquatic-zones'] = [
   ['lakes', ...mathWordChoices('What lake habitat has enough light on the bottom for rooted plants?', 'Littoral zone',['Deep-water zone','Oceanic zone','Thermocline'],'It is the shallow water near the shoreline.')],
   ['changes', ...mathWordChoices('A pond loses oxygen as organisms break down a thick layer of old leaves. Which process does this illustrate?', 'Decomposition',['Evaporation only','Glaciation','Tides'],'Decomposers can use dissolved oxygen.')]
 ];
+
+const propertyNames = ['Multiplicative identity','Additive identity','Commutative property','Distributive property','Associative property'];
+const assessedFormats = [
+  {id:'review-properties',label:'Match equations to their properties',section:'distribute',
+    variants:[
+      mathWordMatch(propertyNames,['6 × 1 = 6','8 + 0 = 8','3 + 9 = 9 + 3','4(x + 8) = 4x + 32','(2 + 5) + 7 = 2 + (5 + 7)']),
+      mathWordMatch(propertyNames,['13 × 1 = 13','0 + 15 = 15','2 × 7 = 7 × 2','7(2 + y) = 14 + 7y','(5 × 4) × 3 = 5 × (4 × 3)']),
+      mathWordMatch(propertyNames,['1 × 24 = 24','19 + 0 = 19','10 + 4 + 6 = 4 + 6 + 10','3(5 − t) = 15 − 3t','(10 + 5) + 2 = 10 + (5 + 2)']),
+      mathWordMatch(propertyNames,['32 × 1 = 32','0 + 82 = 82','6 × 2 = 2 × 6','8(3 + n) = 24 + 8n','(6 × 2) × 4 = 6 × (2 × 4)'])]},
+  {id:'select-three',label:'Select three equivalent expressions',section:'distribute',variants:[
+    reviewSelect('Select three expressions equivalent to 21m + 15m.',['36m','3(12m)','3(7m + 5m)'],['36','7m + 5m','21m + 15'],'Combine like terms or distribute to verify thirty-six m.'),
+    reviewSelect('Select three expressions equivalent to 18q + 24q.',['42q','6(7q)','6(3q + 4q)'],['42','7q','18 + 24q'],'Check the sum and the variable in every choice.'),
+    reviewSelect('Select three expressions equivalent to 17y + 23y.',['40y','5(8y)','2(9y + 11y)'],['40','8y','17y + 23'],'All three correct forms simplify to forty y.'),
+    reviewSelect('Select three expressions equivalent to 12a + 36a.',['48a','4(12a)','4(3a + 9a)'],['48','12a','12a + 36'],'Each correct form simplifies to forty-eight a.')]},
+  {id:'triangle-decimal',label:'Type triangle area as a decimal',section:'fraction-values',variants:[
+    mathWordBlank('A triangle has base 5.6 cm and height 9 cm. Type its area in square centimeters.', '25.2', 'Half of 5.6 × 9 is 25.2.'),
+    mathWordBlank('A triangle has base 8.4 m and height 7 m. Type its area in square meters.', '29.4', 'One-half of 58.8 is 29.4.'),
+    mathWordBlank('A triangle has base 3.5 inches and height 12 inches. Type its area in square inches.', '21', 'One-half of 3.5 × 12 is 21.'),
+    mathWordBlank('A triangle has base 6.4 cm and height 8 cm. Type its area in square centimeters.', '25.6', 'One-half of 51.2 is 25.6.')]},
+  {id:'term-count',label:'Count terms through grouping and other operations',section:'fraction-values',variants:[
+    mathWordBlank('How many top-level terms are in 5 ÷ 2 + (3 × 4) − 7 + 6 ÷ 3?', '4', 'Count the four parts separated by top-level plus or minus signs.'),
+    mathWordBlank('How many top-level terms are in 3x² + 4(x − 7) − x + 10?', '4', 'The subtraction inside parentheses is part of the single term 4(x − 7).'),
+    mathWordBlank('How many top-level terms are in 8 ÷ 3 − 4 + (3 + 5) × 2?', '3', 'The expression has three parts. The addition inside parentheses does not split a top-level term.'),
+    mathWordBlank('How many top-level terms are in 2(4x − 7) + 5x − 1 + 8 ÷ 4?', '4', 'Read grouping and division as parts of individual terms.')]}
+];
+WEEK_SKILLS['week15-class-review'].push(...assessedFormats);
+WEEK_TOPICS['week15-class-review'].sections.push(
+  ['review-labels','Recognize properties, terms and quantities in the test format',
+    'Adding zero is the additive identity. Multiplying by one is the multiplicative identity. Count only the terms separated by addition or subtraction outside grouping. In a select-three question, simplify and check every option before submitting.',
+    'In 2(x − 7) + 3x − 4 there are three top-level terms before simplifying. The minus sign inside parentheses stays with the first term. To calculate a triangle’s area, find half the base times the height.']
+);
+
+WEEK_TOPICS['week15-india'].readings.push(
+  ['Ancient India Magazine · scan pages 2–10', null, 'Look for the evidence used to reconstruct Indus cities. Separate details found in ruins from hypotheses about the cities’ decline.'],
+  ['Ancient India Magazine · scan pages 11–18', null, 'Follow the account of Indo-Aryan migration, Sanskrit, oral traditions, social divisions and religious vocabulary. Use the last pages to review the names and places.']
+);
+WEEK_TOPICS['week15-india'].sections.push(
+  ['magazine-cities','Use clues about Harappa and Mohenjo-Daro',
+    'Farming along the Indus supported a surplus and specialized jobs. Harappa and Mohenjo-Daro show evidence of planned streets, public buildings, storage and craft work. Since scholars have not deciphered the Indus script, archaeology can answer some questions much better than others.',
+    'A street grid and drains support a conclusion about city planning. They cannot tell you exactly what a seal inscription says.'],
+  ['magazine-change','Compare hypotheses about decline and migration',
+    'The reading describes changes in river flow and the supply of water as possible pressures on Indus settlements. It also describes the movement of Indo-Aryan people through mountain passes and later settlement in the Ganges region. A migration account does not by itself establish a single cause for the earlier cities’ decline.',
+    'If a river no longer supplies enough water, crops and settlement can be affected. Look for evidence of the river’s old course before treating that explanation as certain.'],
+  ['magazine-words','Connect Sanskrit, the Vedas and religious vocabulary',
+    'Sanskrit is part of the Indo-European language family. Hymns and other teachings were passed down orally before written collections. The Vedas preserve early religious material. The reading names Indra, Brahma, Vishnu, Krishna, Rama and Shiva alongside the vocabulary of dharma and karma.',
+    'A question about preserving hymns across generations points to oral tradition. A question about duties or conduct points to dharma.']
+);

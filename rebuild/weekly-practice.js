@@ -341,7 +341,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     let secondTryComplete = true;
     if (selected !== item.answer) {
       const guidedVariant = DECEMBER_GUIDED_REPAIR[weeklyGuidedRepairTopic(item)];
-      const variant = item.format?.type === 'matching' ? item.skill.matchRepair : guidedVariant ?? item.skill.variants[3];
+      const variant = item.format?.type === 'matching' ? (item.skill.matchRepair ?? item.skill.variants[3]) : guidedVariant ?? item.skill.variants[3];
       const repair = toWeeklyItem(item.skill, weeklyRepairId(item), variant);
       const repairOrder = attempt.orders[repair.id] ??= RyChoiceLayout.orders([repair])[repair.id] ?? [];
       const repairValue = attempt.repairs?.[repair.id];
