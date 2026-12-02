@@ -287,6 +287,31 @@ function classroomProgress() {
   }
 }
 
+function classroomNext(progress) {
+  for (const [subject, units] of Object.entries(CLASSROOM_WEEK)) {
+    for (const unit of units) {
+      const record = progress[subject + '/' + unit.id];
+      if (unit.lessons.some((_, index) => !record?.guided[index]?.done)) return [subject, unit.id, 'learn-next'];
+      if (unit.lessons.some((_, index) => !record?.assessment[index]?.done)
+          || (unit.writing && !record?.writing) || (unit.performance && !record?.performanceDone)) {
+        return [subject, unit.id, 'assess-next'];
+      }
+    }
+  }
+  return null;
+}
+
+function renderClassroomFlow(main) {
+  const next = classroomNext(classroomProgress());
+  if (next) {
+    renderClassroomWeek(main, ...next);
+    return;
+  }
+  intro(main, 'November 30–December 4', 'Schoolwork complete', 'You finished this week’s guided practice and assessments in Learn With Ry.');
+  link(main, 'See your first-try results', '#progress', 'button');
+  link(main, 'Review a lesson', '#week', 'button secondary');
+}
+
 function renderClassroomWeek(main, subjectId, unitId, phase) {
   const units = CLASSROOM_WEEK[subjectId];
   const subject = DECEMBER_WEEK.subjects[subjectId];
@@ -323,7 +348,12 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
   const record = progress[recordId] ??= {guided:{}, assessment:{}};
   const completed = index => record.guided[index]?.done;
   const ready = unit.lessons.every((_, index) => completed(index));
-  const assess = phase === 'assess' && ready;
+  const sequence = phase === 'learn-next' || phase === 'assess-next';
+  const assess = (phase === 'assess' || phase === 'assess-next') && ready;
+  if (sequence) {
+    const all = Object.entries(CLASSROOM_WEEK).flatMap(([name, group]) => group.map(entry => name + '/' + entry.id));
+    add(main, 'p', 'Assignment ' + (all.indexOf(recordId) + 1) + ' of ' + all.length, 'eyebrow');
+  }
   intro(main, SUBJECTS[subjectId].name, unit.title);
   const status = add(main, 'p', '', 'muted');
   status.setAttribute('role', 'status');
@@ -336,6 +366,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
   }
   let assessmentLink;
   const actions = add(main, 'nav', undefined, 'lesson-actions');
+  actions.hidden = sequence;
   actions.setAttribute('aria-label', 'Assignment steps');
   link(actions, 'Learn and practice', route, 'button secondary');
   const locked = add(actions, 'p', 'Finish the guided questions to open the independent assessment.');
@@ -443,7 +474,8 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
       record.order = shuffled(unit.lessons.map((_, index) => index));
       save();
     }
-    addPassage();
+    const pending = record.order.find(index => !record.assessment[index]?.done);
+    if (!sequence || pending !== undefined) addPassage();
     const result = add(main, 'p', '', 'panel');
     result.setAttribute('role', 'status');
     const update = () => {
@@ -453,14 +485,23 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
         ? score + ' of ' + unit.lessons.length + ' correct on the first try.'
         : finished.length + ' of ' + unit.lessons.length + ' questions complete.';
     };
+    function advance(parent, label, destination) {
+      const button = link(parent, label, destination, 'button');
+      if (location.hash === destination) button.onclick = event => { event.preventDefault(); render(); };
+    }
     for (const [position, index] of record.order.entries()) {
+      if (sequence && index !== pending) continue;
       const lesson = unit.lessons[index];
       const card = add(main, 'article', undefined, 'panel lesson-section');
-      add(card, 'h2', 'Question ' + (position + 1));
+      add(card, 'h2', 'Question ' + (position + 1) + ' of ' + unit.lessons.length);
       const state = record.assessment[index] ??= {};
-      showQuestion(card, lesson.assess, state, position + 30, update, true);
+      showQuestion(card, lesson.assess, state, position + 30, () => {
+        update();
+        if (sequence) advance(card, 'Continue', route + '/assess-next');
+      }, true);
     }
     update();
+    if (sequence && pending !== undefined) return;
     if (unit.writing) {
       const card = add(main, 'section', undefined, 'panel');
       add(card, 'h2', 'Write your response');
@@ -468,6 +509,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
       const input = add(add(card, 'label', 'Your response'), 'textarea');
       input.rows = 5;
       input.value = record.writing ?? '';
+      if (sequence && record.writing) advance(card, 'Next assignment', '#class/flow');
       const review = add(card, 'div');
       const button = add(card, 'button', 'Save and compare with the model', 'button');
       button.onclick = () => {
@@ -480,6 +522,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
         review.replaceChildren();
         add(review, 'p', unit.writing[1]);
         add(review, 'p', 'Compare your response with the model. This writing is for self-review.');
+        if (sequence) advance(review, 'Next assignment', '#class/flow');
       };
     }
     if (unit.performance) {
@@ -487,14 +530,29 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
       add(card, 'h2', 'Perform and check');
       add(card, 'p', unit.performance);
       listen(card, 'Read performance directions', [unit.performance]);
+      if (sequence && !record.performanceDone) {
+        const button = add(card, 'button', 'I finished the performance check', 'button');
+        button.onclick = () => {
+          record.performanceDone = true;
+          save();
+          button.remove();
+          advance(card, 'See my results', '#class/flow');
+        };
+      }
+    }
+    if (sequence && !unit.writing && (!unit.performance || record.performanceDone)) {
+      advance(main, classroomNext(progress) ? 'Next assignment' : 'See my results', '#class/flow');
     }
     return;
   }
 
   addPassage();
-  if (unit.readingNote) add(main, 'p', unit.readingNote, 'panel');
-  if (unit.reading) renderEmbeddedWeekReading(main, unit.reading, true);
-  if (unit.id === 'egypt') {
+  if ((!sequence || !completed(0)) && unit.readingNote) add(main, 'p', unit.readingNote, 'panel');
+  if (unit.reading) {
+    renderEmbeddedWeekReading(main, unit.reading, true);
+    if (sequence && completed(0)) main.lastElementChild.open = false;
+  }
+  if (unit.id === 'egypt' && (!sequence || !completed(0))) {
     const options = add(main, 'details', undefined, 'panel');
     add(options, 'summary', 'Project requirements by option');
     for (const [, title, requirements] of WEEK_TOPICS['week15-egypt-project'].sections.slice(1)) {
@@ -513,7 +571,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
       add(card, 'p', [meaning, example].filter(Boolean).join('. ') + '.');
     });
   }
-  if (unit.lessons.length > 4) {
+  if (!sequence && unit.lessons.length > 4) {
     const outline = add(main, 'details', undefined, 'panel');
     add(outline, 'summary', 'Jump to a lesson');
     const items = add(outline, 'ol');
@@ -522,6 +580,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
     }
   }
   const finish = add(main, 'div');
+  const nextLesson = unit.lessons.findIndex((_, index) => !completed(index));
   function updateGuided() {
     finish.replaceChildren();
     const count = unit.lessons.filter((_, index) => completed(index)).length;
@@ -529,10 +588,15 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
     if (count === unit.lessons.length) {
       locked.hidden = true;
       assessmentLink ??= link(actions, 'Independent assessment', route + '/assess', 'button');
-      link(finish, 'Start independent assessment', route + '/assess', 'button');
+      link(finish, 'Start independent assessment', route + (sequence ? '/assess-next' : '/assess'), 'button');
+    } else if (sequence && completed(nextLesson)) {
+      const next = route + '/learn-next';
+      const button = link(finish, 'Next lesson', next, 'button');
+      if (location.hash === next) button.onclick = event => { event.preventDefault(); render(); };
     }
   }
   for (const [index, lesson] of unit.lessons.entries()) {
+    if (sequence && index !== nextLesson) continue;
     const card = add(main, 'article', undefined, 'panel lesson-section');
     const heading = add(card, 'h2', lesson.title);
     heading.id = 'classroom-lesson-' + index;

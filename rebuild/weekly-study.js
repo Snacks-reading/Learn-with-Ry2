@@ -20,8 +20,9 @@ function renderStudyHome(main) {
   const copy = add(hero, 'div', undefined, 'hero-copy');
   add(copy, 'p', DECEMBER_WEEK.dates, 'eyebrow');
   add(copy, 'h1', 'Ready for this week, Ry?');
-  link(copy, 'Start this week', '#week', 'button hero-action');
+  link(copy, 'Start or continue schoolwork', '#class/flow', 'button hero-action');
   const links = add(copy, 'div', undefined, 'hero-links');
+  link(links, 'This week’s assignments', '#week');
   link(links, 'Past weeks', '#archive');
   link(links, 'Table of contents', '#contents');
 }
@@ -29,6 +30,7 @@ function renderStudyHome(main) {
 function renderCurrentWeek(main, week = DECEMBER_WEEK) {
   add(main, 'h1', week.dates);
   weekTabs(main, week === DECEMBER_WEEK ? 'current' : 'november');
+  if (week === DECEMBER_WEEK) link(main, 'Start or continue schoolwork', '#class/flow', 'button');
   const list = add(main, 'div', undefined, 'subject-list');
   for (const [id, subject] of Object.entries(week.subjects)) {
     const row = add(list, 'article', undefined, 'subject-row');
@@ -217,6 +219,7 @@ function renderContents(main) {
 function renderCurrentPractice(main) {
   add(main, 'h1', 'Practice');
   add(main, 'p', DECEMBER_WEEK.dates, 'muted');
+  link(main, 'Start or continue schoolwork', '#class/flow', 'button');
   const list = add(main, 'div', undefined, 'subject-list');
   for (const [subjectId, units] of Object.entries(CLASSROOM_WEEK)) {
     const card = add(list, 'section', undefined, 'panel current-practice');
