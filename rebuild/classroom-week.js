@@ -241,6 +241,13 @@ CLASSROOM_WEEK.MATH.splice(3, 0, {
   })
 });
 
+const casteReading = CLASSROOM_WEEK.SS.find(unit => unit.id === 'caste');
+casteReading.lessons.push(cl('Compare the India and Egypt social structures',
+  ['The India reading uses the term varna for the four broad divisions. It retells a creation account in which roles come from different parts of Brahma’s body. Treat that account as a historical explanation for the hierarchy.', 'The assigned comparison asks what the two societies had in common. Both grouped people by roles, with religious leaders and rulers above many workers, and both depended on people doing specialized work.', 'For a difference, India’s assigned reading emphasizes rules about birth, work, marriage and contact, and exclusion of Dalit communities. Egyptian society is usually shown with a pharaoh at the top and separate groups such as scribes. A good comparison names one supported similarity and one supported difference.'],
+  cq('Which is a similarity supported by both classroom models?', 'Each connects social position to roles such as religious leadership, rule or labor.', ['Each has a pharaoh above four varnas.','Each has the same group names.','Each places all occupations on one level.'], 'Look for roles that appear in both societies even when the names differ.', 'Both distinguish leadership and specialized work.', 'The names and exact organization of the groups are different.'),
+  cq('Which is a supported difference between the two classroom diagrams?', 'The Egyptian model shows a pharaoh, while the India reading describes four varnas and groups excluded from them.', ['Both diagrams show the same Egyptian rulers.','The India reading gives everyone the same social role.','The Egyptian diagram uses Brahmins as the title of a pharaoh.'], 'Find a term unique to each model.', 'Pharaoh is an Egyptian title.', 'The four varnas and exclusion of Dalit communities are features discussed in the India reading.')));
+casteReading.readingNote = 'Read the four-group model, then explain how duties, occupation and social rules were connected in the historical source. For your notebook, make your own labeled diagram. Include the people described outside the four groups. Use the comparison lesson to check one similarity and one difference with Egypt.';
+
 // Keep the handout sequence together as a second applied check.
 const matchingMath = CLASSROOM_WEEK.MATH.find(unit => unit.id === 'matching');
 matchingMath.lessons.push(cl('Handle a row with no match',
@@ -366,7 +373,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
       const fields = add(area, 'fieldset');
       add(fields, 'legend', q.prompt);
       if (key.length > 1 && !q.clues) add(fields, 'p', 'Select all that apply.');
-      listen(area, 'Read question and choices', [q.prompt, ...q.clues ?? [], ...options, ...q.clues ? key.slice().sort() : []]);
+      listen(area, 'Read question and choices', [q.prompt, ...(q.clues ?? []), ...options, ...(q.clues ? key.slice().sort() : [])]);
       const feedback = add(area, 'div');
       feedback.setAttribute('role', 'status');
       if (state.first !== undefined) add(feedback, 'p', 'Your first answer: ' + state.first.join(', '));
@@ -485,6 +492,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
   }
 
   addPassage();
+  if (unit.readingNote) add(main, 'p', unit.readingNote, 'panel');
   if (unit.reading) renderEmbeddedWeekReading(main, unit.reading, true);
   if (unit.id === 'egypt') {
     const options = add(main, 'details', undefined, 'panel');
@@ -537,7 +545,7 @@ function renderClassroomWeek(main, subjectId, unitId, phase) {
     showQuestion(card, lesson.practice, state, index, updateGuided, false);
   }
   updateGuided();
-  readingText = [unit.title, ...unit.passage ?? [], ...unit.lessons.flatMap(lesson => [lesson.title, ...lesson.steps])].join('. ');
+  readingText = [unit.title, ...(unit.passage ?? []), ...unit.lessons.flatMap(lesson => [lesson.title, ...lesson.steps])].join('. ');
 }
 
 const CLASSROOM_TOPIC_ROUTES = {
