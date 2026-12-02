@@ -60,12 +60,12 @@ function sourceView(main){intro(main,'Classroom Sources','What supports each les
 function preview(main,id){const lesson=catalog.lessons.find(x=>x.id===id);if(!lesson){add(main,'h1','Lesson not found');return;}intro(main,lesson.releaseStatus==='verified'?'Learn With Ry':'Source review preview',lesson.title,lesson.releaseStatus==='verified'?lesson.scopeStatus:'Prior teaching is available here for review while the source bundle is reconciled.');if(lesson.releaseStatus!=='verified')reviewNotice(main);const paragraphs=Array.isArray(lesson.teach)?lesson.teach:[];paragraphs.forEach(t=>add(main,'p',typeof t==='string'?t:JSON.stringify(t)));readingText=[lesson.title,...paragraphs.filter(t=>typeof t==='string')].join('. ');document.getElementById('read').textContent='Read this lesson';if(lesson.model){add(main,'h2','Worked example');add(main,'p',lesson.model.prompt);add(main,'p',lesson.model.reasoning);add(main,'p',lesson.model.answer);readingText+=' '+[lesson.model.prompt,lesson.model.reasoning,lesson.model.answer].filter(Boolean).join('. ');}if(['ELA','MATH'].includes(lesson.subject)){const details=add(main,'details');add(details,'summary','Keep a review note');const area=add(details,'textarea');area.setAttribute('aria-label','Review note');area.value=state.writing[id]||'';area.oninput=()=>{state.writing[id]=area.value;save();};const read=add(details,'button','Read review prompt');read.type='button';read.onclick=()=>speak('What idea do you want to revisit? Use this space to keep a review note.');}const b=add(main,'button','Bookmark this lesson','secondary');b.onclick=()=>{state.bookmarks[id]=true;save();b.textContent='Bookmarked';};}
 function render(){if(!catalog)return;stopAudio();const main=document.getElementById('main');main.replaceChildren();delete main.dataset.recording;readingText='';document.getElementById('read').textContent='Read this page';const [route='home', id, subId, index] = (location.hash.slice(1) || 'home').split('/');
 document.body.classList.toggle('home-view', route === 'home');
-const navRoute = ({study:'week', check:'practice', unit:'practice', subject:'contents'})[route] ?? route;
+const navRoute = ({study:'week', class:'week', check:'practice', unit:'practice', subject:'contents'})[route] ?? route;
 document.querySelectorAll('nav a').forEach(a => {
   if (a.hash === '#' + navRoute) a.setAttribute('aria-current','page');
   else a.removeAttribute('aria-current');
 });
-const titles = {home:'Home', week:'This week', study:'This week', contents:'Table of contents',
+const titles = {home:'Home', week:'This week', study:'This week', class:'This week', contents:'Table of contents',
   subject:'Subjects', sources:'Classroom sources', practice:'Practice', check:'Practice',
   archive:'Prior weeks', progress:'Progress', preview:'Source review'};
 document.getElementById('breadcrumb').textContent = titles[route] ?? 'Learn With Ry';
@@ -110,8 +110,12 @@ else if(route==='lesson')window.renderVerifiedLesson(main,id);
 else if(route==='preview')preview(main,id);
 else if(route==='sources')sourceView(main);
 else if(route==='practice')renderCurrentPractice(main);
-else if(route==='progress')renderWeekProgress(main, id===NOVEMBER_WEEK.id ? NOVEMBER_WEEK : DECEMBER_WEEK);
+else if(route==='progress'){
+  if (id===NOVEMBER_WEEK.id) renderWeekProgress(main,NOVEMBER_WEEK);
+  else renderClassroomProgress(main);
+}
 else if(route==='history')parentProgress(main);
+else if(route==='week-history')renderWeekProgress(main,DECEMBER_WEEK);
 else if(route==='archive'){
   add(main,'h1','Prior weeks');
   weekTabs(main, 'archive');
@@ -122,17 +126,19 @@ else if(route==='archive'){
   link(p,'November 9–13 lessons','#week/2026-11-09','button');
   link(p,'November 6 and earlier','archive/2026-11-06/index.html','button secondary');
   link(p,'November 6 lesson records','#history','button secondary');
+  link(p,'Earlier Ecology Source Practice','ecology-mixed-practice.html','button secondary');
+  link(p,'Earlier Ecology Transfer Lab','ecology-transfer-practice.html','button secondary');
   link(p,'Earlier Ecology records','curriculum-2026-11/ecology/index.html#progress','button secondary');
   const b=add(p,'button','Download device history','secondary');b.onclick=exportHistory;
 }
 else { if (location.hash !== '#home') location.hash='home'; return; }
-const ownNarration = ['preview','lesson','unit','bridge','study','check','week'].includes(route);
+const ownNarration = ['preview','lesson','unit','bridge','study','check','week','class'].includes(route);
 if (ownNarration && readingText) syncNarration(main.dataset.recording ?? '');
-if (route === 'study' && index) {
-  const target = document.getElementById('topic-' + index);
+if ((route === 'study' || route === 'class') && index) {
+  const target = document.getElementById(route === 'class' && index.startsWith('lesson-') ? 'classroom-' + index : 'topic-' + index);
   if (target) {
     target.scrollIntoView({block: 'start'});
-    target.querySelector('h3').focus({preventScroll: true});
+    (target.matches('h2') ? target : target.querySelector('h3')).focus({preventScroll: true});
     return;
   }
 }

@@ -29,12 +29,6 @@ function renderStudyHome(main) {
 function renderCurrentWeek(main, week = DECEMBER_WEEK) {
   add(main, 'h1', week.dates);
   weekTabs(main, week === DECEMBER_WEEK ? 'current' : 'november');
-  if (week === DECEMBER_WEEK) {
-    const math = add(main, 'nav', undefined, 'lesson-actions');
-    math.setAttribute('aria-label', 'This week’s Math practice');
-    link(math, 'All Math vocabulary questions', '#check/week15-math-vocab', 'button');
-    link(math, 'Math class-review practice', '#check/week15-class-review', 'button secondary');
-  }
   const list = add(main, 'div', undefined, 'subject-list');
   for (const [id, subject] of Object.entries(week.subjects)) {
     const row = add(list, 'article', undefined, 'subject-row');
@@ -69,18 +63,12 @@ function renderWeekLesson(main, subjectId, topicId) {
     link(main, 'This week', '#week');
     return;
   }
-  const weekRoute = week === NOVEMBER_WEEK ? '#week/' + week.id : '#week';
-  link(main, '← ' + week.dates, weekRoute, 'back-link');
-  if (week === DECEMBER_WEEK && DECEMBER_INFO[subjectId]) {
-    const [detail, label, href] = DECEMBER_INFO[subjectId];
-    intro(main, SUBJECTS[subjectId].name, subject.title, detail);
-    const previewTopic = href.split('/').at(-1);
-    renderEmbeddedWeekReading(main, previewTopic);
-    link(main, label, href, 'button secondary');
-    link(main, 'Open practice', '#check/' + previewTopic, 'button secondary');
-    readingText = subject.title + '. ' + detail;
+  if (week === DECEMBER_WEEK) {
+    const currentUnit = CLASSROOM_TOPIC_ROUTES[topicId]?.[1];
+    renderClassroomWeek(main, subjectId, currentUnit);
     return;
   }
+  link(main, '← ' + week.dates, '#week/' + week.id, 'back-link');
   const id = topicId ?? (subject.topics.length === 1 ? subject.topics[0] : '');
   if (!subject.topics.includes(id)) {
     intro(main, SUBJECTS[subjectId].name, subject.title, subject.detail);
@@ -185,30 +173,21 @@ function renderContents(main) {
   const current = add(main, 'section', undefined, 'panel');
   add(current, 'h2', DECEMBER_WEEK.dates);
   const entries = [];
-  for (const [subjectId, subject] of Object.entries(DECEMBER_WEEK.subjects)) {
+  for (const [subjectId, units] of Object.entries(CLASSROOM_WEEK)) {
     const group = add(current, 'section', undefined, 'contents-group');
     add(group, 'h3', SUBJECTS[subjectId].name);
-    const grouped = [];
-    for (const id of subject.topics) {
-      const topic = WEEK_TOPICS[id];
-      const base = '#study/' + subjectId + '/' + id;
+    const grouped = units.map(unit => {
+      const base = '#class/' + subjectId + '/' + unit.id;
       const block = add(group, 'div', undefined, 'contents-topic');
-      link(block, topic.title, base);
+      link(block, unit.title, base);
       const list = add(block, 'ul');
-      const subRows = [];
-      for (const [key, title, teaching] of topic.sections) {
+      const subRows = unit.lessons.map((lesson, index) => {
         const row = add(list, 'li');
-        link(row, title, base + '/' + key);
-        subRows.push([row, (title + ' ' + teaching).toLowerCase()]);
-      }
-      const search = (SUBJECTS[subjectId].name + ' ' + topic.title + ' ' + subject.detail).toLowerCase();
-      grouped.push({block, search, subRows});
-    }
-    if (!grouped.length) {
-      const block = add(group, 'p');
-      link(block, subject.title, '#study/' + subjectId);
-      grouped.push({block, search: (SUBJECTS[subjectId].name + ' ' + subject.title).toLowerCase(), subRows: []});
-    }
+        link(row, lesson.title, base + '/lesson-' + index);
+        return [row, [lesson.title, ...lesson.steps].join(' ').toLowerCase()];
+      });
+      return {block, search: (SUBJECTS[subjectId].name + ' ' + unit.title).toLowerCase(), subRows};
+    });
     entries.push({group, grouped});
   }
   const prior = add(main, 'section', undefined, 'panel');
@@ -239,11 +218,10 @@ function renderCurrentPractice(main) {
   add(main, 'h1', 'Practice');
   add(main, 'p', DECEMBER_WEEK.dates, 'muted');
   const list = add(main, 'div', undefined, 'subject-list');
-  for (const [subjectId, subject] of Object.entries(DECEMBER_WEEK.subjects)) {
+  for (const [subjectId, units] of Object.entries(CLASSROOM_WEEK)) {
     const card = add(list, 'section', undefined, 'panel current-practice');
     add(card, 'h2', SUBJECTS[subjectId].name);
-    if (subject.topics.length) subject.topics.forEach(id => link(card, ...WEEK_TOPICS[id].practice));
-    else link(card, 'Open lesson and earlier practice', '#study/' + subjectId);
+    units.forEach(unit => link(card, unit.title, '#class/' + subjectId + '/' + unit.id));
   }
   link(main, 'Scores and saved responses', '#progress', 'button secondary');
   link(main, 'Previous weeks’ practice', '#archive', 'button secondary');

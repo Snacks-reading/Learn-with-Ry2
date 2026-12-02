@@ -12,7 +12,7 @@ const DECEMBER_WEEK = {
   },
   datesToKnow: [
     ['Monday, November 30', 'Math · Computation 15, distributive multiplication on IXL, expressions review, matching handout and practice-test reflection on the weekly plan', '#study/MATH'],
-    ['Tuesday, December 1', 'Math · Finish the LCM/GCF practice if needed and work on IXL factoring variable expressions', '#practice'],
+    ['Tuesday, December 1', 'Math · Finish the LCM/GCF practice if needed and work on IXL factoring variable expressions', '#class/MATH/factor'],
     ['Wednesday, December 2', 'Social Studies · Ancient Egypt major project due', '#study/SS/week15-egypt-project'],
     ['Wednesday, December 2', 'Math · Matching Equivalent Expressions due. IXL Expressions with Variables checkpoint assigned.', '#check/week15-class-review'],
     ['Thursday, December 3', 'Math · Study for the Expressions test', '#check/week15-class-review'],
