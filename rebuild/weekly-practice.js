@@ -144,6 +144,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
   status.setAttribute('role', 'status');
 
   if (!Object.hasOwn(FORM_NAMES, form)) {
+    renderEmbeddedWeekReading(wrap, topicId, true);
     add(wrap, 'h2', 'Choose a form');
     add(wrap, 'p', 'First answers save on this device. Read-aloud can be used during independent practice.');
     link(wrap, 'Read the lesson and examples', studyLink, 'button secondary');
@@ -184,6 +185,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     }
   }
   if (!attempt) {
+    if (!form.startsWith('R')) renderEmbeddedWeekReading(wrap, topicId, true);
     const independent = add(wrap, 'label', undefined, 'practice-choice');
     const isIndependent = add(independent, 'input');
     isIndependent.type = 'checkbox';
@@ -251,6 +253,18 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     if (location.hash !== routeKey) return;
     history.replaceState(null, '', base + '/' + index);
     render();
+  }
+
+  function showWorkedMath(parent, question, value) {
+    const steps = mathSolutionSteps(question);
+    const review = mathResponseReview(question, value, attempt.responses?.[question.id]);
+    add(parent, 'h4', 'Step-by-step solution');
+    const list = add(parent, 'ol');
+    steps.forEach(step => add(list, 'li', step));
+    review.forEach(message => add(parent, 'p', message));
+    const read = add(parent, 'button', 'Read the solution aloud', 'secondary');
+    read.type = 'button';
+    read.onclick = () => speak([...steps.map((step, i) => 'Step ' + (i + 1) + '. ' + step), ...review].join(' '));
   }
 
   function showQuestion(question, order, value, repair = false) {
@@ -326,10 +340,11 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
       const waitingForRepair = !repair && !correct;
       const message = waitingForRepair
         ? ['Not yet.', topicId === 'week15-class-review' ? 'Check the operation, then compare your work with the question.' : topicId === 'week15-math-vocab' ? 'Think about where the symbol appears or what job the term describes.' : week === DECEMBER_WEEK ? decemberHint(question.skill) : '', 'Try the fresh second question below.'].filter(Boolean).join(' ')
-        : (correct ? 'Correct. ' : 'The second try is complete. ') + question.rationale;
+        : (correct ? 'Correct. ' : 'The second try is complete. ') + (subject === 'MATH' ? '' : question.rationale);
       add(feedback, 'p', message);
       const read = add(feedback, 'button', waitingForRepair ? 'Read next step' : 'Read feedback', 'secondary');
       read.onclick = () => speak(message);
+      if (subject === 'MATH' && !waitingForRepair) showWorkedMath(feedback, question, value);
     }
   }
 
@@ -352,7 +367,11 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
       toRead = repair;
       toReadOrder = repairOrder;
       if (secondTryComplete) {
-        add(wrap, 'p', 'Original answer · ' + weeklyAnswerText(item));
+        if (subject === 'MATH') {
+          const original = add(wrap, 'section', undefined, 'feedback');
+          add(original, 'h3', 'Your original question');
+          showWorkedMath(original, item, selected);
+        } else add(wrap, 'p', 'Original answer · ' + weeklyAnswerText(item));
         link(add(wrap, 'p'), 'Review the worked example', studyLink + '/' + item.skill.section);
       }
     }

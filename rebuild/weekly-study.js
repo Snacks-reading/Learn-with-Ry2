@@ -74,7 +74,10 @@ function renderWeekLesson(main, subjectId, topicId) {
   if (week === DECEMBER_WEEK && DECEMBER_INFO[subjectId]) {
     const [detail, label, href] = DECEMBER_INFO[subjectId];
     intro(main, SUBJECTS[subjectId].name, subject.title, detail);
+    const previewTopic = href.split('/').at(-1);
+    renderEmbeddedWeekReading(main, previewTopic);
     link(main, label, href, 'button secondary');
+    link(main, 'Open practice', '#check/' + previewTopic, 'button secondary');
     readingText = subject.title + '. ' + detail;
     return;
   }
@@ -108,8 +111,9 @@ function renderWeekLesson(main, subjectId, topicId) {
   const heading = add(learn, 'h2', 'Readings and activities');
   heading.id = 'lesson-readings';
   heading.tabIndex = -1;
+  renderEmbeddedWeekReading(learn, id);
   const readings = add(learn, 'ul', undefined, 'reading-list');
-  for (const [label, url, instruction] of topic.readings) {
+  for (const [label, url, instruction] of WEEK_15_READINGS[id] ? [] : topic.readings) {
     const item = add(readings, 'li');
     if (url) link(item, label, url);
     else add(item, 'h3', label);

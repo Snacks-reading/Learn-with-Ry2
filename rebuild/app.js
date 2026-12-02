@@ -100,7 +100,11 @@ else if(route==='week') {
   else if (id && Object.hasOwn(SUBJECTS,id)) renderWeekLesson(main,id);
   else renderCurrentWeek(main);
 }
-else if(route==='unit'){const [,,form,index]=location.hash.slice(1).split('/');renderPublicPractice(main,id,form,index,location.hash);}
+else if (route === 'unit') {
+  const [,,form,index] = location.hash.slice(1).split('/');
+  if (id === 'SS' && !form) renderEmbeddedWeekReading(main, 'week15-egypt-project', true);
+  renderPublicPractice(main,id,form,index,location.hash);
+}
 else if(route==='bridge')renderPublicBridge(main,id);
 else if(route==='lesson')window.renderVerifiedLesson(main,id);
 else if(route==='preview')preview(main,id);
