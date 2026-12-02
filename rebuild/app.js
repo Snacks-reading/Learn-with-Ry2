@@ -78,7 +78,16 @@ if (['audio','parent','listen'].includes(route)) {
 if (route==='home') { renderStudyHome(main); }
 else if (route==='contents') { renderContents(main); }
 else if (route==='study') { renderWeekLesson(main,id,subId); }
-else if (route==='check') { renderWeekPractice(main,id,subId,index,location.hash); }
+else if (route === 'class') {
+  if (id === 'flow') renderClassroomFlow(main);
+  else renderClassroomWeek(main, id, subId, index);
+}
+else if (route === 'check') {
+  const current = CLASSROOM_TOPIC_ROUTES[id];
+  const saved = subId && readWeekRecords().attempts[id + ':' + subId];
+  if (current && !saved) renderClassroomWeek(main, ...current);
+  else renderWeekPractice(main, id, subId, index, location.hash);
+}
 else if(route==='subject'&&id==='SCI'){intro(main,'Science · classroom ecology','Your Science learning space','Study 33 teacher terms, try the lessons and work through three multiple-choice tests.');link(main,'This week’s Science lesson','#week/SCI','button');link(main,'Open Science lessons and tests','curriculum-2026-11/ecology/index.html','button');link(main,'Ecology supplemental lesson','#bridge/SCI','button secondary');}
 else if(route==='subject'){const s=SUBJECTS[id];if(!s){location.hash='home';return;}intro(main,'Ry · Student Learning',s.name,s.topic);stages(main);
 link(main,'This week’s '+s.name+' lesson','#week/'+id,'button');
