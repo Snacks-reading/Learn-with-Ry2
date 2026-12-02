@@ -278,7 +278,13 @@ function decemberHint(skill) {
     'ocean-zones':'Use the position in the ocean and the main feature described in the question.',
     'ocean-habitats':'Connect the habitat’s conditions with what the organism needs.',
     'lake-zones':'Check the distance from shore and how far sunlight reaches.',
-    'pond-change':'Follow what settles to the bottom and which resources change over time.'
+    'pond-change':'Follow what settles to the bottom and which resources change over time.',
+    'biotic-factors':'Name each factor first. Ask whether it is alive, once lived, or never lived.',
+    observations:'Base your choice on what a viewer can see directly.',
+    resources:'Identify the resource or condition and how the organism uses it.',
+    habitat:'Separate where a living thing is found from the role it plays.',
+    'biome-evidence':'Look for variety and long-term conditions in the evidence.',
+    'ecosystem-system':'Look for a choice that connects several parts of an ecosystem.'
   };
   return hints[skill.section];
 }
@@ -592,4 +598,148 @@ WEEK_TOPICS['week15-india'].sections.push(
   ['magazine-words','Connect Sanskrit, the Vedas and religious vocabulary',
     'Sanskrit is part of the Indo-European language family. Hymns and other teachings were passed down orally before written collections. The Vedas preserve early religious material. The reading names Indra, Brahma, Vishnu, Krishna, Rama and Shiva alongside the vocabulary of dharma and karma.',
     'A question about preserving hymns across generations points to oral tradition. A question about duties or conduct points to dharma.']
+);
+
+DECEMBER_WEEK.subjects.SCI.topics.push('week15-biotic-abiotic');
+WEEK_TOPICS['week15-biotic-abiotic'] = {
+  title: 'Week 15 Science · living and nonliving factors',
+  sourceScope: 'Practice based on the supplied STEMscopedia reading and activities for Abiotic and Biotic Factors in Biomes.',
+  readings: [
+    ['Earth’s biomes and their conditions', null, 'Compare land and water habitats using water, light, salt, temperature, precipitation, soil and geology. Then explain how a living thing uses or responds to one of those conditions.'],
+    ['Flamingo scene · observation', null, 'A flock of flamingos stands in shallow water with vegetation and hills behind it. Separate what you can observe from what you infer. You can see the birds and water. You cannot measure salt concentration from a photo.'],
+    ['Eugene Odum · scientists in the spotlight', null, 'Odum helped make whole ecosystems a focus of ecology. Think about what we learn by following connections among organisms, physical conditions and human activities.']
+  ],
+  sections: [
+    ['biotic-factors','Identify biotic, abiotic or both',
+      'Biotic factors are living or once-living in this classroom reading. A bird, bacterial cells and a dead log count as biotic. Abiotic factors are nonliving physical or chemical conditions such as light, air, rock, water and temperature. An example can involve biotic factors, abiotic factors, or both.',
+      'Sunlight warming water involves two abiotic factors. Two animals competing for a seed are interacting with biotic factors. A frog laying eggs in water involves both. A mushroom using a fallen tree involves living fungus and once-living wood.'],
+    ['observations','Find evidence in a scene',
+      'Describe the living and nonliving things you actually see before you explain their relationships. Look for what an organism is doing with a resource. Keep hypotheses about food, salt, depth and temperature separate from observations.',
+      'In the flamingo scene the birds are biotic, water is abiotic, and plants behind them are biotic. The water is shallow enough where the birds stand. The photo alone cannot establish its salinity or the birds’ exact diet.'],
+    ['habitat','Distinguish a habitat, niche and biome',
+      'A habitat is where an organism normally lives and finds the living and nonliving resources it needs. Its niche is the role it has and how it uses those resources. A biome groups ecosystems with similar conditions. Similar conditions may favor similar adaptations in different places, even when the species differ.',
+      'A pond can be a frog’s habitat. Eating insects and being food for predators are parts of its niche. Two deserts can both be dry and have different animal species.'],
+    ['resources','Explain how resources and conditions affect life',
+      'Plants and algae use light energy to make sugars from water and carbon dioxide and release oxygen. Soil supports roots and can hold moisture and minerals. Temperature affects which organisms can survive. Changes in daily light and temperature can cue migration, breeding or hibernation.',
+      'A plant growing in bright light is interacting with a nonliving energy source. If a question only names birds flying, birds are the biotic factors. If it asks how shorter days cue those birds to migrate, the interaction involves both.'],
+    ['biome-evidence','Use evidence to check a claim about a biome',
+      'Freshwater has little dissolved salt. Marine ecosystems are salty, while estuaries mix river water and seawater. Very little precipitation identifies a desert, which can be hot or cold. Forest types vary with climate and tree cover. Grasslands are dominated by grasses, and tundra is generally cold, treeless and dry.',
+      'A field with a thousand plants of one crop has high abundance of that crop. That alone does not show high biodiversity. To judge diversity, look at the variety of species present.'],
+    ['ecosystem-system','Study whole ecosystems with Eugene Odum',
+      'Ecosystem ecology asks how organisms and their physical surroundings interact as a system. Odum helped spread that way of studying nature. A systems approach can connect changes made by people to changes in habitats, resources and populations.',
+      'A pond study can track light, nutrients, algae and fish together. Studying each part in isolation could miss how runoff changes the water, algae and fish.']
+  ],
+  practice: ['Practice biotic and abiotic interactions', '#check/week15-biotic-abiotic']
+};
+
+const classificationChoices = ['Abiotic only','Biotic only','Both biotic and abiotic'];
+function factorVariants(id, label, examples) {
+  return {id,label,section:'biotic-factors',variants:examples.map(([prompt, answer, why]) =>
+    mathWordChoices('Classify the factors named: ' + prompt, classificationChoices[answer],
+      classificationChoices.filter((_, i) => i !== answer), why))};
+}
+const suppliedScienceSkills = [
+  factorVariants('heating','Classify changes involving air or water',[
+    ['Sunlight warms a rock.',0,'The sunlight and rock are nonliving.'],
+    ['Wind cools water at the pond surface.',0,'Air movement and water are abiotic.'],
+    ['Sunlight warms the air over a lake.',0,'Light and air are both abiotic.'],
+    ['Warm air moves across bare sand.',0,'Air and sand are abiotic.']
+  ]),
+  factorVariants('eggs','Classify organisms using water',[
+    ['A salamander lays eggs in a pool.',2,'The salamander and eggs are biotic. The water is abiotic.'],
+    ['A turtle swims through river water.',2,'The turtle is biotic and river water is abiotic.'],
+    ['Mosquito larvae develop in standing water.',2,'Larvae are biotic and water is abiotic.'],
+    ['A fish lays eggs in a stream.',2,'The fish and eggs are biotic. The stream water is abiotic.']
+  ]),
+  factorVariants('predation','Classify feeding interactions',[
+    ['An owl catches a mouse.',1,'Both organisms are living.'],
+    ['A fox hunts a rabbit.',1,'Both organisms are biotic.'],
+    ['A heron catches a fish.',1,'The heron and fish are biotic factors.'],
+    ['A hawk catches a squirrel.',1,'Both the predator and prey are living.']
+  ]),
+  factorVariants('deadwood','Classify living and once-living material',[
+    ['A fungus grows on a fallen dead branch.',1,'The fungus is living and the branch was once alive.'],
+    ['A beetle feeds on a dead log.',1,'The beetle and the once-living log are biotic.'],
+    ['Bacteria break down dead leaves.',1,'Both the bacteria and the once-living leaves count as biotic here.'],
+    ['A mushroom grows on a dead stump.',1,'The fungus and the once-living wood are biotic.']
+  ]),
+  factorVariants('light','Classify organisms using light',[
+    ['Algae use sunlight to make sugars.',2,'Algae are biotic and sunlight is abiotic.'],
+    ['A grass seedling grows using sunlight.',2,'The grass is biotic and light is abiotic.'],
+    ['A lizard warms its body in sunlight.',2,'The lizard is biotic and sunlight is abiotic.'],
+    ['A pond plant uses light for photosynthesis.',2,'The plant is living, and light is nonliving.']
+  ]),
+  factorVariants('season','Separate an organism from its seasonal cue',[
+    ['Ducks fly together in a flock. Only the ducks are named as factors.',1,'Ducks are living. No abiotic factor is named.'],
+    ['Shorter days cue cranes to migrate.',2,'The cranes are biotic and the change in daylight is abiotic.'],
+    ['A drop in temperature cues bats to hibernate.',2,'Bats are living. Temperature is nonliving.'],
+    ['Geese fly south together. Classify the geese alone.',1,'The geese themselves are biotic.']
+  ]),
+  factorVariants('rain','Classify rain and other water changes',[
+    ['Rain falls onto a bare rock.',0,'Rain and rock are abiotic.'],
+    ['Frozen water melts into a stream.',0,'Both forms of water are abiotic.'],
+    ['Water vapor cools and forms droplets.',0,'The water and temperature change are abiotic.'],
+    ['Rain runs down bare gravel.',0,'Rain and gravel are nonliving.']
+  ]),
+  factorVariants('rocks','Classify physical changes in earth materials',[
+    ['Rain wears rock into small mineral pieces. No organisms are named.',0,'Rain and mineral rock are abiotic.'],
+    ['A stream carries sand made from weathered rock.',0,'Water, sand and rock are abiotic.'],
+    ['Freezing water widens a crack in a rock.',0,'Water and rock are nonliving.'],
+    ['Wind breaks loose grains off bare rock.',0,'Wind and minerals are abiotic.']
+  ]),
+  decemberSkill('photo','Use observations without guessing','observations',[
+    ['Flamingos stand in water in a photo. Which interaction is directly visible?','The flamingos are standing in the water.',['The water has ocean-level salt.','Every bird eats the same food.','The water temperature is 18°C.'],'The birds and water can be observed. Salinity, diet and exact temperature need further evidence.'],
+    ['A wetland photo shows reeds and water. Which pair labels them correctly?','Reeds are biotic and water is abiotic.',['Both are biotic.','Both are abiotic.','Water is biotic and reeds are abiotic.'],'The reeds are organisms. The water is a nonliving part of the habitat.'],
+    ['Which claim about a photographed flock would require a measurement?','The salt concentration of the water.',['The birds stand in water.','Some plants are in the background.','The scene contains birds.'],'Salinity cannot be measured just by looking.'],
+    ['A photo shows a bird on a rock at a riverbank. What do you know from observation alone?','The bird is perched on a nonliving surface.',['The water downstream is saltwater.','The bird migrated from another continent.','The rock contains exactly ten minerals.'],'The visible position of the bird supports the claim.']
+  ]),
+  decemberSkill('habitat','Evaluate claims about habitats','habitat',[
+    ['Agree or disagree: A usable habitat supplies living and nonliving resources an organism needs.','Agree. Food, water and other resources help an organism survive.',['Disagree. A habitat can only include water and air.','Disagree. Habitat means only the organism’s job.','Agree. Every organism needs the same resources.'],'Habitat includes the place and resources. Niche describes the role.'],
+    ['Which distinction is accurate for a pond frog?','The pond is the habitat. Feeding on insects is part of the niche.',['The pond is the niche. Feeding on insects is the habitat.','The frog is abiotic.','The water is biotic because the frog uses it.'],'The habitat is where it lives. The niche includes what it does.'],
+    ['Two deserts are both very dry. Why might their plant species differ?','Their geography and species histories can differ.',['All deserts have exactly the same species.','Low rainfall makes every plant genetically identical.','Similar abiotic conditions forbid different plants.'],'Similar abiotic conditions can favor similar traits without producing identical species.'],
+    ['Which belongs to a squirrel’s niche?','Gathering seeds and serving as prey.',['The forest alone.','The latitude of the forest.','The temperature in degrees only.'],'A niche includes how the organism uses resources and interacts with others.']
+  ]),
+  decemberSkill('claims','Check tundra and biodiversity claims','biome-evidence',[
+    ['A farmer has many plants of one crop. Does that alone demonstrate high biodiversity?','No. Biodiversity measures variety, not just the number of plants.',['Yes. More plants always mean more species.','Yes. One crop is as varied as many different species.','No. Farm plants are abiotic.'],'Individuals and species variety are different measurements.'],
+    ['A student says tundra typically has tall trees and heavy rainfall. Which correction is best?','Tundra is generally cold, low in precipitation and treeless.',['Tundra is always warm and wet.','Tundra is defined by tall broadleaf trees.','Tundra is a marine zone.'],'Short plants are common where cold conditions limit tree growth.'],
+    ['What helps explain why polar regions can include deserts?','Deserts are defined by low precipitation.',['Deserts are defined by high summer temperatures.','Snow automatically rules out a desert.','Deserts only occur near the equator.'],'Low precipitation can occur in hot or cold environments.'],
+    ['One plot has 80 plants of one species. Another has 40 plants spread among ten species. Which has more plant species?','The plot with ten species.',['The plot with 80 plants.','The plots have the same species richness.','Plant counts alone cannot tell us whether ten species exceeds one.'],'Species richness counts different species rather than individuals.']
+  ]),
+  decemberSkill('odum','Recognize an ecosystem systems approach','ecosystem-system',[
+    ['Which investigation best reflects Eugene Odum’s approach?','Compare pond light, algae, fish and nutrient inputs together.',['Measure only the length of one fish and ignore the rest of the pond.','List animal names without looking at their surroundings.','Treat rainfall as unrelated to ecosystems.'],'Odum emphasized how living and nonliving parts interact.'],
+    ['Which question looks at an ecosystem as a system?','How does fertilizer runoff change water, algae and fish?',['What is the length of this pencil?','Which animal name is longest?','How many letters are in pond?'],'The ecosystem question follows a change through several connected parts.'],
+    ['What does ecosystem ecology study?','Interactions among organisms and their physical surroundings.',['Species names by alphabetical order only.','Temperature without any connection to life.','Only organisms that live in deserts.'],'Ecosystem ecology studies the connections between biotic and abiotic components.'],
+    ['What makes a pond study a systems study?','It connects changes in nutrients with changes in producers and consumers.',['It describes one species without its habitat.','It avoids measuring physical conditions.','It records the name of the pond only.'],'A systems study examines relationships among the parts.']
+  ])
+];
+QUIZ_TOPICS.push('week15-biotic-abiotic');
+WEEK_SKILLS['week15-biotic-abiotic'] = suppliedScienceSkills;
+WEEK_GUIDED['week15-biotic-abiotic'] = ['deadwood', ...mathWordChoices('A living insect shelters in a fallen dead trunk. Which factors are present?', 'Biotic only',['Abiotic only','Both biotic and abiotic'],'The tree was alive and the insect is alive, so both named factors are biotic.')];
+WEEK_RECALL['week15-biotic-abiotic'] = [
+  ['eggs', ...mathWordChoices('A newt hides beneath pond water. Classify the factors.', 'Both biotic and abiotic',['Biotic only','Abiotic only'],'A living newt uses nonliving water.')],
+  ['rocks', ...mathWordChoices('Ice breaks a mineral rock into pieces. Classify what is named.', 'Abiotic only',['Biotic only','Both biotic and abiotic'],'The ice and rock are abiotic.')],
+  ['claims', ...mathWordChoices('Which observation shows more biodiversity: twelve kinds of wildflowers or two hundred plants of a single kind?', 'Twelve kinds of wildflowers',['Two hundred plants of one kind','Both show the same variety'],'Variety refers to the number of kinds here.')],
+  ['habitat', ...mathWordChoices('Is a heron feeding on fish a description of its habitat or part of its niche?', 'Part of its niche',['Its habitat','An abiotic resource'],'Feeding describes what the heron does.')],
+  ['odum', ...mathWordChoices('Which study follows Odum’s systems perspective?', 'Track plant cover, temperature and insect abundance together.',['Record the color of a single leaf only.','Ignore changes in the habitat.'],'It measures connected living and nonliving factors.')]
+];
+
+WEEK_TOPICS['week15-math-vocab'].sections.push(
+  ['class-vocab','Remember the classroom distinctions',
+    'Associative changes grouping, as in (ab)c = a(bc). Commutative changes order. A factor is multiplied or divides a number evenly in the whole-number sense. A multiple of a given whole number is its product with another whole number. Addition and subtraction outside parentheses separate the top-level terms of an expression.',
+    'In 3(2x + 5) − 7, the two top-level terms are 3(2x + 5) and −7. In 6 × 4 = 24, 6 and 4 are factors, and 24 is a multiple of both.']
+);
+
+suppliedScienceSkills.push(
+  decemberSkill('resources','Explain how conditions affect organisms','resources',[
+    ['Which materials does a plant use to make sugars in photosynthesis?','Water and carbon dioxide, using light energy.',['Sand and oxygen only.','Only carbon dioxide, with no energy source.','Salt and wind only.'],'Plants use water, carbon dioxide and light energy to make sugars.'],
+    ['Which trait helps a cactus survive in dry soil?','Storing water in its stem.',['Needing seawater around its roots.','Having roots that stay submerged.','Losing all stored water rapidly.'],'Stored water helps a cactus survive dry periods.'],
+    ['Which feature may help a mammal survive cold winters?','Thicker fur that slows heat loss.',['An inability to stay warm.','A need for ocean salinity.','Less insulation in freezing weather.'],'Thicker fur helps trap air and reduce heat loss.'],
+    ['Why can soil matter to a grass seedling?','It anchors roots and can supply water and minerals.',['It turns the seedling into an abiotic factor.','It makes sunlight unnecessary for all plants.','It determines what every animal eats.'],'Roots anchor the plant and take up water and minerals.']
+  ]),
+  decemberSkill('waters','Compare salinity and habitats','biome-evidence',[
+    ['Which condition most directly distinguishes a freshwater lake from an ocean?','The amount of dissolved salt.',['Whether either has plants.','Whether both receive daylight.','Whether animals can swim there.'],'Fresh water has much less dissolved salt than ocean water.'],
+    ['Why can water salinity change in an estuary?','Fresh river water mixes with seawater.',['Rock automatically removes all salt.','Rain always stops there.','Every organism adds the same amount of sugar.'],'An estuary receives water from sources with different salt concentrations.'],
+    ['What do a cold polar desert and a hot desert have in common?','They both receive little precipitation.',['They both have hot summers.','They always have the same species.','They get the same amount of sunlight every day.'],'Desert classification is based on low precipitation.'],
+    ['What is the usual salinity of a freshwater stream?','Low dissolved salt.',['The same as the open ocean.','Solid salt instead of liquid water.','Always higher than an estuary.'],'Freshwater generally contains little dissolved salt.']
+  ])
 );
