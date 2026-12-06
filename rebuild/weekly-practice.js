@@ -128,7 +128,7 @@ function renderWeekPractice(main, topicId, form, requestedIndex, routeKey) {
     return;
   }
   const topic = WEEK_TOPICS[topicId];
-  const week = topicId.startsWith('week15-') ? DECEMBER_WEEK : NOVEMBER_WEEK;
+  const week = (topicId.startsWith('week15-') || topicId.startsWith('week16-')) ? DECEMBER_WEEK : NOVEMBER_WEEK;
   const subject = Object.keys(week.subjects).find(id => week.subjects[id].topics.includes(topicId));
   const studyLink = '#study/' + subject + '/' + topicId;
   const home = '#check/' + topicId;
