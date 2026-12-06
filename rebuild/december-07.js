@@ -81,38 +81,46 @@
   const elaSkills = [
     skill('w16-ela-infer', 'Support an inference', 'inference', [
       ['A father studies soccer rules before his son’s match and later asks why a play mattered. What is best supported?', 'He is trying to understand his son’s interest.', ['He plans to stop attending games.','He already knows every rule.','The son dislikes both sports.'], 'His studying and question both show an effort to understand.'],
-      ['Two characters disagree, but each repeats the other’s point before responding. What can you infer?', 'They are beginning to listen carefully.', ['They have ended the conversation.','They agree about every detail.','They are avoiding the topic.'], 'Restating another person’s idea is evidence of attentive listening.']
+      ['Two characters disagree, but each repeats the other’s point before responding. What can you infer?', 'They are beginning to listen carefully.', ['They have ended the conversation.','They agree about every detail.','They are avoiding the topic.'], 'Restating another person’s idea is evidence of attentive listening.'],
+      ['A son invites his father to another match after they argued about sports. What is best supported?', 'He still wants to share the experience with his father.', ['He has decided to stop playing.','He believes the argument solved every problem.','He wants his father to leave early.'], 'The invitation is evidence that the son wants continued connection.']
     ]),
     skill('w16-ela-figurative', 'Explain figurative language', 'figurative', [
       ['What does “The old argument was a knot between them” suggest?', 'The disagreement was difficult to untangle.', ['They were tying a rope.','The argument was very quiet.','They had forgotten the disagreement.'], 'A knot is hard to separate, so the metaphor emphasizes difficulty.'],
-      ['“Understanding dawned on her” uses figurative language to show what?', 'She began to understand.', ['The sun physically entered the room.','She became more confused.','Morning ended suddenly.'], 'Dawn suggests the beginning of light, compared with the beginning of understanding.']
+      ['“Understanding dawned on her” uses figurative language to show what?', 'She began to understand.', ['The sun physically entered the room.','She became more confused.','Morning ended suddenly.'], 'Dawn suggests the beginning of light, compared with the beginning of understanding.'],
+      ['What does “His words opened a door” suggest in a conversation?', 'What he said created a new chance to communicate.', ['He repaired a wooden door.','He ended every discussion.','He spoke too quietly to hear.'], 'An open door represents a new opportunity.']
     ]),
     skill('w16-ela-context', 'Use context to define a word', 'context', [
       ['They were estranged for months, but a long conversation helped them become close again. What does estranged mean?', 'No longer close or friendly', ['Very athletic','Eager to celebrate','Exactly alike'], 'The contrast with becoming close again reveals the meaning.'],
-      ['His dismissive shrug made her feel that her concern did not matter. What does dismissive mean?', 'Showing that something is unimportant', ['Carefully explained','Full of praise','Unable to move'], 'The result—feeling that the concern did not matter—is the clue.']
+      ['His dismissive shrug made her feel that her concern did not matter. What does dismissive mean?', 'Showing that something is unimportant', ['Carefully explained','Full of praise','Unable to move'], 'The result—feeling that the concern did not matter—is the clue.'],
+      ['Their views diverged: one wanted tradition, while the other wanted change. What does diverged mean?', 'Moved in different directions', ['Became identical','Were hidden from view','Ended without discussion'], 'The contrasting positions show that the views separated.']
     ]),
     skill('w16-ela-write', 'Connect evidence and explanation', 'writing', [
       ['Which sentence is commentary rather than evidence?', 'By asking a sincere question, the father shows that he values his son’s experience.', ['The father asks why the final play mattered.','The article is about a father and son.','The final play occurs near the end.'], 'Commentary explains what a detail demonstrates.'],
-      ['Which response structure is strongest?', 'Claim, specific text evidence, and explanation of how the evidence supports the claim', ['Opinion only','Two quotations with no explanation','Summary with no answer to the prompt'], 'An explanatory response must connect evidence to the answer.']
+      ['Which response structure is strongest?', 'Claim, specific text evidence, and explanation of how the evidence supports the claim', ['Opinion only','Two quotations with no explanation','Summary with no answer to the prompt'], 'An explanatory response must connect evidence to the answer.'],
+      ['Which sentence best explains evidence that two characters finally listen to each other?', 'Their willingness to restate each other’s ideas shows that they are replacing assumptions with understanding.', ['They talk near the end of the text.','The conversation contains several sentences.','Both characters are in the same scene.'], 'The answer interprets what the action demonstrates.']
     ])
   ];
 
   const mathSkills = [
     skill('w16-math-add', 'Solve addition equations', 'inverse', [
       ['Solve x + 13 = 28.', '15', ['41','-15','2'], 'Subtract 13 from both sides and check 15 + 13 = 28.'],
-      ['Solve a + 4.75 = 12.3.', '7.55', ['17.05','8.45','6.55'], 'Align the decimals and subtract 4.75 from 12.30.']
+      ['Solve a + 4.75 = 12.3.', '7.55', ['17.05','8.45','6.55'], 'Align the decimals and subtract 4.75 from 12.30.'],
+      ['Solve b + 2.6 = -1.9.', '-4.5', ['4.5','0.7','-0.7'], 'Subtract 2.6 from both sides: -1.9 - 2.6 = -4.5.']
     ]),
     skill('w16-math-sub', 'Solve subtraction equations', 'inverse', [
       ['Solve n − 9 = 16.', '25', ['7','-25','144'], 'Add 9 to both sides and check 25 − 9 = 16.'],
-      ['Solve p − 2.8 = -1.1.', '1.7', ['-3.9','-1.7','3.9'], 'Add 2.8 to both sides: -1.1 + 2.8 = 1.7.']
+      ['Solve p − 2.8 = -1.1.', '1.7', ['-3.9','-1.7','3.9'], 'Add 2.8 to both sides: -1.1 + 2.8 = 1.7.'],
+      ['Solve q − 5.25 = 3.6.', '8.85', ['1.65','-8.85','9.15'], 'Add 5.25 to both sides and align decimal places.']
     ]),
     skill('w16-math-rational', 'Solve rational-number equations', 'rational', [
       ['Solve y + 2/3 = 5/6.', '1/6', ['7/6','1/3','3/6'], 'Rewrite 2/3 as 4/6, then subtract.'],
-      ['Solve z − 1 1/4 = 2 1/2.', '3 3/4', ['1 1/4','3 1/4','1 3/4'], 'Add 1 1/4 to both sides.']
+      ['Solve z − 1 1/4 = 2 1/2.', '3 3/4', ['1 1/4','3 1/4','1 3/4'], 'Add 1 1/4 to both sides.'],
+      ['Solve r + 5/8 = 1 1/4.', '5/8', ['15/8','3/8','1 7/8'], 'Rewrite 1 1/4 as 10/8, then subtract 5/8.']
     ]),
     skill('w16-math-model', 'Model and check a situation', 'model', [
       ['After spending $7.25, Maya has $18.50. Which equation represents her starting amount s?', 's − 7.25 = 18.50', ['s + 7.25 = 18.50','18.50 − s = 7.25','7.25 − s = 18.50'], 'The starting amount is reduced by the spending.'],
-      ['A temperature rose 6.5 degrees to 12 degrees. What was the starting temperature?', '5.5 degrees', ['18.5 degrees','-5.5 degrees','6.5 degrees'], 'Use t + 6.5 = 12 and subtract 6.5.']
+      ['A temperature rose 6.5 degrees to 12 degrees. What was the starting temperature?', '5.5 degrees', ['18.5 degrees','-5.5 degrees','6.5 degrees'], 'Use t + 6.5 = 12 and subtract 6.5.'],
+      ['A tank lost 3.75 liters and now holds 8.5 liters. How much did it hold before?', '12.25 liters', ['4.75 liters','11.25 liters','5.25 liters'], 'Use v - 3.75 = 8.5 and add 3.75.']
     ])
   ];
 
@@ -125,7 +133,10 @@
     if (!QUIZ_TOPICS.includes(topicId)) QUIZ_TOPICS.push(topicId);
     WEEK_SKILLS[topicId] = skills;
     WEEK_GUIDED[topicId] = [skills[0].id, ...skills[0].variants[0]];
-    WEEK_RECALL[topicId] = skills.slice(-4).map((item, index) => [item.id, ...item.variants[index % item.variants.length]]);
+    WEEK_RECALL[topicId] = Array.from({length: 5}, (_, index) => {
+      const item = skills[index % skills.length];
+      return [item.id, ...item.variants[index % item.variants.length]];
+    });
   }
   register('week16-ela-unit2', elaSkills);
   register('week16-equations', mathSkills);
