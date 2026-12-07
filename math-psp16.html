@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math PSP 16 Practice</title><link rel="stylesheet" href="rebuild/app.css"><style>
+body{max-width:940px;margin:auto;padding:20px}article,.card{border:1px solid #888;border-radius:12px;padding:16px;margin:14px 0}button{margin:6px}.choices label{display:block;margin:8px 0}.model{background:#eef7ff;padding:10px;border-radius:8px}.feedback{font-weight:700}.bar{display:flex;gap:8px;flex-wrap:wrap}svg{max-width:100%;height:auto}
+</style></head><body><a href="index.html#week">← This week</a><h1>Problem Solving Practice 16</h1>
+<p>Learn each method, study a worked example, then complete fresh problems without hints. These are original parallel questions matched to the classroom worksheet’s skills and formats.</p>
+<div class="bar"><button id="teach">Teach & models</button><button id="practice">Fresh assessment</button><button id="recall">Delayed retrieval</button><button id="read">Read aloud</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="stop">Stop</button><label>Speed <select id="rate"><option value=".72">Slow</option><option value=".88" selected>Learning pace</option><option value="1">Regular</option></select></label></div>
+<main id="main"></main><script>
+const skills=[
+['Exponent','An exponent tells how many equal factors to multiply.','4³ = 4 × 4 × 4 = 64.'],
+['Order of operations','Group first, then exponents, multiplication or division, then addition or subtraction from left to right.','½(8 − 2 + 4)² = ½(10²) = 50.'],
+['Fraction division','The number of pieces equals total length divided by each piece. Multiply by the reciprocal.','¾ ÷ ⅛ = ¾ × 8 = 6 pieces.'],
+['Opposites','Opposites are the same distance from zero on different sides.','−5 and 5 are opposites.'],
+['Money in two steps','Multiply hours by hourly rate, then subtract the amount spent.','12 × $8.50 = $102.00; $102.00 − $37.25 = $64.75.'],
+['Equivalent ratios','Multiply or divide both terms by the same number.','6:9 = 10:15 because both simplify to 2:3.'],
+['Unit rate from fractions','Divide the amount by the time.','½ task in ¼ hour: ½ ÷ ¼ = 2 tasks per hour.'],
+['Equal sharing','Divide the total quantity by the number of people.','¾ gallon ÷ 12 = 1/16 gallon each.'],
+['Compare decimals','Align place values and add zeros before comparing.','4.070 < 4.700.'],
+['Equivalent rates — select two','Find the unit rate, then test every option. Select the exact requested count.','$1.50 ÷ 3 = $0.50 each; $2.00 for 4 matches.'],
+['Order signed values','Evaluate absolute values first, then place all numbers on one number line.','|−9| = 9, so −8 < 0 < 7 < |−9|.'],
+['Percent of a number','Convert the percent to a decimal and multiply.','35% of 240 = 0.35 × 240 = 84.'],
+['Unit price','Divide total cost by number of items.','$5.40 ÷ 9 = $0.60 each.'],
+['Graph interpretation','Read the y-value at the stated x-value; use the constant rate only when the graph is proportional.','At $4, a line through (2,3) predicts 6 pounds.'],
+['Positive and negative values — select two','Above zero is positive; below zero is negative. Select the exact requested count.','12°F and 3°F are above zero; −4°F is below.'],
+['Recipe ratios — select two','Read the order of the quantities carefully and test both symbolic and verbal ratios.','If flour:sugar is 4:1, “4 cups flour for each 1 cup sugar” matches.']];
+const Q=[
+{id:'psp16-exp-01',s:0,q:'Evaluate 6³.',o:['18','36','216','729'],a:[2],e:'6 × 6 × 6 = 216.'},
+{id:'psp16-order-02',s:1,q:'Evaluate ⅓(7 − 2 + 4)².',o:['9','27','81','243'],a:[1],e:'Inside the group is 9; 9² = 81; one third of 81 is 27.'},
+{id:'psp16-fracdiv-03',s:2,q:'A ⅚-foot cord is cut into 1/12-foot pieces. How many complete pieces are made?',o:['5','8','10','12'],a:[2],e:'⅚ ÷ 1/12 = ⅚ × 12 = 10.'},
+{id:'psp16-opposite-04',s:3,q:'On a number line, A = −4, B = −2, C = 0, D = 2, E = 5. Which points are opposites?',o:['A and E','B and D','A and D','C and E'],a:[1],e:'−2 and 2 have equal distance from zero.'},
+{id:'psp16-money-05',s:4,q:'Maya works 28 hours at $10.50 per hour and spends $126.40. How much remains?',o:['$167.60','$177.60','$284.50','$420.40'],a:[0],e:'28 × $10.50 = $294.00; $294.00 − $126.40 = $167.60.'},
+{id:'psp16-table-06',s:5,q:'Complete the equivalent-ratio table: 7:12, 14:__, 21:36, 28:48.',o:['19','22','24','26'],a:[2],e:'The first ratio was doubled, so 12 × 2 = 24.'},
+{id:'psp16-rate-07',s:6,q:'A robot completes 2/5 of a route in 1/10 hour. What is the unit rate?',o:['1/4 route/hour','2 routes/hour','4 routes/hour','5 routes/hour'],a:[2],e:'2/5 ÷ 1/10 = 2/5 × 10 = 4 routes per hour.'},
+{id:'psp16-share-08',s:7,q:'Five-sixths gallon of juice is shared equally by 15 people. How much does each receive?',o:['1/18 gallon','1/12 gallon','1/10 gallon','1/9 gallon'],a:[0],e:'5/6 ÷ 15 = 5/6 × 1/15 = 1/18.'},
+{id:'psp16-decimal-09',s:8,q:'Which comparison is true?',o:['6.021 > 6.21','4.006 < 4.060','7.18 > 7.181','3.50 < 3.5'],a:[1],e:'4.006 is less than 4.060. Align places and add zeros.'},
+{id:'psp16-rates-10',s:9,q:'A store charges $1.80 for 3 notebooks. Select exactly TWO equivalent rates.',o:['$2.40 for 4','$3.00 for 5','$3.50 for 6','$4.90 for 7'],a:[0,1],e:'The unit rate is $0.60 per notebook; 4 × .60 = 2.40 and 5 × .60 = 3.00.',multi:true},
+{id:'psp16-order-11',s:10,q:'Order −31, 0, 26, and |−29| from least to greatest.',o:['−31, 0, 26, |−29|','0, 26, |−29|, −31','−31, |−29|, 0, 26','|−29|, 26, 0, −31'],a:[0],e:'|−29| = 29, so −31 < 0 < 26 < 29.'},
+{id:'psp16-percent-12',s:11,q:'What is 35% of 260?',o:['81','91','101','110'],a:[1],e:'0.35 × 260 = 91.'},
+{id:'psp16-unitprice-13',s:12,q:'Twelve granola bars cost $7.08. What is the cost per bar?',o:['$0.49','$0.59','$0.69','$0.79'],a:[1],e:'$7.08 ÷ 12 = $0.59.'},
+{id:'psp16-graph-14',s:13,q:'The proportional graph passes through (2 dollars, 3 pounds). How many pounds are predicted for 8 dollars?',o:['6','10','12','16'],a:[2],e:'The rate is 3 ÷ 2 = 1.5 pounds per dollar; 8 × 1.5 = 12.'},
+{id:'psp16-temp-15',s:14,q:'Select exactly TWO temperatures above zero.',o:['−14°F','0°F','9°F','23°F'],a:[2,3],e:'9°F and 23°F are positive; zero is neither above nor below zero.',multi:true},
+{id:'psp16-recipe-16',s:15,q:'A recipe uses 5 cups flour for every 2 cups sugar. Select exactly TWO true statements.',o:['flour:sugar = 5:2','sugar:flour = 5:2','For every 10 cups flour, use 4 cups sugar.','For every 5 cups sugar, use 2 cups flour.'],a:[0,2],e:'The order flour:sugar is 5:2, and doubling gives 10:4.',multi:true}];
+const main=document.querySelector('#main'), key='learn-with-ry:2026-11-06:math-psp16:v1'; let state={};try{state=JSON.parse(localStorage.getItem(key))||{}}catch{};let currentSpeech;
+function save(){localStorage.setItem(key,JSON.stringify(state))} function clear(){speechSynthesis.cancel();main.replaceChildren()}
+function teach(){clear();let h=document.createElement('h2');h.textContent='Teach and worked models';main.append(h);skills.forEach((s,i)=>{let a=document.createElement('article');a.innerHTML=`<h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p><p class="model"><strong>Worked model:</strong> ${s[2]}</p>`;main.append(a)})}
+function assess(){clear();let h=document.createElement('h2');h.textContent='Fresh independent assessment';main.append(h);Q.forEach((q,n)=>{let a=document.createElement('article');a.dataset.id=q.id;a.innerHTML=`<h3>${n+1}. ${q.q}</h3><p>${q.multi?'<strong>Select exactly two.</strong>':''}</p><div class="choices"></div><button class="submit">Submit</button><p class="feedback" role="status"></p>`;let c=a.querySelector('.choices');q.o.forEach((v,i)=>{let l=document.createElement('label'),inp=document.createElement('input');inp.type=q.multi?'checkbox':'radio';inp.name=q.id;inp.value=i;l.append(inp,' '+v);c.append(l)});a.querySelector('.submit').onclick=()=>check(a,q);main.append(a)});let fin=document.createElement('button');fin.textContent='Show first-attempt total';fin.onclick=total;main.append(fin)}
+function check(card,q){let picked=[...card.querySelectorAll('input:checked')].map(x=>+x.value).sort((a,b)=>a-b),right=[...q.a].sort((a,b)=>a-b),ok=JSON.stringify(picked)===JSON.stringify(right),f=card.querySelector('.feedback');if(!state[q.id]){state[q.id]={correct:ok,answered:true,at:new Date().toISOString()};save()}f.textContent=(ok?'Correct. ':'Not yet. ')+q.e;card.querySelectorAll('input,.submit').forEach(x=>x.disabled=true)}
+function total(){let done=Q.filter(q=>state[q.id]),score=Q.filter(q=>state[q.id]?.correct).length;alert(`${score} correct on first attempt out of ${done.length} answered. Mastery requires at least 90%, fresh transfer, and delayed retrieval.`)}
+function recall(){clear();let h=document.createElement('h2');h.textContent='Delayed retrieval';main.append(h);let p=document.createElement('p');p.textContent='Reopen this page after 1, 3, 7, 14, and 30 days. Solve these with no notes: 7³; ⅞ ÷ 1/16; 42% of 350; and a unit-price problem of your own. Then explain why 0 is not above zero.';main.append(p)}
+function read(){speechSynthesis.cancel();currentSpeech=new SpeechSynthesisUtterance(main.innerText);currentSpeech.rate=+document.querySelector('#rate').value;speechSynthesis.speak(currentSpeech)}
+document.querySelector('#teach').onclick=teach;document.querySelector('#practice').onclick=assess;document.querySelector('#recall').onclick=recall;document.querySelector('#read').onclick=read;document.querySelector('#pause').onclick=()=>speechSynthesis.pause();document.querySelector('#resume').onclick=()=>speechSynthesis.resume();document.querySelector('#stop').onclick=()=>speechSynthesis.cancel();teach();
+</script></body></html>
