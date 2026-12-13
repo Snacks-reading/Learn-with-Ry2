@@ -75,7 +75,7 @@ if (['audio','parent','listen'].includes(route)) {
   link(main,'Back to student lessons','#home');
   return;
 }
-if (route==='home') { renderStudyHome(main); }
+if (route==='home') { renderStudyHome(main); const d=el('section',undefined,'panel');link(d,'December 14–18 review','december-14-review.html','button');main.prepend(d); }
 else if (route==='contents') { renderContents(main); }
 else if (route==='study') { renderWeekLesson(main,id,subId); }
 else if (route === 'class') {
@@ -108,6 +108,7 @@ else if(route==='week') {
   else if(id==='2026-11-09') renderWeeklyLessons(main,subId);
   else if (id && Object.hasOwn(SUBJECTS,id)) renderWeekLesson(main,id);
   else renderCurrentWeek(main);
+  const d=el('section',undefined,'panel');link(d,'December 14–18 review','december-14-review.html','button');main.prepend(d);
 }
 else if (route === 'unit') {
   const [,,form,index] = location.hash.slice(1).split('/');
@@ -118,7 +119,7 @@ else if(route==='bridge')renderPublicBridge(main,id);
 else if(route==='lesson')window.renderVerifiedLesson(main,id);
 else if(route==='preview')preview(main,id);
 else if(route==='sources')sourceView(main);
-else if(route==='practice')renderCurrentPractice(main);
+else if(route==='practice'){renderCurrentPractice(main);link(main,'December 14–18 review','december-14-review.html','button');}
 else if(route==='progress'){
   if (id===NOVEMBER_WEEK.id) renderWeekProgress(main,NOVEMBER_WEEK);
   else renderClassroomProgress(main);
