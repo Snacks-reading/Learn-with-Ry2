@@ -6,7 +6,7 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://127.0.0.1:8000/index.html')
  page.evaluate("localStorage.setItem('qc-legacy-sentinel','prior-score-preserved')")
- page.get_by_role('link',name='December 14–18 review').click()
+ page.locator('main').get_by_role('link',name='December 14–18 review').click()
  assert page.get_by_role('heading',name='December 14–18 review').is_visible()
  for sub in ['Science','Social Studies','Math','ELA']:
   for path in ['correct','retry','miss']:
@@ -60,7 +60,7 @@ with sync_playwright() as p:
  assert page.evaluate("localStorage.getItem('qc-legacy-sentinel')")=='prior-score-preserved'
  page.get_by_role('link',name='Prior lessons and progress').click()
  assert page.url.endswith('index.html#week')
- assert page.get_by_role('link',name='December 14–18 review').is_visible()
+ assert page.locator('main').get_by_role('link',name='December 14–18 review').is_visible()
  assert not errors,errors
  print('PASS: 192 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
