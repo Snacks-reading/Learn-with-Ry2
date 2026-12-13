@@ -4,7 +4,10 @@ with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
  page=b.new_page(viewport={'width':390,'height':844})
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto('http://127.0.0.1:8000/december-14-review.html')
+ page.goto('http://127.0.0.1:8000/index.html')
+ page.evaluate("localStorage.setItem('qc-legacy-sentinel','prior-score-preserved')")
+ page.get_by_role('link',name='December 14–18 review').click()
+ assert page.get_by_role('heading',name='December 14–18 review').is_visible()
  for sub in ['Science','Social Studies','Math','ELA']:
   for path in ['correct','retry','miss']:
    page.get_by_role('button',name=sub,exact=True).click()
@@ -54,6 +57,10 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Read aloud').click()
  assert 'Reading' in page.locator('#audio').inner_text() or 'Speech could not start' in page.locator('#audio').inner_text()
  for label in ['Pause','Resume','Stop']:page.get_by_role('button',name=label,exact=True).click()
+ assert page.evaluate("localStorage.getItem('qc-legacy-sentinel')")=='prior-score-preserved'
+ page.get_by_role('link',name='Prior lessons and progress').click()
+ assert page.url.endswith('index.html#week')
+ assert page.get_by_role('link',name='December 14–18 review').is_visible()
  assert not errors,errors
  print('PASS: 192 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
