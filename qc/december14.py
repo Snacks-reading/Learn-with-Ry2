@@ -11,7 +11,7 @@ with sync_playwright() as p:
    for mode in ['flashcards','quiz board','teach','retrieval']:
     page.get_by_role('button',name=mode,exact=True).click()
    page.get_by_role('button',name='assessment',exact=True).click()
-   total={'Science':12,'Social Studies':28,'Math':6,'ELA':4}[sub]
+   total={'Science':26,'Social Studies':28,'Math':6,'ELA':4}[sub]
    for i in range(total):
     if sub=='ELA':
      page.get_by_role('button',name='Save response').click()
@@ -55,5 +55,5 @@ with sync_playwright() as p:
  assert 'Reading' in page.locator('#audio').inner_text() or 'Speech could not start' in page.locator('#audio').inner_text()
  for label in ['Pause','Resume','Stop']:page.get_by_role('button',name=label,exact=True).click()
  assert not errors,errors
- print('PASS: 150 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
+ print('PASS: 192 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
