@@ -13,7 +13,7 @@ with sync_playwright() as p:
    page.get_by_role('button',name=sub,exact=True).click()
    for mode in ['flashcards','quiz board','teach','retrieval']:
     page.get_by_role('button',name=mode,exact=True).click()
-   page.get_by_role('button',name='assessment',exact=True).click()
+   page.get_by_role('button',name='focused checks',exact=True).click()
    total={'Science':26,'Social Studies':28,'Math':6,'ELA':4}[sub]
    for i in range(total):
     if sub=='ELA':
@@ -41,11 +41,11 @@ with sync_playwright() as p:
    if sub!='ELA':assert f'First attempt: {total if path=="correct" else 0}/{total}' in page.locator('#panel').inner_text()
    print(sub,path,total,'PASS')
  page.get_by_role('button',name='Science',exact=True).click()
- page.get_by_role('button',name='assessment',exact=True).click()
+ page.get_by_role('button',name='focused checks',exact=True).click()
  prompt=page.locator('#panel h3').inner_text()
  page.locator('[data-answer-id="1"]').click()
  page.reload()
- page.get_by_role('button',name='assessment',exact=True).click()
+ page.get_by_role('button',name='focused checks',exact=True).click()
  assert page.locator('#panel h3').inner_text()==prompt
  assert page.locator('#feedback').inner_text()=='Not yet. Try again.'
  page.locator('[data-answer-id="2"]').click()
