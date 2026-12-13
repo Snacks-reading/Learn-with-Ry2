@@ -60,6 +60,7 @@ with sync_playwright() as p:
  assert page.evaluate("localStorage.getItem('qc-legacy-sentinel')")=='prior-score-preserved'
  page.get_by_role('link',name='Prior lessons and progress').click()
  assert page.url.endswith('index.html#week')
+ page.locator('main').get_by_role('link',name='December 14–18 review').wait_for(state='visible',timeout=15000)
  assert page.locator('main').get_by_role('link',name='December 14–18 review').is_visible()
  assert not errors,errors
  print('PASS: 192 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
