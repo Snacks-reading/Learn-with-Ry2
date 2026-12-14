@@ -58,6 +58,21 @@ function renderReconciliation(main){
 function exportHistory(){const out={current:readWeekRecords(),archive:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!==WEEK_RECORDS_KEY&&/ry|egypt|speller|studio/i.test(k))out.archive[k]=localStorage.getItem(k);}}catch(error){alert('This browser could not read local history.');return;}const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='Learn-With-Ry-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function sourceView(main){intro(main,'Classroom Sources','What supports each lesson','Check the original materials, the review status and the remaining classroom requirements.');appendCurrentSourceReview(main);link(main,'Social Studies binder source review','https://github.com/Snacks-reading/Learn-with-Ry2/blob/main/curriculum-2026-11/SOCIAL-STUDIES-BINDER-SOURCES.md');add(main,'p','A page opening successfully does not establish that every page, diagram or video was reviewed.','muted');const box=add(main,'div',undefined,'notice');add(box,'h2','Still needed for the complete rebuild');releaseGate.blockingSources.forEach(s=>add(box,'p',s));if(catalog.weeklyPriorities){add(main,'h2','Prior classroom records');catalog.weeklyPriorities.forEach(t=>{const row=add(main,'section',undefined,'source');add(row,'h3',t.title+' · '+t.date+(t.timeLabel?' · '+t.timeLabel:''));add(row,'p',t.detail);if(t.href)link(row,'Open '+t.title,t.href);add(row,'span',t.status,'badge');});}renderReconciliation(main);add(main,'h2','Source register');catalog.sources.forEach(s=>{const row=add(main,'section',undefined,'source');add(row,'h3',s.title);add(row,'span',s.reviewStatus.replaceAll('-',' '),'badge');add(row,'p',s.subjects.map(x=>SUBJECTS[x]?.name||x).join(' · '),'muted');if(s.notes)add(row,'p',s.notes);if(s.url)link(row,'Open original source',s.url);});link(main,'Full source ledger','SOURCE_LEDGER.md');add(main,'p');link(main,'Current governance','GOVERNANCE.md');}
 function preview(main,id){const lesson=catalog.lessons.find(x=>x.id===id);if(!lesson){add(main,'h1','Lesson not found');return;}intro(main,lesson.releaseStatus==='verified'?'Learn With Ry':'Source review preview',lesson.title,lesson.releaseStatus==='verified'?lesson.scopeStatus:'Prior teaching is available here for review while the source bundle is reconciled.');if(lesson.releaseStatus!=='verified')reviewNotice(main);const paragraphs=Array.isArray(lesson.teach)?lesson.teach:[];paragraphs.forEach(t=>add(main,'p',typeof t==='string'?t:JSON.stringify(t)));readingText=[lesson.title,...paragraphs.filter(t=>typeof t==='string')].join('. ');document.getElementById('read').textContent='Read this lesson';if(lesson.model){add(main,'h2','Worked example');add(main,'p',lesson.model.prompt);add(main,'p',lesson.model.reasoning);add(main,'p',lesson.model.answer);readingText+=' '+[lesson.model.prompt,lesson.model.reasoning,lesson.model.answer].filter(Boolean).join('. ');}if(['ELA','MATH'].includes(lesson.subject)){const details=add(main,'details');add(details,'summary','Keep a review note');const area=add(details,'textarea');area.setAttribute('aria-label','Review note');area.value=state.writing[id]||'';area.oninput=()=>{state.writing[id]=area.value;save();};const read=add(details,'button','Read review prompt');read.type='button';read.onclick=()=>speak('What idea do you want to revisit? Use this space to keep a review note.');}const b=add(main,'button','Bookmark this lesson','secondary');b.onclick=()=>{state.bookmarks[id]=true;save();b.textContent='Bookmarked';};}
+function renderDecember14Home(main, subjectId){
+ const entries=[
+ ['SCI','Science','Biomes · Tuesday, December 15','teacher-guides.html?week=20261214#science'],
+ ['SS','Social Studies','Ancient India','teacher-guides.html?week=20261214#social'],
+ ['ELA','ELA','Football and soccer reading skills · Spiral','december-14-review.html?week=20261214#ela'],
+ ['MATH','Math','Regular sixth-grade Quarter 2 review','december-14-review.html?week=20261214#math']
+ ];
+ add(main,'h1','December 14–18 · This week');
+ const grid=add(main,'div',undefined,'grid');
+ for(const [id,name,topic,url] of entries.filter(e=>!subjectId||e[0]===subjectId)){
+  const card=add(grid,'article',undefined,'card');add(card,'h2',name);add(card,'p',topic);link(card,'Start '+name+' lesson',url,'button');
+ }
+ link(main,'December 14–18 review','december-14-review.html?week=20261214','button secondary');
+ link(main,'Prior weeks and lessons','#archive','button secondary');link(main,'Progress','#progress','button secondary');
+}
 function render(){if(!catalog)return;stopAudio();const main=document.getElementById('main');main.replaceChildren();delete main.dataset.recording;readingText='';document.getElementById('read').textContent='Read this page';const [route='home', id, subId, index] = (location.hash.slice(1) || 'home').split('/');
 document.body.classList.toggle('home-view', route === 'home');
 const navRoute = ({study:'week', class:'week', check:'practice', unit:'practice', subject:'contents'})[route] ?? route;
@@ -75,7 +90,8 @@ if (['audio','parent','listen'].includes(route)) {
   link(main,'Back to student lessons','#home');
   return;
 }
-if (route==='home') { renderStudyHome(main); const d=el('section',undefined,'panel');link(d,'December 14–18 review','december-14-review.html','button');main.prepend(d); }
+if (route==='home') { renderDecember14Home(main); }
+else if((route==='week'&&!id)||(route==='week'||route==='subject')&&['SCI','SS','ELA','MATH'].includes(id)){renderDecember14Home(main,id);}
 else if (route==='contents') { renderContents(main); }
 else if (route==='study') { renderWeekLesson(main,id,subId); }
 else if (route === 'class') {
@@ -119,7 +135,7 @@ else if(route==='bridge')renderPublicBridge(main,id);
 else if(route==='lesson')window.renderVerifiedLesson(main,id);
 else if(route==='preview')preview(main,id);
 else if(route==='sources')sourceView(main);
-else if(route==='practice'){renderCurrentPractice(main);link(main,'December 14–18 review','december-14-review.html','button');}
+else if(route==='practice'){renderDecember14Home(main);}
 else if(route==='progress'){
   if (id===NOVEMBER_WEEK.id) renderWeekProgress(main,NOVEMBER_WEEK);
   else renderClassroomProgress(main);
