@@ -74,7 +74,7 @@ function renderDecember14Home(main, subjectId){
  link(main,'Prior weeks and lessons','#archive','button secondary');link(main,'Progress','#progress','button secondary');
 }
 function render(){if(!catalog)return;stopAudio();const main=document.getElementById('main');main.replaceChildren();delete main.dataset.recording;readingText='';document.getElementById('read').textContent='Read this page';const [route='home', id, subId, index] = (location.hash.slice(1) || 'home').split('/');
-document.body.classList.toggle('home-view', route === 'home');
+document.body.classList.remove('home-view');
 const navRoute = ({study:'week', class:'week', check:'practice', unit:'practice', subject:'contents'})[route] ?? route;
 document.querySelectorAll('nav a').forEach(a => {
   if (a.hash === '#' + navRoute) a.setAttribute('aria-current','page');
