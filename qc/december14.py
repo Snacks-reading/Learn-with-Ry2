@@ -14,7 +14,7 @@ with sync_playwright() as p:
    for mode in ['flashcards','quiz board','teach','retrieval']:
     page.get_by_role('button',name=mode,exact=True).click()
    page.get_by_role('button',name='focused checks',exact=True).click()
-   total={'Science':26,'Social Studies':49,'Math':6,'ELA':4}[sub]
+   total={'Science':26,'Social Studies':84,'Math':6,'ELA':4}[sub]
    for i in range(total):
     if sub=='ELA':
      page.get_by_role('button',name='Save response').click()
@@ -70,5 +70,5 @@ with sync_playwright() as p:
  page.locator('main').get_by_role('link',name='December 14–18 review').wait_for(state='visible',timeout=15000)
  assert page.locator('main').get_by_role('link',name='December 14–18 review').is_visible()
  assert not errors,errors
- print('PASS: 255 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
+ print('PASS: 360 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
