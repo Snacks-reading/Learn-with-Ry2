@@ -86,9 +86,11 @@ with sync_playwright() as p:
  for label in ['Pause','Resume','Stop']:page.get_by_role('button',name=label,exact=True).click()
  assert page.evaluate("localStorage.getItem('qc-legacy-sentinel')")=='prior-score-preserved'
  page.get_by_role('link',name='Prior lessons and progress').click()
- assert page.url.endswith('index.html#week')
- page.locator('main').get_by_role('link',name='December 14–18 review').wait_for(state='visible',timeout=15000)
- assert page.locator('main').get_by_role('link',name='December 14–18 review').is_visible()
+ assert page.url.endswith('index.html#archive')
+ page.get_by_role('heading',name='Prior weeks',exact=True).wait_for(state='visible',timeout=15000)
+ assert page.get_by_role('link',name='November 16–20 lessons',exact=True).is_visible()
+ page.get_by_role('link',name='This week',exact=True).click()
+ page.get_by_role('heading',name='December 14–18 · This week').wait_for(state='visible',timeout=15000)
  assert not errors,errors
  print('PASS: 750 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
