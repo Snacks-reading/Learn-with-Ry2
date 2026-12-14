@@ -23,9 +23,9 @@ with sync_playwright() as p:
  for sub in ['Science','Social Studies','ELA','Math']:
   assert page.get_by_role('link',name='Start '+sub+' lesson').is_visible()
  page.get_by_role('link',name='This week',exact=True).click()
- assert page.get_by_role('heading',name='December 14–18 · This week').is_visible()
+ page.get_by_role('heading',name='December 14–18 · This week').wait_for(state='visible',timeout=15000)
  page.get_by_role('link',name='Start Science lesson').click()
- assert page.locator('.lesson-chapter').count()==5
+ page.locator('.lesson-chapter').first.wait_for();assert page.locator('.lesson-chapter').count()==5
  assert page.locator('.topic').count()==64
  page.get_by_role('button',name='Read aloud',exact=True).click()
  t=speech();assert 'A biome is a large region' in t and 'phytoplankton' in t;no_ui(t)
@@ -41,7 +41,7 @@ with sync_playwright() as p:
   page.goto(base+'index.html?verify=teaching2')
   page.get_by_role('link',name='Start '+sub+' lesson').click()
   assert page.url.endswith('#'+fragment)
-  assert page.locator('#panel [data-lesson]').count()==(8 if sub=='ELA' else 12)
+  page.locator('#panel [data-lesson]').first.wait_for();assert page.locator('#panel [data-lesson]').count()==(8 if sub=='ELA' else 12)
   clear();page.get_by_role('button',name='Read aloud').click();t=speech();assert expected in t;no_ui(t)
   assert 'focused checks' not in t and 'quiz board' not in t
  assert not errors,errors
