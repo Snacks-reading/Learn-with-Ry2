@@ -469,6 +469,66 @@ const bioExtra=[
   "Temperate deciduous forest",
   "Savanna",
   "Very cold temperatures, short cool summer, low precipitation. These abiotic conditions best match polar tundra."
+ ],
+ [
+  "Temperate rainforest climate",
+  "Temperate rainforests occur farther from the equator than tropical rainforests. The classroom deck describes long wet winters, short dry summers, 150–500 cm average annual precipitation and temperatures about 32–68°F.",
+  "A forest has long rainy winters, short drier summers and mild temperatures. Which biome best matches?",
+  "Temperate rainforest",
+  "Tropical savanna",
+  "Polar tundra",
+  "Hot desert",
+  "Temperate rainforests have mild temperatures and abundant precipitation, especially in winter."
+ ],
+ [
+  "Temperate rainforest life",
+  "Temperate rainforest plants include conifers, maples and ferns. Animals include salamanders, black bears, deer, raccoons and bald eagles.",
+  "Which collection best matches a temperate rainforest in the classroom slides?",
+  "Conifers, ferns and salamanders",
+  "Cacti, kangaroo rats and scorpions",
+  "Lichens, caribou and musk oxen",
+  "Acacias, zebras and giraffes",
+  "Moist temperate forests support ferns, trees and moisture-loving salamanders."
+ ],
+ [
+  "Rainforest comparison",
+  "Tropical rainforests are warm year-round, have exceptional biodiversity, and often have nutrient-poor soil because plants quickly take up nutrients. Temperate rainforests are cooler and farther from the equator.",
+  "Which feature distinguishes tropical rainforest from temperate rainforest?",
+  "Warmer conditions throughout the year",
+  "Rain is completely absent",
+  "Trees cannot grow",
+  "All plants lose their leaves in winter",
+  "Both receive abundant precipitation, but tropical rainforests are warmer year-round."
+ ],
+ [
+  "Conifer needle adaptations",
+  "Conifers produce seeds in cones. Their waxy needles reduce water loss and many remain green through winter.",
+  "Why are wax-coated needles useful to a conifer?",
+  "They limit water loss",
+  "They attract grazing animals",
+  "They absorb salt from seawater",
+  "They make the ground permanently frozen",
+  "A waxy coating helps retain moisture, including during cold conditions."
+ ],
+ [
+  "Grassland tree limits",
+  "Grasslands are widespread on every continent except Antarctica. In temperate grasslands, fire, drought and grazing limit trees and shrubs.",
+  "What combination helps keep temperate grassland open?",
+  "Fire, drought and grazing",
+  "Heavy snowfall, tides and salt",
+  "Ocean currents, waves and coral",
+  "Permanent darkness and deep water",
+  "These disturbances and dry periods inhibit most woody growth."
+ ],
+ [
+  "Tundra tree line",
+  "The tree line is the elevation above which trees cannot grow. Alpine tundra begins above the tree line on tall mountains; polar tundra occurs near the poles.",
+  "A hiker climbs past the elevation where trees stop growing. Which biome may begin there?",
+  "Alpine tundra",
+  "Polar tundra",
+  "Tropical rainforest",
+  "Marine intertidal zone",
+  "High mountain elevations above the tree line support alpine tundra."
  ]
 ];
 const bioGraphs=[[[-10,-8,-3,3,9,14,16,14,9,3,-4,-9],[3,3,3,4,5,6,7,6,5,4,3,3]],[[4,6,10,15,20,25,28,27,22,16,10,6],[8,8,10,9,10,9,8,8,8,8,9,9]],[[7,10,15,21,27,33,38,36,31,22,14,8],[1,1,1,1,0,0,1,2,1,1,1,1]],[[0,2,7,13,18,23,25,24,18,12,6,1],[2,2,3,4,7,8,6,5,4,3,2,2]],[[26,26,27,27,28,27,27,27,26,26,26,26],[24,23,28,30,29,25,22,20,24,27,28,27]],[[25,26,27,28,28,27,26,26,27,28,27,25],[1,1,2,5,15,24,28,29,22,11,3,1]],[[-26,-24,-20,-12,-3,3,7,6,1,-8,-17,-23],[2,2,2,2,3,3,4,5,4,3,2,2]]];
