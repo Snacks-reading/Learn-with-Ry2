@@ -13,8 +13,12 @@ with sync_playwright() as p:
    page.get_by_role('button',name=sub,exact=True).click()
    for mode in ['flashcards','quiz board','teach','retrieval']:
     page.get_by_role('button',name=mode,exact=True).click()
+   if sub=='Science':
+    page.get_by_role('button',name='teach',exact=True).click()
+    assert page.locator('.biome-climograph svg').count()==7
+    assert page.locator('#panel h3').count()==73
    page.get_by_role('button',name='focused checks',exact=True).click()
-   total={'Science':26,'Social Studies':143,'Math':6,'ELA':4}[sub]
+   total={'Science':73,'Social Studies':143,'Math':6,'ELA':4}[sub]
    for i in range(total):
     if sub=='ELA':
      page.get_by_role('button',name='Save response').click()
@@ -30,6 +34,12 @@ with sync_playwright() as p:
      t.fill('999' if path=='miss' else key);page.get_by_role('button',name='Check answer').click()
     else:
      prompt=page.locator('#panel h3').inner_text()
+     if sub=='Science':
+      expected_science={"A town has a cold day in July, but usually has warm summers. What describes its long-term pattern?":"Climate","Which pair names the two broad biome categories?":"Terrestrial and aquatic","Which word means variety of life?":"Biodiversity","A plant's seeds are carried away in different directions by wind. What happened?":"They dispersed","A herd leaves its usual region to settle somewhere else. From its original location, what did it do?":"Emigrated","A population arrives to live in a new habitat. From the new habitat's perspective, what is this?":"Immigration","One animal disappears and many other populations change drastically. What term best describes its role?":"Keystone species","Which is an example of an adaptation?":"A stick insect resembling a twig","Which group contains only biotic desert factors?":"Cacti, lizards and bacteria","Why might a desert mouse feed after sunset?":"Cooler conditions help conserve water","Which trait helps a cactus survive drought?":"Water-storing stem with a waxy surface","Why can a hot desert become chilly after sunset?":"Little cloud cover and moisture retain less heat","How do large jackrabbit ears help in a hot desert?":"They release excess body heat","Which region best fits rich soil, grasses, bison and prairie dogs?":"Temperate grassland","Why can savannas support large herds of grazing animals?":"Abundant grasses provide food","Which feature helps a baobab during the dry season?":"Water stored in its trunk","Which plant form is well adapted to polar tundra?":"Low-growing shallow-rooted plants","Which distinction reliably separates the two tundra types?":"Polar is near the poles; alpine is at high elevation","What is the name for the frozen layer beneath seasonally thawed soil?":"Permafrost","Pine and spruce grow in a region with long cold winters. Which biome is it?":"Taiga","Which clue points to a temperate deciduous forest rather than taiga?":"Broadleaf trees shed leaves in autumn","Where do most rainforest animals live according to the chapter?":"Canopy","Which group is made of generally treeless or sparsely wooded land biomes?":"Tundra, desert, temperate grassland","Which habitat is marine rather than freshwater?":"Open ocean","What begins the usual energy pathway in a sunlit pond?":"Sunlight captured by algae","Which group consists only of marine abiotic factors?":"Temperature, depth and sunlight","Which layer is cold and below the thermocline?":"Deep zone","Why do some marine creatures occur only within particular temperature ranges?":"Their adaptations work best within those conditions","Which adaptation keeps seaweed from being swept off rocks?":"A holdfast","How can organisms survive near a dark hydrothermal vent?":"Some bacteria use chemical energy to support food webs","Where would a fish unable to tolerate changes in salinity be least suited?":"An estuary with fluctuating salt levels","A fish resembles floating brown algae. What advantage does that give it?":"Camouflage from predators","What supports many food webs in icy marine waters?":"Nutrient-supported plankton","How do oceans help supply rain on land?":"Water evaporates and later condenses and falls","What trait helps an animal survive in a fast rocky stream?":"A structure that grips onto rocks","Where are photosynthetic plankton likely to thrive away from shore in a lake?":"Open-water zone","Why is photosynthesis limited in the deep-water zone?":"Sunlight does not reach it","How does a wetland reduce flooding?":"It stores and absorbs excess water","Which habitat is dominated by reeds and grasses rather than trees?":"Marsh","How might decomposition cause some pond fish to die?":"Bacteria use dissolved oxygen needed by fish","Climograph 1: Which biome best matches this monthly climate pattern?":"Coniferous forest","Climograph 2: Which biome best matches this monthly climate pattern?":"Temperate deciduous forest","Climograph 3: Which biome best matches this monthly climate pattern?":"Desert","Climograph 4: Which biome best matches this monthly climate pattern?":"Temperate grassland","Climograph 5: Which biome best matches this monthly climate pattern?":"Tropical rainforest","Climograph 6: Which biome best matches this monthly climate pattern?":"Savanna","Climograph 7: Which biome best matches this monthly climate pattern?":"Polar tundra"}
+      if prompt in expected_science:assert page.locator('[data-answer-id="0"]').inner_text()==expected_science[prompt],prompt
+      if prompt.startswith('Climograph '):
+       assert page.locator('.biome-climograph svg').is_visible()
+       assert 'monthly temperatures Celsius' in page.locator('.biome-climograph svg').get_attribute('aria-label')
      if prompt.startswith('On the original map'):
       assert page.locator('.visual-map svg').is_visible()
       assert page.locator('.visual-map svg text').all_text_contents()==list('ABCDEFGHIJ')
@@ -76,5 +86,5 @@ with sync_playwright() as p:
  page.locator('main').get_by_role('link',name='December 14–18 review').wait_for(state='visible',timeout=15000)
  assert page.locator('main').get_by_role('link',name='December 14–18 review').is_visible()
  assert not errors,errors
- print('PASS: 537 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
+ print('PASS: 678 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
