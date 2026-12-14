@@ -740,5 +740,3 @@ render=function(){
 };
 render();
 
-// Guide-specific learning paths are separate from the existing bank and scores.
-const guideLink=document.createElement('a');guideLink.href='teacher-guides.html#science';guideLink.textContent='Start teacher study guides (Science & Ancient India)';guideLink.style.cssText='display:block;padding:13px;margin:12px 0;background:#174d85;color:white;border-radius:10px;font-weight:700;text-decoration:none';document.querySelector('h1').after(guideLink);
