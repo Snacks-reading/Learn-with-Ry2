@@ -543,7 +543,193 @@ function bioGraph(n){
  d.innerHTML='<svg viewBox="0 0 390 195" role="img" aria-label="Climograph '+n+'; monthly temperatures Celsius: '+t.join(', ')+'; monthly rainfall centimeters: '+p.join(', ')+'" style="width:100%;background:#fff;color:#22334b;border:1px solid #adc4d6;border-radius:8px"><g font-size="9.5" fill="#22334b"><text x="12" y="14">°C</text><text x="349" y="14">cm</text>'+axis+right+bars+'<polyline fill="none" stroke="#b14422" stroke-width="2.5" points="'+t.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+dots+'<line x1="43" y1="155" x2="344" y2="155" stroke="#22334b"/>'+labels.map((v,i)=>'<text x="'+X(i)+'" y="168" text-anchor="middle">'+v+'</text>').join('')+'<rect x="70" y="178" width="10" height="8" fill="#1879b8"/><text x="84" y="185">Rainfall (cm)</text><line x1="200" x2="215" y1="182" y2="182" stroke="#b14422" stroke-width="2.5"/><text x="219" y="185">Temperature (°C)</text></g></svg>';
  return d;
 }
-bank.Science.push(...bioExtra);
+// Clarify the classroom convention without changing existing question IDs or answer order.
+const classroomAbiotic=bank.Science.find(r=>r[0]==='Abiotic');
+if(classroomAbiotic)classroomAbiotic[1]='Abiotic factors are nonliving features such as light, temperature, water and mineral soil. In the classroom reading, biotic factors include living and once-living material: a dead tree is biotic; a rock is abiotic.';
+bank.Science.push(...bioExtra,...[
+ [
+  "Biotic includes once-living things",
+  "In the classroom reading, biotic factors include living and formerly living material. A fallen dead tree, a living squirrel and a seed are biotic; sunlight, water and rocks are abiotic.",
+  "Which once-living material counts as biotic according to the assigned reading?",
+  "A fallen dead tree",
+  "A granite rock",
+  "A puddle of rainwater",
+  "Sunlight",
+  "The dead tree once consisted of living cells. The other items were never living."
+ ],
+ [
+  "Habitat and niche",
+  "A habitat is the place an organism lives. Its niche is its role, including how it uses resources and interacts with other organisms.",
+  "A pond is home to a frog that eats insects. Which describes its niche?",
+  "Eating insects and interacting with the pond food web",
+  "The geographic location of the pond",
+  "The pond's water temperature alone",
+  "The pond's depth alone",
+  "A niche is the organism's role; a habitat is its home."
+ ],
+ [
+  "Competition for limited resources",
+  "Organisms compete when they need a resource in limited supply. Plants compete for soil nutrients, water and sunlight; animals can compete for food.",
+  "Two seedlings are crowded beneath a tree, and both need light. What interaction is occurring?",
+  "Competition for sunlight",
+  "Emigration into water",
+  "Predation between rocks",
+  "Photosynthesis by soil",
+  "Both seedlings need the same limited light resource."
+ ],
+ [
+  "Abiotic and biotic dependence",
+  "Abiotic conditions affect which organisms can survive. Light limits producer growth, and fewer producers may support fewer consumers.",
+  "If a forest floor receives much less sunlight, which effect is most likely?",
+  "Fewer plants may grow, reducing food for some animals",
+  "All consumers make their own sunlight",
+  "Plants no longer need any water",
+  "More plants must grow because light is scarce",
+  "Less light can limit photosynthesis and therefore food available to consumers."
+ ],
+ [
+  "Same climate, different species",
+  "Similar abiotic conditions do not guarantee identical species. Deserts on different continents can have different native organisms, even when both have low rainfall.",
+  "Two deserts have similar temperatures and low rainfall but different native animals. Why is this possible?",
+  "Similar abiotic factors can support different species in different places",
+  "A biome must contain exactly the same species everywhere",
+  "All deserts are necessarily identical",
+  "Animals are abiotic factors",
+  "Biomes share broad conditions, but native populations vary by region."
+ ],
+ [
+  "Seasons as signals",
+  "Changes in temperature and day length can signal migration, hibernation and reproduction. These environmental signals are abiotic.",
+  "A bird starts migrating as autumn days become shorter. Which change is an abiotic signal?",
+  "Reduced daylight",
+  "A new predator species",
+  "Competition with another bird",
+  "A flock of other birds",
+  "Day length is nonliving and changes with seasons."
+ ],
+ [
+  "Soil and plants",
+  "Soil provides nutrients, root space and water. Its moisture and texture influence which plants survive. Cacti conserve water, whereas many marsh grasses grow in wet soil.",
+  "Why would a cactus be better suited to dry sandy soil than a marsh grass?",
+  "It stores water and limits water loss",
+  "It needs standing water every day",
+  "Its roots cannot absorb water",
+  "It needs permanent ice",
+  "Water-conserving traits help cacti survive dry environments."
+ ],
+ [
+  "Photosynthesis inputs",
+  "Plants and algae use light energy, carbon dioxide and water to produce sugars, releasing oxygen. This connects abiotic resources to the biotic food web.",
+  "Which resources are used by a green plant to make sugar?",
+  "Light energy, carbon dioxide and water",
+  "Fish, fungi and salt",
+  "Sand, oxygen alone and rocks",
+  "Only soil and darkness",
+  "Photosynthesis uses light energy, water and carbon dioxide to make sugars; oxygen is released."
+ ],
+ [
+  "Cold desert",
+  "Deserts receive very little precipitation. Some are hot, others are very cold, including Antarctica's interior.",
+  "An icy region gets very little rain or snow. Why can it be a desert?",
+  "Deserts are defined by low precipitation, not heat",
+  "Ice makes every environment a rainforest",
+  "Deserts must contain cacti",
+  "Deserts always have hot days",
+  "Extremely low precipitation makes a region a desert even if temperatures are cold."
+ ],
+ [
+  "Tundra survival behaviors",
+  "Some tundra animals migrate to warmer areas, hibernate, or grow thicker fur during cold seasons. Low sturdy plants resist wind.",
+  "Which adaptation helps a tundra mammal conserve body heat during winter?",
+  "Growing thicker fur",
+  "Losing all insulation",
+  "Increasing exposed skin area",
+  "Seeking a warm coral reef without migrating",
+  "Thicker fur traps insulating air and reduces heat loss."
+ ]
+]);
+bank.Science.push(...[
+ [
+  "Interaction: sun and air",
+  "Sunlight adds energy to the air, raising its temperature. Both sunlight and air are abiotic.",
+  "Sunshine warms the air. Which types of factors interact?",
+  "Abiotic and abiotic",
+  "Biotic and biotic",
+  "Biotic and abiotic",
+  "Neither factor exists",
+  "Sunlight and air are both nonliving."
+ ],
+ [
+  "Interaction: frogs and water",
+  "Frogs are living organisms; water is nonliving. Frogs may use water as a habitat for their eggs.",
+  "A frog lays eggs in pond water. Which types of factors interact?",
+  "Biotic and abiotic",
+  "Abiotic and abiotic",
+  "Only abiotic factors",
+  "Neither factor exists",
+  "A frog is biotic and pond water is abiotic."
+ ],
+ [
+  "Interaction: predator and prey",
+  "Predators and prey are living organisms, so hunting is an interaction between biotic factors.",
+  "A wolf hunts a deer. Which types of factors interact?",
+  "Biotic and biotic",
+  "Abiotic and abiotic",
+  "Only abiotic factors",
+  "Neither factor exists",
+  "Both animals are living organisms."
+ ],
+ [
+  "Interaction: decomposer and dead tree",
+  "The classroom definition includes formerly living materials as biotic. Fungi feed on dead wood and recycle nutrients.",
+  "A mushroom grows on a dead tree trunk. Which types of factors interact according to the reading?",
+  "Biotic and biotic",
+  "Abiotic and abiotic",
+  "Only abiotic factors",
+  "Neither factor exists",
+  "The mushroom is living and the dead tree was once living."
+ ],
+ [
+  "Interaction: plants and sunlight",
+  "Plants are biotic and sunlight is abiotic. Light provides energy for photosynthesis.",
+  "A plant uses sunlight to make sugar. Which types of factors interact?",
+  "Biotic and abiotic",
+  "Abiotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "The plant is living and sunlight is nonliving."
+ ],
+ [
+  "Interaction: migration cues",
+  "Birds are biotic; seasonal cooling and changes in daylight are abiotic signals.",
+  "Birds migrate when the weather grows colder. Which types of factors interact in this example?",
+  "Biotic and abiotic",
+  "Abiotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "The birds are living, while temperature is nonliving."
+ ],
+ [
+  "Interaction: precipitation",
+  "Rain and mineral rock are abiotic factors. Water can change the shape of mineral surfaces over time.",
+  "Rain falls on a bare rock. Which types of factors interact?",
+  "Abiotic and abiotic",
+  "Biotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "Rainwater and mineral rock are both nonliving."
+ ],
+ [
+  "Interaction: rock weathering",
+  "Mineral rock breaks down through weathering, contributing to the mineral portion of soil. Soil may also contain living organisms and organic matter.",
+  "A bare rock breaks into mineral soil particles due to wind. Which factors are involved in this example?",
+  "Abiotic and abiotic",
+  "Biotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "Mineral particles and wind are nonliving; the example does not include organisms."
+ ]
+]);
 const bioOriginalRender=render;
 render=function(){
  bioOriginalRender();
