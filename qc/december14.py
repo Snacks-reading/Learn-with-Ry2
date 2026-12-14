@@ -14,7 +14,7 @@ with sync_playwright() as p:
    for mode in ['flashcards','quiz board','teach','retrieval']:
     page.get_by_role('button',name=mode,exact=True).click()
    page.get_by_role('button',name='focused checks',exact=True).click()
-   total={'Science':26,'Social Studies':122,'Math':6,'ELA':4}[sub]
+   total={'Science':26,'Social Studies':143,'Math':6,'ELA':4}[sub]
    for i in range(total):
     if sub=='ELA':
      page.get_by_role('button',name='Save response').click()
@@ -36,6 +36,12 @@ with sync_playwright() as p:
       letter=prompt.split()[-1].rstrip('?')
       expected=dict(zip('ABCDEFGHIJ',['Himalayan Mountains','Bay of Bengal','Deccan Plateau','Arabian Sea','Eastern Ghats','Thar Desert','Ganges River','Indian Ocean','Indus River','Western Ghats']))
       assert page.locator('[data-answer-id="0"]').inner_text()==expected[letter]
+     if prompt.startswith('On the extended classroom map'):
+      assert page.locator('.extended-map svg').is_visible()
+      assert page.locator('.extended-map svg text').all_text_contents()==list('KLMNOPQR')
+      letter=prompt.split()[-1].rstrip('?')
+      key=dict(zip('KLMNOPQR',['Brahmaputra River','Harappa','Mohenjo-Daro','China','Sri Lanka','Hindu Kush','Mt. Everest','Tibetan Plateau']))
+      assert page.locator('[data-answer-id="0"]').inner_text()==key[letter]
      options=page.locator('[data-answer-id]')
      before=options.all_text_contents()
      if path!='correct':
@@ -70,5 +76,5 @@ with sync_playwright() as p:
  page.locator('main').get_by_role('link',name='December 14–18 review').wait_for(state='visible',timeout=15000)
  assert page.locator('main').get_by_role('link',name='December 14–18 review').is_visible()
  assert not errors,errors
- print('PASS: 474 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
+ print('PASS: 537 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()

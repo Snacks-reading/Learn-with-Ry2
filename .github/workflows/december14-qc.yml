@@ -1,7 +1,7 @@
 name: December 14 staging browser QC
 on:
   push:
-    branches: [qc/december-14-18, qc-harappan-coverage-dec13, qc-india-visual-map-dec14]
+    branches: [qc/december-14-18, qc-harappan-coverage-dec13, qc-india-visual-map-dec14, qc-india-final-gaps-dec14]
 permissions:
   contents: read
 jobs:
