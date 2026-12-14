@@ -90,7 +90,7 @@ with sync_playwright() as p:
  page.get_by_role('heading',name='Prior weeks',exact=True).wait_for(state='visible',timeout=15000)
  assert page.get_by_role('link',name='November 16–20 lessons',exact=True).is_visible()
  page.get_by_role('link',name='This week',exact=True).click()
- assert page.get_by_role('heading',name='December 14–18 · This week').is_visible()
+ page.get_by_role('heading',name='December 14–18 · This week').wait_for(state='visible',timeout=15000)
  assert not errors,errors
  print('PASS: 750 item paths; mobile layout, navigation, scoring, retry, reveal, writing and storage.')
  b.close()
