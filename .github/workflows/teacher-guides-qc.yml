@@ -1,7 +1,7 @@
 name: Teacher study guides staging and live QC
 on:
   push:
-    branches: [qc-teacher-guides-dec14, main]
+    branches: [qc-teacher-guides-dec14, qc-teacher-guides-nav-repair, main]
 permissions:
   contents: read
 jobs:

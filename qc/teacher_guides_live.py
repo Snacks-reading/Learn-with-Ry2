@@ -5,9 +5,15 @@ with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
  page=b.new_page(viewport={'width':390,'height':844})
  last=None
- for i in range(20):
+ for i in range(8):
   try:
-   page.goto(base+'december-14-review.html?guideVerification='+str(int(time.time())),wait_until='domcontentloaded',timeout=15000)
+   nonce=str(int(time.time()))
+   response=page.goto(base+'teacher-guides.html?verify='+nonce+'#science',wait_until='domcontentloaded',timeout=15000)
+   print('Direct guide:',response.status,page.title(),page.url,flush=True)
+   page.locator('.topic').first.wait_for(timeout=4000);assert page.locator('.topic').count()==64
+   response=page.goto(base+'december-14-review.html?guideVerification='+nonce,wait_until='domcontentloaded',timeout=15000)
+   print('Weekly:',response.status,page.title(),page.url,flush=True)
+   print('Links:',page.locator('a').all_text_contents(),flush=True)
    page.get_by_role('link',name='Start teacher study guides (Science & Ancient India)').click(timeout=4000)
    page.locator('.topic').first.wait_for(timeout=4000)
    assert page.locator('.topic').count()==64
@@ -24,6 +30,6 @@ with sync_playwright() as p:
    print('LIVE PASS: Guide 64 Science / 35 Social Studies; cards, chart, maps and original banks 97/143 verified.',flush=True)
    break
   except Exception as e:
-   last=e;print('Waiting for live deployment:',str(e)[:250],flush=True);time.sleep(12)
+   last=e;print('Waiting for live deployment:',str(e)[:250],flush=True);time.sleep(8)
  else:raise AssertionError(str(last))
  b.close()
