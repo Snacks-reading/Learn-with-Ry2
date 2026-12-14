@@ -648,6 +648,88 @@ bank.Science.push(...bioExtra,...[
   "Thicker fur traps insulating air and reduces heat loss."
  ]
 ]);
+bank.Science.push(...[
+ [
+  "Interaction: sun and air",
+  "Sunlight adds energy to the air, raising its temperature. Both sunlight and air are abiotic.",
+  "Sunshine warms the air. Which types of factors interact?",
+  "Abiotic and abiotic",
+  "Biotic and biotic",
+  "Biotic and abiotic",
+  "Neither factor exists",
+  "Sunlight and air are both nonliving."
+ ],
+ [
+  "Interaction: frogs and water",
+  "Frogs are living organisms; water is nonliving. Frogs may use water as a habitat for their eggs.",
+  "A frog lays eggs in pond water. Which types of factors interact?",
+  "Biotic and abiotic",
+  "Abiotic and abiotic",
+  "Only abiotic factors",
+  "Neither factor exists",
+  "A frog is biotic and pond water is abiotic."
+ ],
+ [
+  "Interaction: predator and prey",
+  "Predators and prey are living organisms, so hunting is an interaction between biotic factors.",
+  "A wolf hunts a deer. Which types of factors interact?",
+  "Biotic and biotic",
+  "Abiotic and abiotic",
+  "Only abiotic factors",
+  "Neither factor exists",
+  "Both animals are living organisms."
+ ],
+ [
+  "Interaction: decomposer and dead tree",
+  "The classroom definition includes formerly living materials as biotic. Fungi feed on dead wood and recycle nutrients.",
+  "A mushroom grows on a dead tree trunk. Which types of factors interact according to the reading?",
+  "Biotic and biotic",
+  "Abiotic and abiotic",
+  "Only abiotic factors",
+  "Neither factor exists",
+  "The mushroom is living and the dead tree was once living."
+ ],
+ [
+  "Interaction: plants and sunlight",
+  "Plants are biotic and sunlight is abiotic. Light provides energy for photosynthesis.",
+  "A plant uses sunlight to make sugar. Which types of factors interact?",
+  "Biotic and abiotic",
+  "Abiotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "The plant is living and sunlight is nonliving."
+ ],
+ [
+  "Interaction: migration cues",
+  "Birds are biotic; seasonal cooling and changes in daylight are abiotic signals.",
+  "Birds migrate when the weather grows colder. Which types of factors interact in this example?",
+  "Biotic and abiotic",
+  "Abiotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "The birds are living, while temperature is nonliving."
+ ],
+ [
+  "Interaction: precipitation",
+  "Rain and mineral rock are abiotic factors. Water can change the shape of mineral surfaces over time.",
+  "Rain falls on a bare rock. Which types of factors interact?",
+  "Abiotic and abiotic",
+  "Biotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "Rainwater and mineral rock are both nonliving."
+ ],
+ [
+  "Interaction: rock weathering",
+  "Mineral rock breaks down through weathering, contributing to the mineral portion of soil. Soil may also contain living organisms and organic matter.",
+  "A bare rock breaks into mineral soil particles due to wind. Which factors are involved in this example?",
+  "Abiotic and abiotic",
+  "Biotic and abiotic",
+  "Biotic and biotic",
+  "Neither factor exists",
+  "Mineral particles and wind are nonliving; the example does not include organisms."
+ ]
+]);
 const bioOriginalRender=render;
 render=function(){
  bioOriginalRender();
